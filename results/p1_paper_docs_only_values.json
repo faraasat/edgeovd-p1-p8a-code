@@ -1,0 +1,45 @@
+{
+ "purpose": "Values in papers/P1-bench/main.tex that are transcribed from phase documents because no committed result file holds them; this file is a transcription, not an independent measurement.",
+ "values": [
+  {
+   "value": "20 of 375 tensors differ from the committed scale dump for MER seed 2; kernel on an AMD EPYC host",
+   "source": "docs/phases/p6-protocol.md, Results: Amendment 2 replication",
+   "committed_result_file_with_flag": "results/p6/replication_summary.json MER_builds_with_scales_not_matching_committed_dump=['mer2'] (count 20/375 and host not in the JSON)"
+  },
+  {
+   "value": "p1 gate: 6682 images, 300 joint bootstrap resamples",
+   "source": "docs/phases/p6-protocol.md Amendments 1 and 2",
+   "note": "detection caches not committed; Table gate intervals cannot be recomputed from the repository"
+  },
+  {
+   "value": "vocabulary-shift clipped fraction of deployment embeddings <= 3.2e-4; 12 rare-B and 57 COCO-matched categories with ground truth",
+   "source": "docs/phases/p1-vocab-shift.md (Amendment 1 and Results)",
+   "committed_result_file_with_flag": "results/ovd_int8_v7_vocab_shift_stageD.json (txt_scale holds scales; clipped fraction and category counts not in it)"
+  }
+ ],
+ "rare_MER_alpha0.2_H1_counts_from_replication_summary": {
+  "mer3": {
+   "alpha0.1": false,
+   "alpha0.2": false
+  },
+  "mer0": {
+   "alpha0.1": true,
+   "alpha0.2": false
+  },
+  "mer1": {
+   "alpha0.1": true,
+   "alpha0.2": true
+  },
+  "mer2": {
+   "alpha0.1": true,
+   "alpha0.2": false
+  },
+  "mer0ref": {
+   "alpha0.1": true,
+   "alpha0.2": true
+  }
+ },
+ "resolved_after_audit": [
+  "vocabulary scaling strata 2 rare / 28 common / 50 frequent are in results/levers/vocab_scaling_sets.json (E_freq/r, c, f); no longer phase-doc-only"
+ ]
+}

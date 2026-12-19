@@ -1,0 +1,416 @@
+{
+  "date": "2026-10-29 23:10",
+  "device": "TECNO CE7j mt6768 Android 11 (cores 0-5 A55 1.7GHz, 6-7 A75 2.0GHz)",
+  "reps": 5,
+  "runs": 15,
+  "results": [
+    {
+      "name": "yoloworld_s_fp32",
+      "model": "yoloworld_s_fp32.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 960.894,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.2,
+          "temp_after_c": 32.2
+        },
+        {
+          "ok": true,
+          "avg_ms": 964.654,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.2,
+          "temp_after_c": 33.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 969.431,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.5,
+          "temp_after_c": 33.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 974.414,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.5,
+          "temp_after_c": 34.1
+        },
+        {
+          "ok": true,
+          "avg_ms": 976.357,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.1,
+          "temp_after_c": 34.4
+        }
+      ],
+      "median_ms": 969.431,
+      "min_ms": 960.894,
+      "max_ms": 976.357
+    },
+    {
+      "name": "yoloworld_s_fp16w",
+      "model": "yoloworld_s_fp16w.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 985.542,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.4,
+          "temp_after_c": 34.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 1023.06,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.5,
+          "temp_after_c": 34.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 995.499,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.5,
+          "temp_after_c": 35.6
+        },
+        {
+          "ok": true,
+          "avg_ms": 992.446,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.6,
+          "temp_after_c": 35.6
+        },
+        {
+          "ok": true,
+          "avg_ms": 1223.9,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.6,
+          "temp_after_c": 35.8
+        }
+      ],
+      "median_ms": 995.499,
+      "min_ms": 985.542,
+      "max_ms": 1223.9
+    },
+    {
+      "name": "yoloworld_s_dynamic",
+      "model": "yoloworld_s_dynamic.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 485.584,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.8,
+          "temp_after_c": 35.8
+        },
+        {
+          "ok": true,
+          "avg_ms": 588.219,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.8,
+          "temp_after_c": 35.8
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": " iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.\nINFO: Initialized TensorFlow Lite runtime.\nINFO: Created TensorFlow Lite XNNPACK delegate for CPU.\nVERBOSE: Replacing 340 out of 346 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 13 partitions for subgraph 0.",
+          "temp_before_c": 35.8,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        }
+      ],
+      "median_ms": 536.9015,
+      "min_ms": 485.584,
+      "max_ms": 588.219
+    },
+    {
+      "name": "yoloworld_s_mix_ops",
+      "model": "yoloworld_s_mix_ops.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "yw_v4_r6_a16w8",
+      "model": "yw_v4_r6_a16w8.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "yw5_n80_fp32",
+      "model": "yw5_n80_fp32.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "yw5_n1203_fp32",
+      "model": "yw5_n1203_fp32.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "yw5_n80_int8cc",
+      "model": "yw5_n80_int8cc.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "adb: no devices/emulators found",
+          "temp_before_c": null,
+          "temp_after_c": null
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    }
+  ]
+}

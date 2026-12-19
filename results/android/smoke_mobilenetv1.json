@@ -1,0 +1,6 @@
+{"device": "TECNO CE7j, mt6768, Android 11, 8 cores, 5.9GB RAM, USB powered, battery 78%, 33.5C",
+ "tool": "TFLite benchmark_model (nightly android_aarch64, 2026-10-23)",
+ "model": "mobilenet_v1_1.0_224 FP32 (16.9 MB)", "threads": 4, "runs": 50, "warmup": 10,
+ "avg_inference_ms": {"cpu_xnnpack": 33.4, "gpu": 30.5, "nnapi": 54.6},
+ "init_ms": {"cpu_xnnpack": 41, "gpu": 1792, "nnapi": 4531},
+ "note": "smoke test only; single run per delegate, no thermal control; NNAPI slower than CPU (likely vendor/CPU fallback)"}

@@ -1,0 +1,124 @@
+{
+  "name": "rfdetr_s_gpu_fp32",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-25 00:20",
+  "delegates": {
+    "cpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 2126.61,
+          "battery": {
+            "level": "90",
+            "temp_tenths_c": "332",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 2165.84,
+          "battery": {
+            "level": "90",
+            "temp_tenths_c": "341",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 2189.58,
+          "battery": {
+            "level": "90",
+            "temp_tenths_c": "350",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 2165.84
+    },
+    "gpu": {
+      "reps": [
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: TfLiteGpuDelegate Init: BATCH_MATMUL: Not supported batched mat mul case",
+            "ERROR: TfLiteGpuDelegate Prepare: delegate is not initialized",
+            "ERROR: Node number 1258 (TfLiteGpuDelegateV2) failed to prepare.",
+            "ERROR: Restored original execution plan after delegate application failure.",
+            "ERROR: Failed to apply GPU delegate.",
+            "ERROR: Benchmarking failed."
+          ],
+          "nodes_replaced": [
+            "1258",
+            "1258"
+          ],
+          "battery": {
+            "level": "90",
+            "temp_tenths_c": "350",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: TfLiteGpuDelegate Init: BATCH_MATMUL: Not supported batched mat mul case",
+            "ERROR: TfLiteGpuDelegate Prepare: delegate is not initialized",
+            "ERROR: Node number 1258 (TfLiteGpuDelegateV2) failed to prepare.",
+            "ERROR: Restored original execution plan after delegate application failure.",
+            "ERROR: Failed to apply GPU delegate.",
+            "ERROR: Benchmarking failed."
+          ],
+          "nodes_replaced": [
+            "1258",
+            "1258"
+          ],
+          "battery": {
+            "level": "90",
+            "temp_tenths_c": "350",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: TfLiteGpuDelegate Init: BATCH_MATMUL: Not supported batched mat mul case",
+            "ERROR: TfLiteGpuDelegate Prepare: delegate is not initialized",
+            "ERROR: Node number 1258 (TfLiteGpuDelegateV2) failed to prepare.",
+            "ERROR: Restored original execution plan after delegate application failure.",
+            "ERROR: Failed to apply GPU delegate.",
+            "ERROR: Benchmarking failed."
+          ],
+          "nodes_replaced": [
+            "1258",
+            "1258"
+          ],
+          "battery": {
+            "level": "90",
+            "temp_tenths_c": "350",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": null
+    }
+  }
+}

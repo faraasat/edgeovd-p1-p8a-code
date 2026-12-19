@@ -1,0 +1,122 @@
+{
+  "device": "TECNO CE7j, mt6768, Android 11, 4 threads, USB powered, 33-36C",
+  "tool": "TFLite benchmark_model nightly aarch64",
+  "runs": "30 (20 for retests), 5 warmup",
+  "results": [
+    {
+      "model": "YOLO-World S (AGPL, measure only)",
+      "precision": "fp32",
+      "delegate": "cpu_xnnpack",
+      "avg_ms": 992.2
+    },
+    {
+      "model": "YOLO-World S (AGPL, measure only)",
+      "precision": "fp32",
+      "delegate": "gpu",
+      "avg_ms": null,
+      "error": "GPU delegate failed to apply (no detail in log)"
+    },
+    {
+      "model": "YOLO-World S (AGPL, measure only)",
+      "precision": "fp32",
+      "delegate": "nnapi",
+      "avg_ms": null,
+      "error": "NNAPI delegate failed to apply"
+    },
+    {
+      "model": "RF-DETR S",
+      "precision": "fp32",
+      "delegate": "cpu_xnnpack",
+      "avg_ms": 2085.9
+    },
+    {
+      "model": "RF-DETR S",
+      "precision": "fp32",
+      "delegate": "gpu",
+      "avg_ms": 1514.8,
+      "note": "partial: 663/1437 nodes on GPU in 3 partitions; GATHER_ND and TOPK_V2 unsupported, rest XNNPACK"
+    },
+    {
+      "model": "RF-DETR S",
+      "precision": "fp32",
+      "delegate": "nnapi",
+      "avg_ms": null,
+      "error": "ANEURALNETWORKS_BAD_DATA while adding operation"
+    },
+    {
+      "model": "both",
+      "precision": "fp16 (onnx2tf float16 file)",
+      "delegate": "all",
+      "avg_ms": null,
+      "error": "CONV_2D failed to prepare: fp16 input tensor not accepted by TFLite conv kernel; needs fp32 I/O with fp16 weights"
+    }
+  ],
+  "tflite_sizes_mb": {
+    "YOLO-World S fp32": 50.3,
+    "YOLO-World S fp16": 25.2,
+    "RF-DETR S fp32": 115.8,
+    "RF-DETR S fp16": 58.7
+  },
+  "onnx_op_types": {
+    "YOLO-World S": 17,
+    "RF-DETR S": 40
+  },
+  "cpu_fp16_maths_xnnpack_force_fp16_avg_ms": {
+    "YOLO-World S": {
+      "2": 784,
+      "4": 496,
+      "8": 1322
+    },
+    "RF-DETR S": {
+      "2": 1879,
+      "4": 1345,
+      "8": 1067
+    },
+    "runs": 15
+  },
+  "yolo_world_s_precision_variants_4threads_avg_ms": {
+    "fp32_cpu": 992,
+    "fp32_cpu_force_fp16": 496,
+    "fp16_weights_cpu": 946,
+    "fp16_weights_cpu_force_fp16": 460,
+    "int8_cpu": 329,
+    "int8_gpu_partial": 519,
+    "int8_nnapi": "failed ANEURALNETWORKS_BAD_DATA",
+    "runs": 20,
+    "note": "INT8 calibrated on 100 coco128 images; accuracy of INT8 model NOT yet measured"
+  },
+  "yolo_world_s_int8_core_pinning_avg_ms_3reps": {
+    "topology": "cpu0-5 1.7GHz (little), cpu6-7 2.0GHz (big)",
+    "big2_threads2": [
+      625,
+      631,
+      642
+    ],
+    "little6mask_threads4": [
+      325,
+      327,
+      328
+    ],
+    "little6mask_threads6": [
+      261,
+      307,
+      265
+    ],
+    "all_threads3": [
+      435,
+      437,
+      434
+    ],
+    "all_threads4": [
+      327,
+      329,
+      326
+    ],
+    "all_threads8": [
+      254,
+      321,
+      236
+    ],
+    "note": "4 threads very stable (~327 ms); 8 threads fastest but noisy (236-321 ms)"
+  }
+}

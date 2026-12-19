@@ -1,0 +1,91 @@
+{
+  "name": "yoloworld_s_fp32_v80",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-24 03:37",
+  "delegates": {
+    "cpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 985.825,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "333",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 939.306,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "337",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 996.708,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "337",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 985.825
+    },
+    "cpu_fp16": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 482.054,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "346",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 480.583,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "342",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 480.084,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "342",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 480.583
+    }
+  }
+}

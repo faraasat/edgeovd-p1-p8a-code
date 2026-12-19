@@ -1,0 +1,2 @@
+{"note": "cmp of raw output tensors (phone_out*/<build>/<image>.bin) of A36 and A26 against the A07 files, 4 builds x 10 common images per phone; checked 2026-12-20",
+ "a36_vs_a07": {"compared": 40, "differ": 0}, "a26_vs_a07": {"compared": 40, "differ": 0}, "a36_vs_a26": {"compared": 40, "differ": 0}}

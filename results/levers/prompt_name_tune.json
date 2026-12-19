@@ -1,0 +1,71 @@
+{
+ "point": {
+  "AP": 30.484,
+  "APr": 20.677,
+  "APc": 31.648,
+  "APf": 30.602
+ },
+ "official": {
+  "AP": 30.48227125284991,
+  "APr": 20.677016573837832,
+  "APc": 31.64652598851389,
+  "APf": 30.599758275741056
+ },
+ "n_dets": 1000000,
+ "delta_vs_name": {
+  "AP": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "APr": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "APc": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "APf": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ "rare_classes_all": {
+  "n": 19,
+  "improved": 0,
+  "worsened": 0,
+  "tied": 19
+ },
+ "rare_classes_gt_gt2": {
+  "n": 4,
+  "improved": 0,
+  "worsened": 0,
+  "tied": 4
+ },
+ "delta_vs_name_gt_gt2": {
+  "AP": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "APr": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "APc": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "APf": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ }
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.safetensors
+*.npz
+*.pdf

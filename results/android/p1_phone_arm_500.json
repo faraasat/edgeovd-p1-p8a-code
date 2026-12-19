@@ -1,0 +1,77 @@
+{
+ "prereg": "docs/phases/p1-phone-arm.md",
+ "device": "TECNO CE7j mt6768 Android 11 arm64, benchmark_model 4 threads, 1 image per process",
+ "model": "yw6_cal_coco80.tflite (tensor names renamed in place, same length)",
+ "ids_sha1": "8f09f4db5dcc77560adc2f7ceb848fd190446369",
+ "x86_reference_from_p1_kernel_matrix": {
+  "xnnpack": 34.36,
+  "builtin_ref": 34.18,
+  "fp32": 37.37
+ },
+ "phone_xnnpack": {
+  "AP": 0.3443302793577774,
+  "AP50": 0.4903052161108455,
+  "APr": 0.34640630729739635,
+  "APc": 0.3463270653170759,
+  "APf": 0.34373087655379786,
+  "arm": "xnn",
+  "n_requested": 500,
+  "n_ok": 500,
+  "n_failed": 0,
+  "xnn_log_lines": [
+   "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+   "INFO: Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 7 delegate ",
+   "INFO: XNNPACK delegate created."
+  ],
+  "n_dets": 500000,
+  "phone_inf_ms_mean": 410.947372,
+  "wall_s": 844.1369850635529,
+  "validity_vs_mac_litert_xnn": {
+   "n_images": 20,
+   "min_cos_per_output": [
+    0.9949522614479065,
+    0.9953150749206543,
+    0.9914168119430542,
+    0.9863274693489075,
+    0.9831494688987732,
+    0.9900968670845032
+   ],
+   "max_abs_diff": 18.428558349609375
+  }
+ },
+ "phone_no_xnnpack_builtin_neon": {
+  "AP": 0.3437088436662992,
+  "AP50": 0.49288868986846956,
+  "APr": 0.3441144114411441,
+  "APc": 0.3403152943826564,
+  "APf": 0.34461369263688574,
+  "arm": "noxnn",
+  "n_requested": 500,
+  "n_ok": 500,
+  "n_failed": 0,
+  "xnn_log_lines": [],
+  "n_dets": 500000,
+  "phone_inf_ms_mean": null,
+  "wall_s": 1304.5419371128082,
+  "validity_vs_mac_litert_xnn": {
+   "n_images": 20,
+   "min_cos_per_output": [
+    0.9925060868263245,
+    0.9900725483894348,
+    0.9874882698059082,
+    0.9838211536407471,
+    0.9641405344009399,
+    0.9849904775619507
+   ],
+   "max_abs_diff": 30.528118133544922
+  },
+  "note": "phone_inf_ms_mean not parsed for this arm (log format differs); latency is not claimed here"
+ },
+ "deltas": {
+  "phone_xnn_minus_x86_xnn": 0.07,
+  "phone_xnn_minus_x86_ref": 0.25,
+  "phone_noxnn_minus_phone_xnn": -0.06
+ },
+ "determinism_rerun": "not done",
+ "scripts": "scripts/bench/p1_phone_arm_drive.py, p1_phone_arm_common.py"
+}

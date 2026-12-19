@@ -1,0 +1,123 @@
+{
+  "name": "rfdetr_s_gpu_b4_fp32",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-25 01:10",
+  "delegates": {
+    "cpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 2160.05,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "332",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 2166.95,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "345",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 2171.0,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "350",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 2166.95
+    },
+    "cpu_fp16": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 1172.73,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "358",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 1025.8,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "354",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 1014.69,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "354",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 1025.8
+    },
+    "gpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 1325.78,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "355",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 1308.8,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "355",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 1317.75,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "352",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 1317.75
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "yoloworld_s_fp16w_v80",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-24 03:40",
+  "delegates": {
+    "cpu_fp16": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 475.839,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "348",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 477.625,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "348",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 481.472,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "348",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 477.625
+    }
+  }
+}

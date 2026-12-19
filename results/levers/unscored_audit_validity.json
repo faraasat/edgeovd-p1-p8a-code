@@ -1,0 +1,118 @@
+{
+ "n_img": 4809,
+ "n_det_ge_0.5": 9285,
+ "strata_by_group": {
+  "rare": {
+   "unsc": 1240,
+   "tp": 1,
+   "fp": 1,
+   "negfp": 1,
+   "ign": 0,
+   "n": 1242
+  },
+  "common": {
+   "unsc": 2171,
+   "tp": 47,
+   "fp": 16,
+   "negfp": 12,
+   "ign": 0,
+   "n": 2234
+  },
+  "frequent": {
+   "unsc": 3186,
+   "tp": 2501,
+   "fp": 104,
+   "negfp": 9,
+   "ign": 18,
+   "n": 5809
+  }
+ },
+ "auroc_siglip_vl_all_labelled_FP": {
+  "point": 0.7066,
+  "ci95": [
+   0.6518,
+   0.7599
+  ],
+  "n_pos": 2549,
+  "n_neg": 121
+ },
+ "auroc_siglip_vl_verified_negative_FP": {
+  "point": 0.9303,
+  "ci95": [
+   0.8821,
+   0.9698
+  ],
+  "n_pos": 2549,
+  "n_neg": 22
+ },
+ "auroc_siglip_softmax_all_labelled_FP": {
+  "point": 0.7342,
+  "ci95": [
+   0.6852,
+   0.7872
+  ],
+  "n_pos": 2549,
+  "n_neg": 121
+ },
+ "auroc_siglip_softmax_verified_negative_FP": {
+  "point": 0.9672,
+  "ci95": [
+   0.9474,
+   0.9827
+  ],
+  "n_pos": 2549,
+  "n_neg": 22
+ },
+ "auroc_clip_vl_all_labelled_FP": {
+  "point": 0.6073,
+  "ci95": [
+   0.5522,
+   0.6643
+  ],
+  "n_pos": 2549,
+  "n_neg": 121
+ },
+ "auroc_clip_vl_verified_negative_FP": {
+  "point": 0.7927,
+  "ci95": [
+   0.6698,
+   0.8866
+  ],
+  "n_pos": 2549,
+  "n_neg": 22
+ },
+ "auroc_clip_softmax_all_labelled_FP": {
+  "point": 0.6658,
+  "ci95": [
+   0.6166,
+   0.7194
+  ],
+  "n_pos": 2549,
+  "n_neg": 121
+ },
+ "auroc_clip_softmax_verified_negative_FP": {
+  "point": 0.8678,
+  "ci95": [
+   0.8083,
+   0.9234
+  ],
+  "n_pos": 2549,
+  "n_neg": 22
+ },
+ "auroc_siglip_vl_all_labelled_FP_rare": {
+  "n_pos": 1,
+  "n_neg": 1,
+  "point": null
+ },
+ "auroc_siglip_vl_all_labelled_FP_common": {
+  "n_pos": 47,
+  "n_neg": 16,
+  "point": 0.8856
+ },
+ "auroc_siglip_vl_all_labelled_FP_frequent": {
+  "n_pos": 2501,
+  "n_neg": 104,
+  "point": 0.6725
+ },
+ "kill_K1_primary_auroc_lt_0.85": true
+}

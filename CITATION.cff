@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the associated papers."
+title: "Code for EdgeOVD-Bench and Training-Free Levers for Open-Vocabulary Detection"
+type: software
+authors:
+  - family-names: Ali
+    given-names: Farasat
+    orcid: "https://orcid.org/0009-0006-8761-5017"
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/faraasat/edgeovd-p1-p8a-code"
+abstract: "Scripts, stored result summaries and number-trace checks behind two papers on edge open-vocabulary detection."
+references:
+  - type: article
+    title: "EdgeOVD-Bench: Calibration Draws, Prompt Vocabulary and Delegate Coverage in Edge Open-Vocabulary Detection, with a Reporting Checklist"
+    authors:
+      - family-names: Ali
+        given-names: Farasat
+  - type: article
+    title: "Training-Free Levers for Open-Vocabulary Detection: Fifteen Decided Tests of Twenty-One, and a Replication on a Second Detector"
+    authors:
+      - family-names: Ali
+        given-names: Farasat

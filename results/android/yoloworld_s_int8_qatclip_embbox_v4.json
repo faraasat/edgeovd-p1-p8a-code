@@ -1,0 +1,59 @@
+{
+  "name": "yoloworld_s_int8_qatclip_embbox",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-26 20:05",
+  "delegates": {
+    "cpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 407.954,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "328",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 389.218,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "329",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 391.126,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "328",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 391.126
+    }
+  }
+}

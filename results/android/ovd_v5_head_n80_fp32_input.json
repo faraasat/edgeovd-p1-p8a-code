@@ -1,0 +1,59 @@
+{
+  "name": "ovd_v5_head_n80_fp32_input",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-27 00:06",
+  "delegates": {
+    "cpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 65.43430000000001,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "337",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 65.8088,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "337",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 65.55510000000001,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "337",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 65.55510000000001
+    }
+  }
+}

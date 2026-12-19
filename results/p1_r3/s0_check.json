@@ -1,0 +1,33 @@
+{
+ "note": "S0 check by hand (Spearman over 5 seeds with stored per-draw TFLite REF min/max AP, n=128); sources results/ovd_int8_v6_calsize_runs.json (v6b_new_runs_first1000) and ~/research-store/edgeovd/p1r3/yw_main/yw_n128_s{5..9}.json",
+ "seeds": [
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "tflite_ref_minmax_ap": [
+  26.61,
+  26.29,
+  21.83,
+  27.21,
+  22.54
+ ],
+ "sim_minmax_ap": [
+  31.22,
+  30.81,
+  30.47,
+  30.67,
+  30.63
+ ],
+ "spearman": 0.7,
+ "sim_fp32_ap": 30.933124690307395,
+ "tflite_fp32_ap": 30.15,
+ "kl_width_yw_n128_s0": {
+  "median_ratio_kl_to_minmax_width": 0.363,
+  "fraction_tensors_below_half": 0.69,
+  "n_tensors": 74,
+  "source": "~/research-store/edgeovd/p1r3/yw_main/yw_n128_s0.json ranges (by hand)"
+ }
+}

@@ -1,0 +1,353 @@
+{
+ "note": "Mac wall-clock PROXY, single-thread numpy NMS (llmcv.decode_levers), 200 test images, machine under heavy load from other jobs (load avg 6-27) so absolute ms are inflated and noisy; phone NMS cost UNMEASURED. NMS candidate count is capped at K=12000 per image (real pre-NMS median 56582).",
+ "rows": [
+  {
+   "setting": "plain B=50 (NMS stops after B kept)",
+   "median_ms": 13.943499987362884,
+   "p90_ms": 14.631949993781744,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "plain B=100 (NMS stops after B kept)",
+   "median_ms": 27.09402100299485,
+   "p90_ms": 28.32179159449879,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "plain B=200 (NMS stops after B kept)",
+   "median_ms": 52.17562449979596,
+   "p90_ms": 55.07546630688012,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "plain B=300 (NMS stops after B kept)",
+   "median_ms": 74.86860451172106,
+   "p90_ms": 77.5134911033092,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "plain B=1000 (NMS stops after B kept)",
+   "median_ms": 192.05120799597353,
+   "p90_ms": 208.42571218090598,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.5_cls pool1000 + top-300",
+   "median_ms": 168.24374999850988,
+   "p90_ms": 181.28467019705568,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.6_cls pool1000 + top-300",
+   "median_ms": 179.57483349891845,
+   "p90_ms": 193.15612498030532,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.7_cls pool1000 + top-300",
+   "median_ms": 193.91818750591483,
+   "p90_ms": 210.12159140082076,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.8_cls pool1000 + top-300",
+   "median_ms": 210.58770800300408,
+   "p90_ms": 229.2847380915191,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.5_agn pool1000 + top-300",
+   "median_ms": 6.151082998258062,
+   "p90_ms": 9.641937213018537,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.6_agn pool1000 + top-300",
+   "median_ms": 7.83660399611108,
+   "p90_ms": 12.612091584014705,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.7_agn pool1000 + top-300",
+   "median_ms": 10.401645486126654,
+   "p90_ms": 17.707850006991066,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "NMS 0.8_agn pool1000 + top-300",
+   "median_ms": 14.535541500663385,
+   "p90_ms": 26.52702559134923,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "thr 0.001 NMS 0.7 cls pool1000 + top-300",
+   "median_ms": 193.68027050222736,
+   "p90_ms": 210.34267080540303,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "thr 0.005 NMS 0.7 cls pool1000 + top-300",
+   "median_ms": 146.6482500109123,
+   "p90_ms": 193.9294125098968,
+   "n_cand_after_thr_median": 9798.0
+  },
+  {
+   "setting": "thr 0.01 NMS 0.7 cls pool1000 + top-300",
+   "median_ms": 43.09110451140441,
+   "p90_ms": 179.61890869191845,
+   "n_cand_after_thr_median": 4367.5
+  },
+  {
+   "setting": "thr 0.02 NMS 0.7 cls pool1000 + top-300",
+   "median_ms": 9.60114598274231,
+   "p90_ms": 56.82670829701236,
+   "n_cand_after_thr_median": 1845.5
+  },
+  {
+   "setting": "thr 0.05 NMS 0.7 cls pool1000 + top-300",
+   "median_ms": 1.7644585022935644,
+   "p90_ms": 7.360545211122371,
+   "n_cand_after_thr_median": 612.5
+  },
+  {
+   "setting": "offset B=50 {\"b\": [0, 0, 0.0]} (pool1000 + select)",
+   "median_ms": 184.64529149059672,
+   "p90_ms": 202.68310391402335,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "quota B=50 {\"q_r\": 0, \"q_c\": 0} (pool1000 + select)",
+   "median_ms": 179.5854164956836,
+   "p90_ms": 192.76837118377443,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "classcap B=50 {\"m\": 20} (pool1000 + select)",
+   "median_ms": 181.83427049370948,
+   "p90_ms": 199.50693329446946,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "offset B=100 {\"b\": [0, 0, 0.0]} (pool1000 + select)",
+   "median_ms": 178.98160399636254,
+   "p90_ms": 192.68665829731617,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "quota B=100 {\"q_r\": 0.2, \"q_c\": 0} (pool1000 + select)",
+   "median_ms": 180.73831249785144,
+   "p90_ms": 193.83858781366143,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "classcap B=100 {\"m\": 20} (pool1000 + select)",
+   "median_ms": 174.4266874884488,
+   "p90_ms": 188.22634940152057,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "offset B=200 {\"b\": [0, 0, 0.0]} (pool1000 + select)",
+   "median_ms": 167.63318750599865,
+   "p90_ms": 179.49985830055084,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "quota B=200 {\"q_r\": 0, \"q_c\": 0} (pool1000 + select)",
+   "median_ms": 168.02485402149614,
+   "p90_ms": 179.80102109722793,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "classcap B=200 {\"m\": 20} (pool1000 + select)",
+   "median_ms": 167.9782499995781,
+   "p90_ms": 180.5163381184684,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "offset B=300 {\"b\": [0, 0, 0.0]} (pool1000 + select)",
+   "median_ms": 168.2850409997627,
+   "p90_ms": 179.92959578696173,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "quota B=300 {\"q_r\": 0, \"q_c\": 0} (pool1000 + select)",
+   "median_ms": 167.8024374996312,
+   "p90_ms": 179.71207440132275,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "classcap B=300 {\"m\": 20} (pool1000 + select)",
+   "median_ms": 167.84116698545404,
+   "p90_ms": 180.5903996952111,
+   "n_cand_after_thr_median": 12000.0
+  },
+  {
+   "setting": "select plain B=50 {}",
+   "median_ms": 0.0010420044418424368,
+   "p90_ms": 0.0018749880837276578,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=50 {\"b\": [0, 0, 0.0]}",
+   "median_ms": 0.009624985978007317,
+   "p90_ms": 0.010463088983669879,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=50 {\"q_r\": 0, \"q_c\": 0}",
+   "median_ms": 0.006541988113895059,
+   "p90_ms": 0.006958097219467163,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=50 {\"m\": 20}",
+   "median_ms": 0.14124999870546162,
+   "p90_ms": 0.15183719515334815,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=50 {\"b\": [1.0, 0.0, 0.0]}",
+   "median_ms": 0.019917002646252513,
+   "p90_ms": 0.02133810776285827,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=50 {\"q_r\": 0.2, \"q_c\": 0.2}",
+   "median_ms": 0.006499991286545992,
+   "p90_ms": 0.006874994141981006,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=50 {\"m\": 3}",
+   "median_ms": 0.1398544991388917,
+   "p90_ms": 0.14775421586818993,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select plain B=100 {}",
+   "median_ms": 0.0010420044418424368,
+   "p90_ms": 0.0011250085663050413,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=100 {\"b\": [0, 0, 0.0]}",
+   "median_ms": 0.010082992957904935,
+   "p90_ms": 0.010500021744519472,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=100 {\"q_r\": 0.2, \"q_c\": 0}",
+   "median_ms": 0.006709014996886253,
+   "p90_ms": 0.00695799826644361,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=100 {\"m\": 20}",
+   "median_ms": 0.14068750897422433,
+   "p90_ms": 0.14662501052953303,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=100 {\"b\": [1.0, 0.0, 0.0]}",
+   "median_ms": 0.02095801755785942,
+   "p90_ms": 0.024004204897210005,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=100 {\"q_r\": 0.2, \"q_c\": 0.2}",
+   "median_ms": 0.007208000170066953,
+   "p90_ms": 0.008542003342881799,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=100 {\"m\": 3}",
+   "median_ms": 0.14231250679586083,
+   "p90_ms": 0.15112501569092274,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select plain B=200 {}",
+   "median_ms": 0.0011250085663050413,
+   "p90_ms": 0.001207983586937189,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=200 {\"b\": [0, 0, 0.0]}",
+   "median_ms": 0.011249998351559043,
+   "p90_ms": 0.011791998986154795,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=200 {\"q_r\": 0, \"q_c\": 0}",
+   "median_ms": 0.0069160014390945435,
+   "p90_ms": 0.007254199590533973,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=200 {\"m\": 20}",
+   "median_ms": 0.14233349065762013,
+   "p90_ms": 0.14717442099936306,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=200 {\"b\": [1.0, 0.0, 0.0]}",
+   "median_ms": 0.021167012164369226,
+   "p90_ms": 0.022334017558023334,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=200 {\"q_r\": 0.2, \"q_c\": 0.2}",
+   "median_ms": 0.00666698906570673,
+   "p90_ms": 0.00695799826644361,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=200 {\"m\": 3}",
+   "median_ms": 0.14372899022419006,
+   "p90_ms": 0.15349997847806662,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select plain B=300 {}",
+   "median_ms": 0.0010840012691915035,
+   "p90_ms": 0.001167005393654108,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=300 {\"b\": [0, 0, 0.0]}",
+   "median_ms": 0.012208009138703346,
+   "p90_ms": 0.012750009773299098,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=300 {\"q_r\": 0, \"q_c\": 0}",
+   "median_ms": 0.006833011866547167,
+   "p90_ms": 0.0071712187491357335,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=300 {\"m\": 20}",
+   "median_ms": 0.14047948934603482,
+   "p90_ms": 0.14745799417141825,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select offset B=300 {\"b\": [1.0, 0.0, 0.0]}",
+   "median_ms": 0.022541993530467153,
+   "p90_ms": 0.02559638523962349,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select quota B=300 {\"q_r\": 0.2, \"q_c\": 0.2}",
+   "median_ms": 0.006832997314631939,
+   "p90_ms": 0.007088089478202165,
+   "n_cand_after_thr_median": 1000.0
+  },
+  {
+   "setting": "select classcap B=300 {\"m\": 3}",
+   "median_ms": 0.14435448974836618,
+   "p90_ms": 0.153650002903305,
+   "n_cand_after_thr_median": 1000.0
+  }
+ ]
+}

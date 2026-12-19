@@ -1,0 +1,523 @@
+{
+  "date": "2026-10-28 13:27",
+  "device": "TECNO CE7j mt6768 Android 11 (cores 0-5 A55 1.7GHz, 6-7 A75 2.0GHz)",
+  "reps": 5,
+  "runs": 15,
+  "results": [
+    {
+      "name": "clip_fp32_4t",
+      "model": "clip_vit_b32_float32.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 301.77,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.3,
+          "temp_after_c": 32.3
+        },
+        {
+          "ok": true,
+          "avg_ms": 286.985,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.3,
+          "temp_after_c": 32.3
+        },
+        {
+          "ok": true,
+          "avg_ms": 286.497,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.8,
+          "temp_after_c": 32.8
+        },
+        {
+          "ok": true,
+          "avg_ms": 294.303,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.8,
+          "temp_after_c": 32.8
+        },
+        {
+          "ok": true,
+          "avg_ms": 298.824,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.8,
+          "temp_after_c": 32.8
+        }
+      ],
+      "median_ms": 294.303,
+      "min_ms": 286.497,
+      "max_ms": 301.77
+    },
+    {
+      "name": "clip_fp32_big2",
+      "model": "clip_vit_b32_float32.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 2,
+      "mask": "c0",
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 396.418,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 32.8,
+          "temp_after_c": 32.8
+        },
+        {
+          "ok": true,
+          "avg_ms": 396.715,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.1,
+          "temp_after_c": 33.1
+        },
+        {
+          "ok": true,
+          "avg_ms": 399.669,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.1,
+          "temp_after_c": 33.1
+        },
+        {
+          "ok": true,
+          "avg_ms": 399.084,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.1,
+          "temp_after_c": 33.9
+        },
+        {
+          "ok": true,
+          "avg_ms": 401.901,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.9,
+          "temp_after_c": 33.9
+        }
+      ],
+      "median_ms": 399.084,
+      "min_ms": 396.418,
+      "max_ms": 401.901
+    },
+    {
+      "name": "clip_fp16w_4t",
+      "model": "clip_vit_b32_float16.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "clip_fp16w_big2",
+      "model": "clip_vit_b32_float16.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 2,
+      "mask": "c0",
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.5,
+          "temp_after_c": 33.5
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "clip_fp16w_fp16math_4t",
+      "model": "clip_vit_b32_float16.tflite",
+      "flags": "--use_xnnpack=true --xnnpack_force_fp16=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.6,
+          "temp_after_c": 33.6
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.4,
+          "temp_after_c": 33.4
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "clip_fp16w_fp16math_big2",
+      "model": "clip_vit_b32_float16.tflite",
+      "flags": "--use_xnnpack=true --xnnpack_force_fp16=true",
+      "threads": 2,
+      "mask": "c0",
+      "reps": [
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.4,
+          "temp_after_c": 33.4
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.4,
+          "temp_after_c": 33.4
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.4,
+          "temp_after_c": 33.4
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.3,
+          "temp_after_c": 33.3
+        },
+        {
+          "ok": false,
+          "avg_ms": null,
+          "std_ms": null,
+          "err": "ate for CPU.\nERROR: tensorflow/lite/kernels/conv.cc:360 input_type == kTfLiteFloat32 || input_type == kTfLiteUInt8 || input_type == kTfLiteInt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed.",
+          "temp_before_c": 33.3,
+          "temp_after_c": 33.3
+        }
+      ],
+      "median_ms": null,
+      "min_ms": null,
+      "max_ms": null
+    },
+    {
+      "name": "yw_dynint8_v80_4t",
+      "model": "yoloworld_s_dynamic.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 496.332,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.3,
+          "temp_after_c": 33.7
+        },
+        {
+          "ok": true,
+          "avg_ms": 491.499,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.7,
+          "temp_after_c": 33.7
+        },
+        {
+          "ok": true,
+          "avg_ms": 493.205,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.7,
+          "temp_after_c": 33.7
+        },
+        {
+          "ok": true,
+          "avg_ms": 513.817,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.7,
+          "temp_after_c": 33.7
+        },
+        {
+          "ok": true,
+          "avg_ms": 489.324,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.8,
+          "temp_after_c": 33.8
+        }
+      ],
+      "median_ms": 493.205,
+      "min_ms": 489.324,
+      "max_ms": 513.817
+    },
+    {
+      "name": "yw_dynint8_v80_big2",
+      "model": "yoloworld_s_dynamic.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 2,
+      "mask": "c0",
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 795.166,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 33.8,
+          "temp_after_c": 34.4
+        },
+        {
+          "ok": true,
+          "avg_ms": 795.399,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.4,
+          "temp_after_c": 34.4
+        },
+        {
+          "ok": true,
+          "avg_ms": 805.686,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.0,
+          "temp_after_c": 34.0
+        },
+        {
+          "ok": true,
+          "avg_ms": 802.671,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.0,
+          "temp_after_c": 34.0
+        },
+        {
+          "ok": true,
+          "avg_ms": 794.377,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.0,
+          "temp_after_c": 34.6
+        }
+      ],
+      "median_ms": 795.399,
+      "min_ms": 794.377,
+      "max_ms": 805.686
+    },
+    {
+      "name": "yw5_n1203_int8cc_4t",
+      "model": "yw5_n1203_int8cc.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 4,
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 376.696,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.5,
+          "temp_after_c": 34.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 376.477,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.5,
+          "temp_after_c": 34.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 374.6,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.5,
+          "temp_after_c": 34.5
+        },
+        {
+          "ok": true,
+          "avg_ms": 377.456,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.5,
+          "temp_after_c": 35.1
+        },
+        {
+          "ok": true,
+          "avg_ms": 371.791,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.1,
+          "temp_after_c": 35.1
+        }
+      ],
+      "median_ms": 376.477,
+      "min_ms": 371.791,
+      "max_ms": 377.456
+    },
+    {
+      "name": "yw5_n1203_int8cc_big2",
+      "model": "yw5_n1203_int8cc.tflite",
+      "flags": "--use_xnnpack=true",
+      "threads": 2,
+      "mask": "c0",
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 691.672,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.1,
+          "temp_after_c": 35.1
+        },
+        {
+          "ok": true,
+          "avg_ms": 691.036,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 35.1,
+          "temp_after_c": 34.9
+        },
+        {
+          "ok": true,
+          "avg_ms": 695.235,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.9,
+          "temp_after_c": 34.9
+        },
+        {
+          "ok": true,
+          "avg_ms": 689.659,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.9,
+          "temp_after_c": 34.9
+        },
+        {
+          "ok": true,
+          "avg_ms": 691.061,
+          "std_ms": null,
+          "err": null,
+          "temp_before_c": 34.9,
+          "temp_after_c": 35.2
+        }
+      ],
+      "median_ms": 691.061,
+      "min_ms": 689.659,
+      "max_ms": 695.235
+    }
+  ]
+}

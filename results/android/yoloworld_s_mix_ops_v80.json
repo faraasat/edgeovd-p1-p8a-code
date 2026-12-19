@@ -1,0 +1,124 @@
+{
+  "name": "yoloworld_s_mix_ops",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 15,
+  "date": "2026-10-24 13:59",
+  "delegates": {
+    "cpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 462.519,
+          "battery": {
+            "level": "95",
+            "temp_tenths_c": "332",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 438.426,
+          "battery": {
+            "level": "95",
+            "temp_tenths_c": "332",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": true,
+          "avg_ms": 424.423,
+          "battery": {
+            "level": "95",
+            "temp_tenths_c": "336",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 438.426
+    },
+    "cpu_fp16": {
+      "reps": [
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime"
+          ],
+          "nodes_replaced": [
+            "504",
+            "510"
+          ],
+          "battery": {
+            "level": "96",
+            "temp_tenths_c": "338",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime"
+          ],
+          "nodes_replaced": [
+            "504",
+            "510"
+          ],
+          "battery": {
+            "level": "96",
+            "temp_tenths_c": "338",
+            "usb_powered": "true"
+          }
+        },
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime",
+            "ERROR: failed to create XNNPACK runtime"
+          ],
+          "nodes_replaced": [
+            "504",
+            "510"
+          ],
+          "battery": {
+            "level": "96",
+            "temp_tenths_c": "338",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": null
+    }
+  }
+}

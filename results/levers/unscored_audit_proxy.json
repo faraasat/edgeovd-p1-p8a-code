@@ -1,0 +1,617 @@
+{
+ "tau_siglip_spec0.9_pooled_FP": 0.5874719619750977,
+ "n_sample": 601,
+ "smol_pos_rate_by_label": {
+  "rare_unscored": {
+   "n": 120,
+   "smol_pos": 0.142,
+   "siglip_pos": 0.008
+  },
+  "rare_TP": {
+   "n": 1,
+   "smol_pos": 0.0,
+   "siglip_pos": 1.0
+  },
+  "rare_FP": {
+   "n": 1,
+   "smol_pos": 0.0,
+   "siglip_pos": 0.0
+  },
+  "common_unscored": {
+   "n": 120,
+   "smol_pos": 0.208,
+   "siglip_pos": 0.042
+  },
+  "common_TP": {
+   "n": 47,
+   "smol_pos": 0.596,
+   "siglip_pos": 0.319
+  },
+  "common_FP": {
+   "n": 16,
+   "smol_pos": 0.188,
+   "siglip_pos": 0.0
+  },
+  "frequent_unscored": {
+   "n": 120,
+   "smol_pos": 0.417,
+   "siglip_pos": 0.1
+  },
+  "frequent_TP": {
+   "n": 72,
+   "smol_pos": 0.764,
+   "siglip_pos": 0.25
+  },
+  "frequent_FP": {
+   "n": 104,
+   "smol_pos": 0.5,
+   "siglip_pos": 0.125
+  }
+ },
+ "smol_auroc_scored_TP_vs_FP_sample": 0.6661,
+ "siglip_auroc_scored_TP_vs_FP_sample": 0.705,
+ "spot60": {
+  "n": 60,
+  "disagree": 21,
+  "disagree_rate": 0.35,
+  "siglip_pos": 7,
+  "smol_pos": 24,
+  "by_stratum_disagree": {
+   "unscored": [
+    13,
+    45
+   ],
+   "TP": [
+    4,
+    8
+   ],
+   "FP": [
+    4,
+    7
+   ]
+  },
+  "rows": [
+   {
+    "idx": 1128603,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "steak knife",
+    "det_score": 0.549,
+    "siglip_vl": -4.149,
+    "smol_logit_diff": -2.516
+   },
+   {
+    "idx": 798909,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "table-tennis table",
+    "det_score": 0.528,
+    "siglip_vl": -14.065,
+    "smol_logit_diff": -1.415
+   },
+   {
+    "idx": 945901,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "bulletproof vest",
+    "det_score": 0.674,
+    "siglip_vl": -7.597,
+    "smol_logit_diff": 0.547
+   },
+   {
+    "idx": 227400,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "halter top",
+    "det_score": 0.62,
+    "siglip_vl": -7.029,
+    "smol_logit_diff": -2.318
+   },
+   {
+    "idx": 907200,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "sofa bed",
+    "det_score": 0.629,
+    "siglip_vl": -5.082,
+    "smol_logit_diff": -0.432
+   },
+   {
+    "idx": 833402,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "sofa bed",
+    "det_score": 0.683,
+    "siglip_vl": -3.11,
+    "smol_logit_diff": 0.192
+   },
+   {
+    "idx": 1042801,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "pug-dog",
+    "det_score": 0.505,
+    "siglip_vl": -8.913,
+    "smol_logit_diff": -0.095
+   },
+   {
+    "idx": 515401,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "pan (metal container)",
+    "det_score": 0.641,
+    "siglip_vl": -3.513,
+    "smol_logit_diff": -0.47
+   },
+   {
+    "idx": 762001,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "tobacco pipe",
+    "det_score": 0.563,
+    "siglip_vl": -5.419,
+    "smol_logit_diff": -3.763
+   },
+   {
+    "idx": 1399500,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "bolo tie",
+    "det_score": 0.652,
+    "siglip_vl": -8.006,
+    "smol_logit_diff": -2.043
+   },
+   {
+    "idx": 1364400,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "cigar box",
+    "det_score": 0.521,
+    "siglip_vl": -4.936,
+    "smol_logit_diff": -6.674
+   },
+   {
+    "idx": 672005,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "paperweight",
+    "det_score": 0.538,
+    "siglip_vl": -7.866,
+    "smol_logit_diff": -2.275
+   },
+   {
+    "idx": 485700,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "cream pitcher",
+    "det_score": 0.857,
+    "siglip_vl": -2.786,
+    "smol_logit_diff": -3.871
+   },
+   {
+    "idx": 460803,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "halter top",
+    "det_score": 0.533,
+    "siglip_vl": 2.371,
+    "smol_logit_diff": -2.918
+   },
+   {
+    "idx": 1000800,
+    "grp": 0,
+    "label": "unscored",
+    "cls": "milk can",
+    "det_score": 0.601,
+    "siglip_vl": -4.719,
+    "smol_logit_diff": 0.761
+   },
+   {
+    "idx": 1242602,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "pea (food)",
+    "det_score": 0.558,
+    "siglip_vl": -2.161,
+    "smol_logit_diff": -3.84
+   },
+   {
+    "idx": 1348201,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "sweat pants",
+    "det_score": 0.658,
+    "siglip_vl": -4.811,
+    "smol_logit_diff": 0.775
+   },
+   {
+    "idx": 1073701,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "sweat pants",
+    "det_score": 0.587,
+    "siglip_vl": -2.237,
+    "smol_logit_diff": -0.376
+   },
+   {
+    "idx": 107401,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "coffeepot",
+    "det_score": 0.607,
+    "siglip_vl": -0.357,
+    "smol_logit_diff": -1.714
+   },
+   {
+    "idx": 1059008,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "rocking chair",
+    "det_score": 0.515,
+    "siglip_vl": -2.858,
+    "smol_logit_diff": -0.988
+   },
+   {
+    "idx": 362703,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "beer can",
+    "det_score": 0.544,
+    "siglip_vl": -6.198,
+    "smol_logit_diff": -1.822
+   },
+   {
+    "idx": 689106,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "bat (animal)",
+    "det_score": 0.542,
+    "siglip_vl": -11.939,
+    "smol_logit_diff": -2.835
+   },
+   {
+    "idx": 196206,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "sweat pants",
+    "det_score": 0.507,
+    "siglip_vl": 0.538,
+    "smol_logit_diff": -1.478
+   },
+   {
+    "idx": 1160409,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "legging (clothing)",
+    "det_score": 0.533,
+    "siglip_vl": -11.256,
+    "smol_logit_diff": -0.831
+   },
+   {
+    "idx": 1099502,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "bull",
+    "det_score": 0.528,
+    "siglip_vl": -2.396,
+    "smol_logit_diff": -2.456
+   },
+   {
+    "idx": 1414205,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "canister",
+    "det_score": 0.537,
+    "siglip_vl": -6.448,
+    "smol_logit_diff": 1.065
+   },
+   {
+    "idx": 667501,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "canister",
+    "det_score": 0.795,
+    "siglip_vl": -2.641,
+    "smol_logit_diff": -0.926
+   },
+   {
+    "idx": 1178700,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "jeep",
+    "det_score": 0.569,
+    "siglip_vl": -4.13,
+    "smol_logit_diff": -2.111
+   },
+   {
+    "idx": 388201,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "bunk bed",
+    "det_score": 0.534,
+    "siglip_vl": -4.633,
+    "smol_logit_diff": 0.593
+   },
+   {
+    "idx": 1141504,
+    "grp": 1,
+    "label": "unscored",
+    "cls": "sour cream",
+    "det_score": 0.506,
+    "siglip_vl": -9.695,
+    "smol_logit_diff": -1.42
+   },
+   {
+    "idx": 1170900,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "toilet",
+    "det_score": 0.736,
+    "siglip_vl": -0.26,
+    "smol_logit_diff": 0.378
+   },
+   {
+    "idx": 54900,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "cooler (for food)",
+    "det_score": 0.577,
+    "siglip_vl": -2.065,
+    "smol_logit_diff": -2.461
+   },
+   {
+    "idx": 1001402,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "paper towel",
+    "det_score": 0.56,
+    "siglip_vl": -8.037,
+    "smol_logit_diff": -2.207
+   },
+   {
+    "idx": 290702,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "lampshade",
+    "det_score": 0.64,
+    "siglip_vl": -0.331,
+    "smol_logit_diff": 0.949
+   },
+   {
+    "idx": 804601,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "armchair",
+    "det_score": 0.527,
+    "siglip_vl": -2.428,
+    "smol_logit_diff": -0.156
+   },
+   {
+    "idx": 930900,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "bracelet",
+    "det_score": 0.594,
+    "siglip_vl": -4.658,
+    "smol_logit_diff": 1.998
+   },
+   {
+    "idx": 894001,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "polo shirt",
+    "det_score": 0.512,
+    "siglip_vl": -7.573,
+    "smol_logit_diff": -6.143
+   },
+   {
+    "idx": 1396801,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "tank (storage vessel)",
+    "det_score": 0.579,
+    "siglip_vl": -13.968,
+    "smol_logit_diff": -3.086
+   },
+   {
+    "idx": 326101,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "sink",
+    "det_score": 0.681,
+    "siglip_vl": 2.069,
+    "smol_logit_diff": 2.256
+   },
+   {
+    "idx": 1414202,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "choker",
+    "det_score": 0.615,
+    "siglip_vl": -2.003,
+    "smol_logit_diff": -3.156
+   },
+   {
+    "idx": 839702,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "boot",
+    "det_score": 0.505,
+    "siglip_vl": -4.193,
+    "smol_logit_diff": -3.227
+   },
+   {
+    "idx": 1129500,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "bench",
+    "det_score": 0.758,
+    "siglip_vl": 0.487,
+    "smol_logit_diff": 4.229
+   },
+   {
+    "idx": 1133108,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "cooler (for food)",
+    "det_score": 0.557,
+    "siglip_vl": -8.166,
+    "smol_logit_diff": -2.131
+   },
+   {
+    "idx": 26104,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "cap (headwear)",
+    "det_score": 0.508,
+    "siglip_vl": -1.667,
+    "smol_logit_diff": 1.905
+   },
+   {
+    "idx": 1203605,
+    "grp": 2,
+    "label": "unscored",
+    "cls": "water bottle",
+    "det_score": 0.532,
+    "siglip_vl": -0.179,
+    "smol_logit_diff": 1.767
+   },
+   {
+    "idx": 1029300,
+    "grp": 2,
+    "label": "TP",
+    "cls": "suitcase",
+    "det_score": 0.66,
+    "siglip_vl": 0.153,
+    "smol_logit_diff": 4.189
+   },
+   {
+    "idx": 831901,
+    "grp": 2,
+    "label": "TP",
+    "cls": "bow-tie",
+    "det_score": 0.719,
+    "siglip_vl": 2.67,
+    "smol_logit_diff": 1.824
+   },
+   {
+    "idx": 180901,
+    "grp": 1,
+    "label": "TP",
+    "cls": "rocking chair",
+    "det_score": 0.742,
+    "siglip_vl": 2.321,
+    "smol_logit_diff": -0.149
+   },
+   {
+    "idx": 684303,
+    "grp": 2,
+    "label": "TP",
+    "cls": "sofa",
+    "det_score": 0.547,
+    "siglip_vl": -0.185,
+    "smol_logit_diff": 2.868
+   },
+   {
+    "idx": 516608,
+    "grp": 1,
+    "label": "TP",
+    "cls": "rolling pin",
+    "det_score": 0.563,
+    "siglip_vl": 3.147,
+    "smol_logit_diff": 1.304
+   },
+   {
+    "idx": 60300,
+    "grp": 2,
+    "label": "TP",
+    "cls": "clock tower",
+    "det_score": 0.573,
+    "siglip_vl": 3.086,
+    "smol_logit_diff": 4.511
+   },
+   {
+    "idx": 1009202,
+    "grp": 2,
+    "label": "TP",
+    "cls": "wineglass",
+    "det_score": 0.555,
+    "siglip_vl": 0.487,
+    "smol_logit_diff": 1.162
+   },
+   {
+    "idx": 802200,
+    "grp": 2,
+    "label": "TP",
+    "cls": "lamb (animal)",
+    "det_score": 0.508,
+    "siglip_vl": 0.909,
+    "smol_logit_diff": 1.158
+   },
+   {
+    "idx": 798902,
+    "grp": 2,
+    "label": "FP",
+    "cls": "lamp",
+    "det_score": 0.651,
+    "siglip_vl": -2.387,
+    "smol_logit_diff": 3.096
+   },
+   {
+    "idx": 1330500,
+    "grp": 2,
+    "label": "FP",
+    "cls": "tarp",
+    "det_score": 0.517,
+    "siglip_vl": -3.322,
+    "smol_logit_diff": 0.405
+   },
+   {
+    "idx": 749701,
+    "grp": 2,
+    "label": "FP",
+    "cls": "fireplug",
+    "det_score": 0.572,
+    "siglip_vl": -3.067,
+    "smol_logit_diff": -2.473
+   },
+   {
+    "idx": 821100,
+    "grp": 1,
+    "label": "FP",
+    "cls": "canister",
+    "det_score": 0.541,
+    "siglip_vl": -6.022,
+    "smol_logit_diff": -3.379
+   },
+   {
+    "idx": 733202,
+    "grp": 2,
+    "label": "FP",
+    "cls": "clock",
+    "det_score": 0.542,
+    "siglip_vl": -2.865,
+    "smol_logit_diff": 0.113
+   },
+   {
+    "idx": 525302,
+    "grp": 2,
+    "label": "FP",
+    "cls": "bandanna",
+    "det_score": 0.733,
+    "siglip_vl": -11.396,
+    "smol_logit_diff": -2.894
+   },
+   {
+    "idx": 1059004,
+    "grp": 2,
+    "label": "FP",
+    "cls": "bed",
+    "det_score": 0.554,
+    "siglip_vl": -1.371,
+    "smol_logit_diff": 1.422
+   }
+  ]
+ },
+ "kill_K2_disagree_gt_30pct": true
+}

@@ -1,0 +1,61 @@
+{
+  "name": "yoloworld_s_fp32_v80_gpu_nnapi",
+  "device": {
+    "model": "TECNO CE7j",
+    "manufacturer": "TECNO MOBILE LIMITED",
+    "android": "11",
+    "sdk": "30",
+    "platform": "mt6768",
+    "abi": "arm64-v8a",
+    "core_max_khz": [
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      1700000,
+      2000000,
+      2000000
+    ],
+    "mem_gb": 5.9
+  },
+  "threads": 4,
+  "runs": 10,
+  "date": "2026-10-24 03:41",
+  "delegates": {
+    "gpu": {
+      "reps": [
+        {
+          "ok": true,
+          "avg_ms": 853.717,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "345",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": 853.717
+    },
+    "nnapi": {
+      "reps": [
+        {
+          "ok": false,
+          "errors": [
+            "ERROR: NN API returned error ANEURALNETWORKS_BAD_DATA at line 1132 while adding operation.",
+            "ERROR: Restored original execution plan after delegate application failure.",
+            "ERROR: Failed to apply NNAPI delegate.",
+            "ERROR: Benchmarking failed."
+          ],
+          "nodes_replaced": null,
+          "battery": {
+            "level": "100",
+            "temp_tenths_c": "345",
+            "usb_powered": "true"
+          }
+        }
+      ],
+      "median_ms": null
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Versions recorded in the source scripts and result files (experiments/p1_phone/regen/colab_setup.sh and modal_regen.py,
+# results/ovd_int8_v6_calsize_runs.json). Only packages with a recorded version are pinned; others are listed unpinned
+# because no version is recorded in this repository. Python 3.12 was used for the TFLite regeneration.
+# This set covers the TFLite regeneration and analysis of P1 (experiments/p1_phone/regen).
+tensorflow==2.20.0
+ai-edge-litert==2.1.2
+ultralytics==8.4.191
+onnx2tf==2.6.9
+numpy==2.2.6
+lvis==0.5.3
+torch==2.11.0
+# not recorded, install the current release:
+torchvision
+onnx
+onnxsim
+onnxruntime
+tf_keras
+onnx_graphsurgeon
+sng4onnx
+pillow
+pycocotools
+opencv-python-headless
+scipy
+# CLIP text encoder used by ultralytics for YOLO-World prompts:
+git+https://github.com/ultralytics/CLIP.git
+#
+# Other environments (pinned in the Dockerfiles, so not repeated here because they need numpy<2):
+#   experiments/p8a/Dockerfile      torch 2.4.1 (CUDA 12.1 image), numpy<2, transformers==4.46.3, ultralytics (unpinned)
+#   experiments/p1_r3/Dockerfile    torch 2.6.0 (CUDA 12.4 image), numpy<2, transformers, ultralytics, lvis, pycocotools
+#   experiments/p1_r2/ctx/Dockerfile python 3.10, torch==2.4.1+cpu, torchvision==0.19.1+cpu, numpy<2
+# The trace scripts, gen_text*.py, assemble.py and verify_tokens.py use only the Python standard library.

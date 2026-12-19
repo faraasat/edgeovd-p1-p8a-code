@@ -1,0 +1,115 @@
+{
+ "source": "results/android/p5_latency_v2.json; Mac litert timing run 2026-10-28 (scratchpad arm/macbench.py)",
+ "phone": {
+  "clip_fp32_4t": {
+   "median_ms": 294.303,
+   "min_ms": 286.497,
+   "max_ms": 301.77,
+   "n_reps": 5,
+   "temp_c_range": [
+    32.3,
+    32.8
+   ],
+   "failed": null
+  },
+  "clip_fp32_big2": {
+   "median_ms": 399.084,
+   "min_ms": 396.418,
+   "max_ms": 401.901,
+   "n_reps": 5,
+   "temp_c_range": [
+    32.8,
+    33.9
+   ],
+   "failed": null
+  },
+  "clip_fp16w_4t": {
+   "median_ms": null,
+   "min_ms": null,
+   "max_ms": null,
+   "n_reps": 5,
+   "temp_c_range": null,
+   "failed": "nt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed."
+  },
+  "clip_fp16w_big2": {
+   "median_ms": null,
+   "min_ms": null,
+   "max_ms": null,
+   "n_reps": 5,
+   "temp_c_range": null,
+   "failed": "nt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed."
+  },
+  "clip_fp16w_fp16math_4t": {
+   "median_ms": null,
+   "min_ms": null,
+   "max_ms": null,
+   "n_reps": 5,
+   "temp_c_range": null,
+   "failed": "nt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed."
+  },
+  "clip_fp16w_fp16math_big2": {
+   "median_ms": null,
+   "min_ms": null,
+   "max_ms": null,
+   "n_reps": 5,
+   "temp_c_range": null,
+   "failed": "nt8 || input_type == kTfLiteInt16 was not true.\nERROR: Node number 0 (CONV_2D) failed to prepare.\nERROR: Failed to allocate tensors!\nERROR: Benchmarking failed."
+  },
+  "yw_dynint8_v80_4t": {
+   "median_ms": 493.205,
+   "min_ms": 489.324,
+   "max_ms": 513.817,
+   "n_reps": 5,
+   "temp_c_range": [
+    33.3,
+    33.8
+   ],
+   "failed": null
+  },
+  "yw_dynint8_v80_big2": {
+   "median_ms": 795.399,
+   "min_ms": 794.377,
+   "max_ms": 805.686,
+   "n_reps": 5,
+   "temp_c_range": [
+    33.8,
+    34.6
+   ],
+   "failed": null
+  },
+  "yw5_n1203_int8cc_4t": {
+   "median_ms": 376.477,
+   "min_ms": 371.791,
+   "max_ms": 377.456,
+   "n_reps": 5,
+   "temp_c_range": [
+    34.5,
+    35.1
+   ],
+   "failed": null
+  },
+  "yw5_n1203_int8cc_big2": {
+   "median_ms": 691.061,
+   "min_ms": 689.659,
+   "max_ms": 695.235,
+   "n_reps": 5,
+   "temp_c_range": [
+    34.9,
+    35.2
+   ],
+   "failed": null
+  }
+ },
+ "mac": {
+  "mac_litert_1t_ms": 11.39,
+  "mac_litert_4t_ms": 10.48,
+  "mac_pytorch_ms_per_crop": 36,
+  "mac_detector_ms": 256
+ },
+ "ratios": {
+  "clip_phone4t_over_mac_pytorch36": 8.18,
+  "clip_phone4t_over_mac_litert4t": 28.1,
+  "detector_phone_over_mac": 1.93,
+  "clip_big2_over_4t": 1.36
+ }
+}

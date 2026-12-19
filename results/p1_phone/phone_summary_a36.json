@@ -1,0 +1,54 @@
+{
+ "mode": "phone",
+ "n_images": 100,
+ "rows": [
+  {
+   "label": "minmax_s7_bad",
+   "n_ok": 10,
+   "AP": 40.78,
+   "AP50": 55.9,
+   "APr": -100,
+   "APc": -100,
+   "APf": 40.78,
+   "n_dets": 3000,
+   "latency_ms_mean": 539.6,
+   "cos_vs_x86_min": 0.9746
+  },
+  {
+   "label": "minmax_s0_good",
+   "n_ok": 10,
+   "AP": 42.98,
+   "AP50": 59.28,
+   "APr": -100,
+   "APc": -100,
+   "APf": 42.98,
+   "n_dets": 3000,
+   "latency_ms_mean": 840.0,
+   "cos_vs_x86_min": 0.9924
+  },
+  {
+   "label": "minmax_s9_bad",
+   "n_ok": 10,
+   "AP": 38.81,
+   "AP50": 54.83,
+   "APr": -100,
+   "APc": -100,
+   "APf": 38.81,
+   "n_dets": 3000,
+   "latency_ms_mean": 954.0,
+   "cos_vs_x86_min": 0.9921
+  },
+  {
+   "label": "mer_s7",
+   "n_ok": 10,
+   "AP": 43.65,
+   "AP50": 61.5,
+   "APr": -100,
+   "APc": -100,
+   "APf": 43.65,
+   "n_dets": 3000,
+   "latency_ms_mean": 936.8,
+   "cos_vs_x86_min": 0.9617
+  }
+ ]
+}
