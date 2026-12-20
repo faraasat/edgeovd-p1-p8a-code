@@ -34,7 +34,7 @@ All commands run from the repository root with only the standard library.
 
 **P8-null A**
 - `python3 papers/P8-null-A-edge-levers/verify_tokens.py` needs no manuscript: it re-derives all 161 printed values in `tokens.json` from `results/p8a/summary.json` (0 mismatches at release).
-- `assemble.py --check` and the full `trace_check.py` / `mutation_test.py` need the manuscript sources (`main_skeleton.tex`, `parts/`). The full trace also reads protocol documents, git history and result files of other analysis lines (`results/llmcv`, `results/mcp_audit`, `results/tooltail`), none of which are included, so it cannot run from this repository alone. `number-trace.md` is the output of the last full run in the source repository.
+- `assemble.py --check` and the full `trace_check.py` / `mutation_test.py` need the manuscript sources (`main_skeleton.tex`, `parts/`). The protocol documents it reads are in `docs/` (the pre-registrations and the protocols for the rows). The full trace also reads git history and result files of other analysis lines (`results/llmcv`, `results/mcp_audit`, `results/tooltail`), which are not included, so it cannot run from this repository alone. `number-trace.md` is the output of the last full run in the source repository.
 
 ## Data and weights to fetch (not included)
 
