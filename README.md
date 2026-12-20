@@ -56,4 +56,4 @@ Scripts name `~/research-store/edgeovd/...` as the working directory for large o
 
 ## Licence
 
-AGPL-3.0-or-later (`LICENSE`), because several scripts import `ultralytics`. Third-party licences: `THIRD_PARTY.md`. Citation: `CITATION.cff`.
+AGPL-3.0-or-later (`LICENSE`), because several scripts import `ultralytics`. Third-party licences: `THIRD_PARTY.md`. Citation: `CITATION.cff`. Archive: https://doi.org/10.5281/zenodo.25442288
