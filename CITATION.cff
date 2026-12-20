@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated papers."
 title: "Code for EdgeOVD-Bench and Training-Free Levers for Open-Vocabulary Detection"
-doi: "10.5281/zenodo.25442288"
+doi: "10.5281/zenodo.25452120"
 version: "1.0.1"
 type: software
 authors:
