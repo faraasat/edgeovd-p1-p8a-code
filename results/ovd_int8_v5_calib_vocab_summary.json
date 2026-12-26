@@ -1,0 +1,13 @@
+{"summary":"Calibration vocabulary has no measurable effect on open-vocabulary INT8 YOLO-World S (text embedding as graph input, N=1203). The earlier 24.8 vs 31.5 LVIS AP gap (v5 r2) is not reproduced and is attributed to conversion/host noise.",
+"setup":{"calibration":"100 COCO val2017 imgs (sorted idx 1000-1099), text re-drawn per variant, N=1203 graph, PTQ min/max; seed-2 repeat: imgs 1100-1199 and vocab seed 1","eval_r4":"LVIS minival 582 imgs (all 82 rare-containing imgs outside calibration + 500 others), Fixed AP, 66 rare/112 common/323 frequent classes with GT (241/610/6329 boxes), XNNPACK, validated against BUILTIN_REF (embedding cosine 0.99, AP within +-2 on 20 imgs) and deterministic (2 runs identical)","eval_r6_r7":"BUILTIN_REF kernels, first 120 imgs of an interleaved rare/other list (50 rare / 42 common / 222 frequent classes with GT), repeat run identical"},
+"lvis_full_AP_r4_xnnpack_582imgs":{"fp32":34.4,"cal_coco80":30.3,"cal_lvis80":31.9,"cal_lvis300":30.6,"cal_lvis1203":30.3,"cal_mixed":30.7,"cal_heldoutA":30.2,"cal_resample":30.4,"deny_attn_float_attention_ops":30.2},
+"coco500_padded_1203_AP":{"fp32":41.9,"cal_coco80":36.1,"cal_lvis80":39.1,"cal_lvis300":36.6,"cal_lvis1203":38.2,"cal_mixed":36.6,"cal_heldoutA":37.8,"cal_resample":38.2,"deny_attn":35.9},
+"lvis_full_AP_r6_ref_kernels_120imgs":{"fp32_xnnpack":37.3,"cal_coco80":34.9,"cal_lvis80":36.2,"cal_lvis300":35.8,"cal_lvis1203":35.4,"cal_mixed":35.0,"cal_resample":35.5,"cal_heldoutA":34.6,"deny_attn":35.1},
+"lvis_heldout_vocab_AP_r6_ref_120imgs":{"fp32_xnnpack":38.5,"cal_coco80":35.3,"cal_lvis80":35.8,"cal_lvis300":36.5,"cal_lvis1203":35.0,"cal_mixed":36.7,"cal_resample":36.3,"cal_heldoutA":35.7,"deny_attn":35.6},
+"seed2_r7_ref_120imgs_full":{"cal_coco80":31.8,"cal_lvis300":32.6,"cal_lvis1203":33.1,"cal_heldoutA":33.0},
+"seed2_r7_ref_120imgs_heldout":{"cal_coco80":30.8,"cal_lvis300":31.3,"cal_lvis1203":31.8,"cal_heldoutA":31.5},
+"note_seed":"same recipe, different calibration images: 3 AP lower in r7 than r6 (e.g. coco80 34.9 vs 31.8): conversion noise from the calibration image set exceeds any vocabulary effect",
+"bootstrap":"results/ovd_int8_v5_calib_vocab_bootstrap.json (2000 resamples over classes; script scripts/ovd_v5/analyze_calib_vocab.py)",
+"phone_ms_n1203_graph":{"int8_any_calibration":374.5,"deny_attn_float_attention":529.9},
+"invalid":"r5 (seed-2 builds evaluated with XNNPACK on a bad Kaggle host: 0.8-1.7 AP) kept as results/ovd_int8_v5_r5_xnnpack_invalid_host.json; r2 calibration-gap numbers are superseded",
+"kaggle_runs_used_this_followup":"r3 build, r4a, r4b, r5 (invalid host), r6 ref eval, r7 ref eval seed2 = 6 (budget 4 exceeded because r4/r5 evaluators had to be redone with reference kernels)"}

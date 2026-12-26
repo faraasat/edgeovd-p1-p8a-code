@@ -1,0 +1,284 @@
+{
+ "1.4.0": {
+  "error": "ert/libpywrap_litert_common.dylib' (no such file), '~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/libpywrap_litert_common.dylib' (no such file), '~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/libpywrap_litert_common.dylib' (no such file)\n"
+ },
+ "2.0.2": {
+  "error": "ert/libpywrap_litert_common.dylib' (no such file), '~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/libpywrap_litert_common.dylib' (no such file), '~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/libpywrap_litert_common.dylib' (no such file)\n"
+ },
+ "2.0.3": {
+  "error": "ert/libpywrap_litert_common.dylib' (no such file), '~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/libpywrap_litert_common.dylib' (no such file), '~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/libpywrap_litert_common.dylib' (no such file)\n"
+ },
+ "2.1.1": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.4501,
+   "mean_corr": 0.6286,
+   "max_abs": 31.608,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "175ada0e"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.5094,
+   "mean_corr": 0.6756,
+   "max_abs": 26.856,
+   "OPT_sha": "27390387",
+   "XNN_sha": "4fb1417d"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.4001,
+   "mean_corr": 0.5049,
+   "max_abs": 42.089,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "63324081"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.4355,
+   "mean_corr": 0.5722,
+   "max_abs": 41.718,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "b8b081f8"
+  }
+ },
+ "2.1.2": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.4501,
+   "mean_corr": 0.6286,
+   "max_abs": 31.608,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "175ada0e"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.5094,
+   "mean_corr": 0.6756,
+   "max_abs": 26.856,
+   "OPT_sha": "27390387",
+   "XNN_sha": "4fb1417d"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.4001,
+   "mean_corr": 0.5049,
+   "max_abs": 42.089,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "63324081"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.4355,
+   "mean_corr": 0.5722,
+   "max_abs": 41.718,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "b8b081f8"
+  }
+ },
+ "2.1.3": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9938,
+   "max_abs": 18.195,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "1a3d4dbd"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8964,
+   "mean_corr": 0.9741,
+   "max_abs": 21.927,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "93bf89dc"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ },
+ "2.1.4": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9938,
+   "max_abs": 18.195,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "1a3d4dbd"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8964,
+   "mean_corr": 0.9741,
+   "max_abs": 21.927,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "93bf89dc"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ },
+ "2.1.5": {
+  "error": "/s/451185898612/scratchpad/arm/l/2.1.5/ai_edge_litert/interpreter.py\", line 563, in allocate_tensors\n    return self._interpreter.AllocateTensors()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 308 (TfLiteXNNPackDelegate) failed to prepare.\n"
+ },
+ "2.1.6": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9938,
+   "max_abs": 18.195,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "1a3d4dbd"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8964,
+   "mean_corr": 0.9741,
+   "max_abs": 21.927,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "93bf89dc"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ },
+ "2.2.0": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9938,
+   "max_abs": 18.195,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "1a3d4dbd"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8964,
+   "mean_corr": 0.9741,
+   "max_abs": 21.927,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "93bf89dc"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ },
+ "2.3.0": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9938,
+   "max_abs": 18.195,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "1a3d4dbd"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8964,
+   "mean_corr": 0.9741,
+   "max_abs": 21.927,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "93bf89dc"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ },
+ "2.4.1": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9938,
+   "max_abs": 18.195,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "1a3d4dbd"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8964,
+   "mean_corr": 0.9741,
+   "max_abs": 21.927,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "93bf89dc"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ },
+ "2.5.0": {
+  "lvis_n128_s4_mer": {
+   "worst_corr": 0.9815,
+   "mean_corr": 0.9937,
+   "max_abs": 20.054,
+   "OPT_sha": "30e1437d",
+   "XNN_sha": "43d6ce57"
+  },
+  "lvis_n128_s4_p9999": {
+   "worst_corr": 0.9869,
+   "mean_corr": 0.9959,
+   "max_abs": 18.86,
+   "OPT_sha": "27390387",
+   "XNN_sha": "46bdda0c"
+  },
+  "lvis_n128_s7_minmax": {
+   "worst_corr": 0.8965,
+   "mean_corr": 0.974,
+   "max_abs": 22.311,
+   "OPT_sha": "14ab0b1a",
+   "XNN_sha": "a67c38da"
+  },
+  "lvis_n8_s4_minmax": {
+   "worst_corr": 0.8413,
+   "mean_corr": 0.9515,
+   "max_abs": 21.514,
+   "OPT_sha": "0ed2cedc",
+   "XNN_sha": "7bce4723"
+  }
+ }
+}

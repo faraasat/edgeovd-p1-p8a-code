@@ -1,0 +1,682 @@
+{
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+ "flags": [
+  "fma",
+  "avx",
+  "avx2"
+ ],
+ "float_AP": 0.375,
+ "versions": {
+  "1.1.2": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3595,
+    "raw_sha": "abc30127583d",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3464,
+    "raw_sha": "48cfb8c1c2e1"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3612,
+    "raw_sha": "185fca7f4164",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3662,
+    "raw_sha": "4800d97c106e"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3136,
+    "raw_sha": "e2507b56c2c4",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3577,
+    "raw_sha": "0c17982c65e0",
+    "collapse": false
+   }
+  },
+  "1.2.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3595,
+    "raw_sha": "abc30127583d",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3464,
+    "raw_sha": "48cfb8c1c2e1"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3612,
+    "raw_sha": "185fca7f4164",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3662,
+    "raw_sha": "4800d97c106e"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3136,
+    "raw_sha": "e2507b56c2c4",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3577,
+    "raw_sha": "0c17982c65e0",
+    "collapse": false
+   }
+  },
+  "1.3.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3595,
+    "raw_sha": "abc30127583d",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3464,
+    "raw_sha": "48cfb8c1c2e1"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3612,
+    "raw_sha": "185fca7f4164",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3662,
+    "raw_sha": "4800d97c106e"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3136,
+    "raw_sha": "e2507b56c2c4",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3577,
+    "raw_sha": "0c17982c65e0",
+    "collapse": false
+   }
+  },
+  "1.4.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3595,
+    "raw_sha": "abc30127583d",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3464,
+    "raw_sha": "48cfb8c1c2e1"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3612,
+    "raw_sha": "185fca7f4164",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3662,
+    "raw_sha": "4800d97c106e"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3136,
+    "raw_sha": "e2507b56c2c4",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3577,
+    "raw_sha": "0c17982c65e0",
+    "collapse": false
+   }
+  },
+  "2.0.2": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.0201,
+    "raw_sha": "7d7e19c6654b",
+    "collapse": true
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.0367,
+    "raw_sha": "bb0c5d912eb5",
+    "collapse": true
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.0051,
+    "raw_sha": "5ed5aafca410",
+    "collapse": true
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.073,
+    "raw_sha": "bc1a5c290690",
+    "collapse": true
+   }
+  },
+  "2.0.3": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.0201,
+    "raw_sha": "7d7e19c6654b",
+    "collapse": true
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.0367,
+    "raw_sha": "bb0c5d912eb5",
+    "collapse": true
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.0051,
+    "raw_sha": "5ed5aafca410",
+    "collapse": true
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.073,
+    "raw_sha": "bc1a5c290690",
+    "collapse": true
+   }
+  },
+  "2.1.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.0201,
+    "raw_sha": "7d7e19c6654b",
+    "collapse": true
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.0367,
+    "raw_sha": "bb0c5d912eb5",
+    "collapse": true
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.0051,
+    "raw_sha": "5ed5aafca410",
+    "collapse": true
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.073,
+    "raw_sha": "bc1a5c290690",
+    "collapse": true
+   }
+  },
+  "2.1.1": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.0201,
+    "raw_sha": "7d7e19c6654b",
+    "collapse": true
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.0367,
+    "raw_sha": "bb0c5d912eb5",
+    "collapse": true
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.0051,
+    "raw_sha": "5ed5aafca410",
+    "collapse": true
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.073,
+    "raw_sha": "bc1a5c290690",
+    "collapse": true
+   }
+  },
+  "2.1.2": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.0201,
+    "raw_sha": "7d7e19c6654b",
+    "collapse": true
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.0367,
+    "raw_sha": "bb0c5d912eb5",
+    "collapse": true
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.0051,
+    "raw_sha": "5ed5aafca410",
+    "collapse": true
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.073,
+    "raw_sha": "bc1a5c290690",
+    "collapse": true
+   }
+  },
+  "2.1.3": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3639,
+    "raw_sha": "7a7ce3e9c6bc",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "collapse": false
+   }
+  },
+  "2.1.4": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3639,
+    "raw_sha": "7a7ce3e9c6bc",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12",
+    "collapse": false
+   }
+  },
+  "2.1.5": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "error": "kDelegate) failed to prepare.\nRuntimeError: failed to create XNNPACK runtimeNode number 308 (TfLiteXNNPackDelegate) failed to prepare.\nTraceback (most recent call last):\n  File \"/kaggle/working/infer.py\", line 9, in <module>\n    res += json.load(open(f\"{out}.part{k}\"))\n                     ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/temp/w/d.json.part0'\n",
+    "cpu": "AMD EPYC 7B12"
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "same_as_first_run": true,
+    "cpu": "AMD EPYC 7B12",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "error": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: failed to create XNNPACK runtimeNode number 308 (TfLiteXNNPackDelegate) failed to prepare.\nTraceback (most recent call last):\n  File \"/kaggle/working/infer.py\", line 9, in <module>\n    res += json.load(open(f\"{out}.part{k}\"))\n                     ^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/temp/w/d.json.part0'\n",
+    "cpu": "AMD EPYC 7B12"
+   }
+  },
+  "2.1.6": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3639,
+    "raw_sha": "7a7ce3e9c6bc",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "collapse": false
+   }
+  },
+  "2.2.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3639,
+    "raw_sha": "7a7ce3e9c6bc",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "collapse": false
+   }
+  },
+  "2.3.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3639,
+    "raw_sha": "7a7ce3e9c6bc",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "collapse": false
+   }
+  },
+  "2.4.1": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3639,
+    "raw_sha": "7a7ce3e9c6bc",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.3095,
+    "raw_sha": "1040769d288f",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "collapse": false
+   }
+  },
+  "2.5.0": {
+   "lvis_n8_s4_minmax|XNN": {
+    "AP": 0.3554,
+    "raw_sha": "000d5919ad24",
+    "collapse": false
+   },
+   "lvis_n8_s4_minmax|OPT": {
+    "AP": 0.3471,
+    "raw_sha": "4c68bc98e8c2"
+   },
+   "lvis_n128_s4_mer|XNN": {
+    "AP": 0.3619,
+    "raw_sha": "33ab10c61437",
+    "collapse": false
+   },
+   "lvis_n128_s4_mer|OPT": {
+    "AP": 0.3652,
+    "raw_sha": "3bc2ab9102b1"
+   },
+   "lvis_n128_s7_minmax|XNN": {
+    "AP": 0.311,
+    "raw_sha": "dd92b666e170",
+    "collapse": false
+   },
+   "lvis_n128_s4_p9999|XNN": {
+    "AP": 0.3529,
+    "raw_sha": "067702ad16b6",
+    "collapse": false
+   }
+  }
+ },
+ "paths": {
+  "lvis_n8_s4_minmax|auto": {
+   "AP": 0.3471,
+   "AP50": 0.4939,
+   "raw_sha": "4c68bc98e8c2",
+   "s": 129.6,
+   "wall_s": 129.6
+  },
+  "lvis_n8_s4_minmax|AVX": {
+   "AP": 0.3471,
+   "AP50": 0.4939,
+   "raw_sha": "4c68bc98e8c2",
+   "s": 149.4,
+   "wall_s": 149.4
+  },
+  "lvis_n8_s4_minmax|AVX2": {
+   "AP": 0.3471,
+   "AP50": 0.4939,
+   "raw_sha": "4c68bc98e8c2",
+   "s": 124.3,
+   "wall_s": 124.3
+  },
+  "lvis_n8_s4_minmax|AVX512": {
+   "error": "not on this processor"
+  },
+  "lvis_n128_s4_mer|auto": {
+   "AP": 0.3652,
+   "AP50": 0.5241,
+   "raw_sha": "3bc2ab9102b1",
+   "s": 120.6,
+   "wall_s": 120.6
+  },
+  "lvis_n128_s4_mer|AVX": {
+   "AP": 0.3652,
+   "AP50": 0.5241,
+   "raw_sha": "3bc2ab9102b1",
+   "s": 147.1,
+   "wall_s": 147.1
+  },
+  "lvis_n128_s4_mer|AVX2": {
+   "AP": 0.3652,
+   "AP50": 0.5241,
+   "raw_sha": "3bc2ab9102b1",
+   "s": 123.4,
+   "wall_s": 123.4
+  },
+  "lvis_n128_s4_mer|AVX512": {
+   "error": "not on this processor"
+  },
+  "lvis_n128_s7_minmax|auto": {
+   "AP": 0.3099,
+   "AP50": 0.4335,
+   "raw_sha": "ad606fb1feeb",
+   "s": 123.4,
+   "wall_s": 123.4
+  },
+  "lvis_n128_s7_minmax|AVX": {
+   "AP": 0.3099,
+   "AP50": 0.4335,
+   "raw_sha": "ad606fb1feeb",
+   "s": 150.3,
+   "wall_s": 150.3
+  },
+  "lvis_n128_s7_minmax|AVX2": {
+   "AP": 0.3099,
+   "AP50": 0.4335,
+   "raw_sha": "ad606fb1feeb",
+   "s": 120.0,
+   "wall_s": 120.0
+  },
+  "lvis_n128_s7_minmax|AVX512": {
+   "error": "not on this processor"
+  },
+  "lvis_n128_s4_p9999|auto": {
+   "AP": 0.3537,
+   "AP50": 0.5137,
+   "raw_sha": "e0ae1c4f4c17",
+   "s": 121.9,
+   "wall_s": 121.9
+  },
+  "lvis_n128_s4_p9999|AVX": {
+   "AP": 0.3537,
+   "AP50": 0.5137,
+   "raw_sha": "e0ae1c4f4c17",
+   "s": 146.5,
+   "wall_s": 146.5
+  },
+  "lvis_n128_s4_p9999|AVX2": {
+   "AP": 0.3537,
+   "AP50": 0.5137,
+   "raw_sha": "e0ae1c4f4c17",
+   "s": 123.3,
+   "wall_s": 123.4
+  },
+  "lvis_n128_s4_p9999|AVX512": {
+   "error": "not on this processor"
+  }
+ },
+ "cloud_vs_kaggle": {
+  "lvis_n8_s4_minmax": {
+   "boxes_a": 1666,
+   "boxes_b": 1666,
+   "unmatched_a": 0,
+   "unmatched_b": 0
+  },
+  "lvis_n128_s4_mer": {
+   "boxes_a": 1235,
+   "boxes_b": 1235,
+   "unmatched_a": 0,
+   "unmatched_b": 0
+  },
+  "lvis_n128_s7_minmax": {
+   "boxes_a": 12440,
+   "boxes_b": 12440,
+   "unmatched_a": 0,
+   "unmatched_b": 0
+  },
+  "lvis_n128_s4_p9999": {
+   "boxes_a": 835,
+   "boxes_b": 835,
+   "unmatched_a": 0,
+   "unmatched_b": 0
+  }
+ },
+ "one_op_wrong_xnnpack_of_48": {
+  "2.1.2": 24,
+  "1.1.2": 0,
+  "1.2.0": 0,
+  "1.3.0": 0,
+  "1.4.0": 0,
+  "2.0.2": 24,
+  "2.0.3": 24,
+  "2.1.0": 24,
+  "2.1.1": 24,
+  "2.1.3": 0,
+  "2.1.4": 0,
+  "2.1.5": 0,
+  "2.1.6": 0,
+  "2.2.0": 0,
+  "2.3.0": 0,
+  "2.4.1": 0,
+  "2.5.0": 0
+ }
+}

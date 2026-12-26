@@ -1,0 +1,520 @@
+{
+ "date": "2026-12-26 15:06",
+ "device": "TECNO CE7j mt6768 Android 11",
+ "threads": 4,
+ "runs": 15,
+ "warmup": 3,
+ "patched_words": 22,
+ "rows": [
+  {
+   "round": 0,
+   "name": "int8_n80",
+   "ms": 324.59,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "int8_n150",
+   "ms": 326.88,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "int8_n300",
+   "ms": 337.76,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "int8_n600",
+   "ms": 344.71,
+   "temp": 29.7,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "int8_n1203",
+   "ms": 366.32,
+   "temp": 29.7,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "yw_fp32_cpu",
+   "ms": 960.78,
+   "temp": 29.7,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "yw_fp32_fp16math",
+   "ms": 693.31,
+   "temp": 29.7,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "yw_fp32_gpu",
+   "ms": 1027.07,
+   "temp": 29.7,
+   "nodes": [
+    [
+     "142",
+     "346"
+    ],
+    [
+     "199",
+     "205"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "yw_dyn_cpu",
+   "ms": 486.98,
+   "temp": 30.1,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "yw_dyn_fp16math",
+   "ms": 402.87,
+   "temp": 30.1,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "rf_fp32_fp16math",
+   "ms": 1010.78,
+   "temp": 30.1,
+   "nodes": [
+    [
+     "1260",
+     "1267"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 0,
+   "name": "rf_fp32_gpu",
+   "ms": 1321.19,
+   "temp": 30.7,
+   "nodes": [
+    [
+     "1267",
+     "1267"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "yw_fp32_cpu",
+   "ms": 1047.66,
+   "temp": 30.7,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "yw_fp32_fp16math",
+   "ms": 493.73,
+   "temp": 30.6,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "yw_fp32_gpu",
+   "ms": 856.27,
+   "temp": 30.6,
+   "nodes": [
+    [
+     "142",
+     "346"
+    ],
+    [
+     "199",
+     "205"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "yw_dyn_cpu",
+   "ms": 484.36,
+   "temp": 30.6,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "yw_dyn_fp16math",
+   "ms": 393.9,
+   "temp": 30.6,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "rf_fp32_fp16math",
+   "ms": 999.35,
+   "temp": 30.6,
+   "nodes": [
+    [
+     "1260",
+     "1267"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "rf_fp32_gpu",
+   "ms": 1327.3,
+   "temp": 30.9,
+   "nodes": [
+    [
+     "1267",
+     "1267"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "int8_n80",
+   "ms": 324.94,
+   "temp": 30.9,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "int8_n150",
+   "ms": 327.51,
+   "temp": 30.8,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "int8_n300",
+   "ms": 336.54,
+   "temp": 30.8,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "int8_n600",
+   "ms": 347.92,
+   "temp": 30.8,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 1,
+   "name": "int8_n1203",
+   "ms": 371.93,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "rf_fp32_fp16math",
+   "ms": 998.02,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "1260",
+     "1267"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "rf_fp32_gpu",
+   "ms": 1309.1,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "1267",
+     "1267"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "int8_n80",
+   "ms": 323.9,
+   "temp": 30.4,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "int8_n150",
+   "ms": 320.7,
+   "temp": 30.4,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "int8_n300",
+   "ms": 336.7,
+   "temp": 30.4,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "int8_n600",
+   "ms": 346.27,
+   "temp": 30.4,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "int8_n1203",
+   "ms": 370.59,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "311",
+     "321"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "yw_fp32_cpu",
+   "ms": 974.73,
+   "temp": 30.2,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "yw_fp32_fp16math",
+   "ms": 471.65,
+   "temp": 31.0,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "yw_fp32_gpu",
+   "ms": 845.15,
+   "temp": 31.0,
+   "nodes": [
+    [
+     "142",
+     "346"
+    ],
+    [
+     "199",
+     "205"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "yw_dyn_cpu",
+   "ms": 496.44,
+   "temp": 30.5,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  },
+  {
+   "round": 2,
+   "name": "yw_dyn_fp16math",
+   "ms": 399.1,
+   "temp": 30.5,
+   "nodes": [
+    [
+     "340",
+     "346"
+    ]
+   ],
+   "err": null
+  }
+ ],
+ "median_ms": {
+  "int8_n80": 324.59,
+  "int8_n150": 326.88,
+  "int8_n300": 336.7,
+  "int8_n600": 346.27,
+  "int8_n1203": 370.59,
+  "yw_fp32_cpu": 974.73,
+  "yw_fp32_fp16math": 493.73,
+  "yw_fp32_gpu": 856.27,
+  "yw_dyn_cpu": 486.98,
+  "yw_dyn_fp16math": 399.1,
+  "rf_fp32_fp16math": 999.35,
+  "rf_fp32_gpu": 1321.19
+ },
+ "line": {
+  "t0": 322.87137385184883,
+  "slope": 0.03996581076718473,
+  "check": {
+   "150": {
+    "measured": 326.88,
+    "line": 328.86624546692656,
+    "pct": -0.6039675686711155
+   },
+   "600": {
+    "measured": 346.27,
+    "line": 346.8508603121597,
+    "pct": -0.16746687946425087
+   }
+  }
+ }
+}

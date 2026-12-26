@@ -1,0 +1,68 @@
+{
+  "cfg": {
+    "shard": "fp32ref",
+    "n_eval": 1000,
+    "fp32": true,
+    "ev1000_sha1": "91b2d145d8c6cfe8aad87b1b68e5fa4865fd9741"
+  },
+  "configs_planned": [],
+  "subset": {
+    "n_images": 1000,
+    "ev_ids_sha1": "91b2d145d8c6cfe8aad87b1b68e5fa4865fd9741",
+    "ev1000_sha1": "91b2d145d8c6cfe8aad87b1b68e5fa4865fd9741",
+    "cats_present": {
+      "r": 15,
+      "c": 142,
+      "f": 356
+    },
+    "instances": {
+      "r": 54,
+      "c": 764,
+      "f": 9594
+    }
+  },
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "ncpu": 4,
+  "versions": {
+    "tensorflow": "2.20.0",
+    "ai-edge-litert": "2.1.2",
+    "ultralytics": "8.4.191",
+    "torch": "2.11.0+cpu",
+    "onnx2tf": "2.6.9",
+    "numpy": "2.2.6",
+    "lvis": "0.5.3"
+  },
+  "export_saved_model": {
+    "ok": true,
+    "wall_s": 257.0
+  },
+  "fp32_torch": {
+    "AP": 0.3015,
+    "AP50": 0.4261,
+    "AP75": 0.3293,
+    "APs": 0.1654,
+    "APm": 0.3784,
+    "APl": 0.5353,
+    "APr": 0.2774,
+    "APc": 0.2729,
+    "APf": 0.3139,
+    "n_dets": 300000,
+    "wall_s": 638.3
+  },
+  "fp32_tflite_ref": {
+    "AP": 0.3015,
+    "AP50": 0.4261,
+    "AP75": 0.3293,
+    "APs": 0.1654,
+    "APm": 0.3784,
+    "APl": 0.5353,
+    "APr": 0.2774,
+    "APc": 0.2729,
+    "APf": 0.3139,
+    "n_dets": 300000,
+    "infer_s": 6988.2,
+    "tflite_MB": 52.59,
+    "wall_s": 6993.1
+  },
+  "total_wall_s": 8096.3
+}

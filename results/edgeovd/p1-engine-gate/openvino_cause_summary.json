@@ -1,0 +1,129 @@
+{
+ "cpu": {
+  "model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "flags": [
+   "avx2"
+  ]
+ },
+ "wall_s": 1341.0,
+ "part": "ovcheck",
+ "ort_files": {
+  "ok": true,
+  "opsets": {
+   "": 17
+  },
+  "O1": {
+   "MB": 37.0,
+   "sha1": "f2305dd0b27afeb57e4fab5b5c3d5587a190e772",
+   "ops": {
+    "DequantizeLinear": 427,
+    "QuantizeLinear": 301,
+    "Conv": 9,
+    "MatMul": 140,
+    "Gemm": 3
+   }
+  },
+  "O7": {
+   "MB": 37.0,
+   "sha1": "5e462837a7de55e8402387cac0d16d6e6e418e91",
+   "ops": {
+    "DequantizeLinear": 427,
+    "QuantizeLinear": 301,
+    "Conv": 9,
+    "MatMul": 140,
+    "Gemm": 3
+   }
+  },
+  "step_s": 39.0
+ },
+ "test|ofloat|ORT|1.26.0": {
+  "ok": true,
+  "AP": 61.02,
+  "AP50": 79.63,
+  "raw_sha": "3907eb971781",
+  "xnnpack_parts": null,
+  "model_s_per_image": 1.849,
+  "step_s": 55.7
+ },
+ "test|O7|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 56.65,
+  "AP50": 77.6,
+  "raw_sha": "58b94fb63d4d",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.329,
+  "step_s": 65.2
+ },
+ "test|O7|ORT|1.26.0": {
+  "ok": true,
+  "AP": 56.06,
+  "AP50": 77.84,
+  "raw_sha": "d29bae571a59",
+  "xnnpack_parts": null,
+  "model_s_per_image": 1.783,
+  "step_s": 52.8
+ },
+ "test|O1|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 58.35,
+  "AP50": 77.42,
+  "raw_sha": "3f1a778d17db",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.317,
+  "step_s": 65.2
+ },
+ "test|ofloat|OV|2024.1.0": {
+  "ok": true,
+  "AP": 61.02,
+  "AP50": 79.63,
+  "raw_sha": "0931d48340e3",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.699,
+  "step_s": 128.3
+ },
+ "test|O1|OV|2024.1.0": {
+  "ok": true,
+  "AP": 51.46,
+  "AP50": 75.1,
+  "raw_sha": "802f8dd5117f",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.603,
+  "step_s": 132.3
+ },
+ "test|O7|OV|2024.1.0": {
+  "ok": true,
+  "AP": 45.82,
+  "AP50": 69.74,
+  "raw_sha": "3ae2b308a9a3",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.576,
+  "step_s": 131.6
+ },
+ "test|ofloat|OV|2026.5.1": {
+  "ok": true,
+  "AP": 61.02,
+  "AP50": 79.63,
+  "raw_sha": "974ede5d77b9",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.751,
+  "step_s": 133.7
+ },
+ "test|O1|OV|2026.5.1": {
+  "ok": true,
+  "AP": 50.5,
+  "AP50": 73.94,
+  "raw_sha": "6e180d89faca",
+  "xnnpack_parts": null,
+  "model_s_per_image": 7.228,
+  "step_s": 201.9
+ },
+ "test|O7|OV|2026.5.1": {
+  "ok": true,
+  "AP": 45.26,
+  "AP50": 70.52,
+  "raw_sha": "5ca7c93bb537",
+  "xnnpack_parts": null,
+  "model_s_per_image": 7.229,
+  "step_s": 198.1
+ }
+}

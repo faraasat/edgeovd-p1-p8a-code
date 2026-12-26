@@ -1,0 +1,15 @@
+{
+ "arm": "rf_dyn_fp16math",
+ "model": "rfdetr_s_tanh_dynamic_int8.tflite",
+ "flags": "--use_xnnpack=true --xnnpack_force_fp16=true",
+ "n": 500,
+ "n_ok": 500,
+ "images_with_nan": 0,
+ "n_dets": 150000,
+ "fails": {},
+ "AP": 7.26,
+ "AP50": 17.07,
+ "stored_AP_same_file_no_fp16": 54.94,
+ "difference": -47.68,
+ "single_run_ms_median": 880.799
+}

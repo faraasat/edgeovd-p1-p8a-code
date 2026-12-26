@@ -1,0 +1,15 @@
+{
+ "arm": "yw_dyn_plain",
+ "model": "yoloworld_s_dynamic.tflite",
+ "flags": "--use_xnnpack=true",
+ "n": 100,
+ "n_ok": 100,
+ "images_with_nan": 0,
+ "n_dets": 22391,
+ "fails": {},
+ "AP": 46.23,
+ "AP50": 62.79,
+ "stored_AP_same_file_no_fp16": 40.65,
+ "difference": 5.58,
+ "single_run_ms_median": 504.974
+}

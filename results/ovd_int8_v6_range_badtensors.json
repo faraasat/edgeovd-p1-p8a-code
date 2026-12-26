@@ -1,0 +1,182 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "per_draw_geomean_ratio": {
+  "6": 1.5010569610927205,
+  "5": 1.4702466929961329,
+  "3": 1.470760480477493,
+  "4": 1.4825153633993418,
+  "2": 1.4804663413143235,
+  "0": 1.4787882029952881,
+  "7": 1.4887973023776369,
+  "9": 1.5072867539893668,
+  "8": 1.4759892295218422,
+  "1": 1.4709966213731327
+ },
+ "bad": {
+  "s7": {
+   "max_rel": 1.334501716573757,
+   "n_tensors_rel_gt_1.3": 1,
+   "n_tensors_rel_gt_1.5": 0,
+   "image_idx_setting_max_most_often": [
+    [
+     15,
+     22
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     74,
+     18
+    ]
+   ],
+   "top": [
+    {
+     "tensor": "model_68/tf.math.sigmoid_16/Sigmoid",
+     "glob_over_mer_ratio": 1.96,
+     "typical_ratio_median_other_draws": 1.47,
+     "rel": 1.33,
+     "argmax_img_idx": 68
+    },
+    {
+     "tensor": "model_68/tf.linalg.matmul_7/MatMul;;model_68/tf.compat.v1.transpose_718/transpose",
+     "glob_over_mer_ratio": 2.04,
+     "typical_ratio_median_other_draws": 1.7,
+     "rel": 1.2,
+     "argmax_img_idx": 15
+    },
+    {
+     "tensor": "model_68/tf.strided_slice_13/StridedSlice",
+     "glob_over_mer_ratio": 1.69,
+     "typical_ratio_median_other_draws": 1.41,
+     "rel": 1.2,
+     "argmax_img_idx": 74
+    },
+    {
+     "tensor": "model_68/tf.math.sigmoid_21/Sigmoid",
+     "glob_over_mer_ratio": 2.05,
+     "typical_ratio_median_other_draws": 1.71,
+     "rel": 1.19,
+     "argmax_img_idx": 82
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_97/Mul",
+     "glob_over_mer_ratio": 2.05,
+     "typical_ratio_median_other_draws": 1.71,
+     "rel": 1.19,
+     "argmax_img_idx": 82
+    },
+    {
+     "tensor": "model_68/tf.math.reduce_max_7/Max",
+     "glob_over_mer_ratio": 2.05,
+     "typical_ratio_median_other_draws": 1.71,
+     "rel": 1.19,
+     "argmax_img_idx": 15
+    },
+    {
+     "tensor": "model_68/tf.math.divide_3/truediv;model_68/tf.reshape_47/Reshape;",
+     "glob_over_mer_ratio": 2.05,
+     "typical_ratio_median_other_draws": 1.71,
+     "rel": 1.19,
+     "argmax_img_idx": 15
+    },
+    {
+     "tensor": "model_68/tf.strided_slice_6/StridedSlice",
+     "glob_over_mer_ratio": 2.05,
+     "typical_ratio_median_other_draws": 1.72,
+     "rel": 1.19,
+     "argmax_img_idx": 82
+    }
+   ]
+  },
+  "s9": {
+   "max_rel": 1.3680364968742158,
+   "n_tensors_rel_gt_1.3": 3,
+   "n_tensors_rel_gt_1.5": 0,
+   "image_idx_setting_max_most_often": [
+    [
+     22,
+     21
+    ],
+    [
+     70,
+     17
+    ],
+    [
+     49,
+     15
+    ]
+   ],
+   "top": [
+    {
+     "tensor": "model_68/tf.math.sigmoid_10/Sigmoid",
+     "glob_over_mer_ratio": 2.23,
+     "typical_ratio_median_other_draws": 1.63,
+     "rel": 1.37,
+     "argmax_img_idx": 60
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_47/Mul",
+     "glob_over_mer_ratio": 2.23,
+     "typical_ratio_median_other_draws": 1.63,
+     "rel": 1.37,
+     "argmax_img_idx": 60
+    },
+    {
+     "tensor": "model_68/tf.math.add_9/Add;model_68/tf.nn.convolution_6/convolution;Const_154",
+     "glob_over_mer_ratio": 1.97,
+     "typical_ratio_median_other_draws": 1.51,
+     "rel": 1.31,
+     "argmax_img_idx": 22
+    },
+    {
+     "tensor": "model_68/tf.math.sigmoid_5/Sigmoid",
+     "glob_over_mer_ratio": 1.95,
+     "typical_ratio_median_other_draws": 1.52,
+     "rel": 1.28,
+     "argmax_img_idx": 22
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_25/Mul",
+     "glob_over_mer_ratio": 1.95,
+     "typical_ratio_median_other_draws": 1.52,
+     "rel": 1.28,
+     "argmax_img_idx": 22
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.pad_2/Pad",
+     "glob_over_mer_ratio": 1.95,
+     "typical_ratio_median_other_draws": 1.52,
+     "rel": 1.28,
+     "argmax_img_idx": 22
+    },
+    {
+     "tensor": "model_68/tf.math.add_8/Add;model_68/tf.nn.convolution_5/convolution;Const_157",
+     "glob_over_mer_ratio": 2.06,
+     "typical_ratio_median_other_draws": 1.62,
+     "rel": 1.27,
+     "argmax_img_idx": 22
+    },
+    {
+     "tensor": "model_68/tf.math.sigmoid_21/Sigmoid",
+     "glob_over_mer_ratio": 2.05,
+     "typical_ratio_median_other_draws": 1.71,
+     "rel": 1.19,
+     "argmax_img_idx": 7
+    }
+   ]
+  }
+ }
+}

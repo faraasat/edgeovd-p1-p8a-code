@@ -1,0 +1,144 @@
+{
+ "model": "YOLO-World S v2, 80 COCO classes baked, first 500 val2017 imgs, calibration imgs 1000-1300 (200 for r4-r6)",
+ "fp32_ap": 41.9,
+ "phone": "TECNO CE7j, CPU 4 threads, benchmark_model avg ms (model only, float tail excluded)",
+ "rows": [
+  {
+   "recipe": "FP32 TFLite (ref)",
+   "AP": 41.9,
+   "size_MB": 50.3,
+   "phone_ms": 986,
+   "note": "phase-1 runbook"
+  },
+  {
+   "recipe": "Weight-only dynamic INT8",
+   "AP": 40.7,
+   "size_MB": 12.9,
+   "phone_ms": 479,
+   "note": "phase-1 runbook"
+  },
+  {
+   "recipe": "Full INT8, fused/split outputs (v2/v3)",
+   "AP": 0.04,
+   "size_MB": 13.0,
+   "phone_ms": null,
+   "note": "collapse: boxes/scores quantised"
+  },
+  {
+   "recipe": "mix_ops (v3)",
+   "AP": 27.8,
+   "size_MB": 13.3,
+   "phone_ms": 438,
+   "note": "v3"
+  },
+  {
+   "recipe": "v4 cut graph + float tail, full INT8 (min/max, 300 cal)",
+   "AP": 33.3,
+   "size_MB": 13.0,
+   "phone_ms": 339,
+   "note": "r1/r3; float tail = DFL softmax, anchors, sigmoid"
+  },
+  {
+   "recipe": "v4 cut + SOFTMAX,BATCH_MATMUL float",
+   "AP": 33.0,
+   "size_MB": 13.2,
+   "phone_ms": null,
+   "note": "r3"
+  },
+  {
+   "recipe": "v4 cut + SOFTMAX,BATCH_MATMUL,LOGISTIC,MUL float",
+   "AP": 32.4,
+   "size_MB": 13.2,
+   "phone_ms": null,
+   "note": "r3"
+  },
+  {
+   "recipe": "v4 cut, INT16 activations / INT8 weights (A16W8)",
+   "AP": 41.3,
+   "size_MB": 13.2,
+   "phone_ms": 25380,
+   "note": "r6; XNNPACK has no int16 kernels"
+  },
+  {
+   "recipe": "v4 float contrastive head (box hidden + post-BN embedding INT8, float matmul/final box conv tail)",
+   "AP": 35.4,
+   "size_MB": 12.9,
+   "phone_ms": 323,
+   "note": "clean eval r10; earlier 1.7 was an in-process evaluator artefact"
+  },
+  {
+   "recipe": "v4 float head, pre-BN embedding output",
+   "AP": 35.5,
+   "size_MB": 12.9,
+   "phone_ms": null,
+   "note": "clean eval r10"
+  },
+  {
+   "recipe": "v4 cut + 30 / 80 most sensitive tensors float",
+   "AP": 32.4,
+   "size_MB": 20.1,
+   "phone_ms": null,
+   "note": "clean eval r10: 32.4 / 32.3 (no gain over 33.3)"
+  },
+  {
+   "recipe": "v4 cut + upper-tail clamp p99.99 / p99.9",
+   "AP": 0.0,
+   "size_MB": 13.0,
+   "phone_ms": null,
+   "note": "clean eval r10: truly collapses"
+  },
+  {
+   "recipe": "QAT-lite (450 steps distillation, conv fake-quant) cut, min/max PTQ export",
+   "AP": 33.3,
+   "size_MB": 13.0,
+   "phone_ms": null,
+   "note": "r9 clean eval"
+  },
+  {
+   "recipe": "QAT-lite + learned-range clamp, cut",
+   "AP": 34.0,
+   "size_MB": 13.0,
+   "phone_ms": null,
+   "note": "r9 clean eval"
+  },
+  {
+   "recipe": "QAT-lite float head (emb_box) / (emb)",
+   "AP": 35.8,
+   "size_MB": 12.9,
+   "phone_ms": null,
+   "note": "r12 clean eval; emb: 35.8"
+  },
+  {
+   "recipe": "**QAT-lite + learned clamp + float contrastive head**",
+   "AP": 36.3,
+   "size_MB": 13.0,
+   "phone_ms": 391,
+   "note": "r12 clean eval; best full-INT8 (-5.6 vs FP32)"
+  }
+ ],
+ "kaggle_runs": [
+  "r1 build cut (eval bug)",
+  "r2 eval (layout bug)",
+  "r3 eval fixed",
+  "r4 heads+clip",
+  "r5 emb",
+  "r6 deny+a16w8"
+ ],
+ "kaggle_runs_round2": [
+  "r7 QAT-lite train+export",
+  "r8 cal-size (invalid in-process eval)",
+  "r9 clean eval r1/r7",
+  "r10 clean re-eval + sim attribution",
+  "r11 build QAT+float head",
+  "r12 clean eval"
+ ],
+ "evaluator_note": "Evaluating TFLite in the same process that imported tensorflow gave wrong APs for some files (r4,r5,r6,r7,r8 in-process numbers invalid). Clean (no tensorflow import) evals in r9,r10,r12 are authoritative.",
+ "sim_attribution_r10": {
+  "conv_only_fq": 40.4,
+  "+attn": 39.1,
+  "+contrast": 40.3,
+  "+attn+contrast": 39.3,
+  "+text_w": 39.1,
+  "tflite_cut_real": 33.3
+ }
+}

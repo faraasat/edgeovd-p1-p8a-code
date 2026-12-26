@@ -1,0 +1,63 @@
+"""Where the numbers of P8 come from. python3 papers/P8-dmlr/trace.py PAPER.md SUPPLEMENT.md [OUT.md]
+Tables 8, 9, 10 and 14 are checked cell by cell. Every number of the other tables is looked up in the result files of that table. Rows of the older value list are kept when their printed value still occurs in the paper."""
+import json, math, pathlib, re, sys
+R = pathlib.Path(__file__).resolve().parents[2]; t = "\n\n".join(pathlib.Path(a).read_text() for a in sys.argv[1:3]).replace("$", ""); P = "results/p8a/"; L = "results/levers/"
+load = lambda f: json.loads((R / f).read_text()); bad = []; out = []
+def dec(s): return len(s.split(".")[1]) if "." in s else 0
+def eq(s, v, sc=(1,)): s = s.replace(",", ""); return any(abs(abs(float(s)) - abs(v * k)) <= .5000001 * 10 ** -dec(s) for k in sc)
+def table(n):
+    i = t.index(f"**Table {n}.**"); b = t[i:].split("\n\n")[1]; return [[c.strip() for c in l.strip("|").split("|")] for l in b.split("\n")][2:]
+nums = lambda s: re.findall(r"[+-]?\d[\d,]*\.?\d*", re.sub(r"IoU 0\.\d|\bv2\b|B/16|FP32|INT8", "", s))
+def want(where, cell, vals, src):
+    n = nums(cell); ok = len(n) == len(vals) and all(eq(a, b) and (float(a.replace(",", "")) < 0) == (b < 0 and float(a.replace(",", "")) != 0) for a, b in zip(n, vals)); out.append((where, cell, src, "ok" if ok else "FAIL"))
+    if not ok: bad.append((where, cell, vals))
+pl, ps, es, ss, sm = load(P + "prompts_large.json"), load(P + "prompt_sizes.json"), load(P + "effect_shape.json"), load(P + "small_set_test.json"), load(P + "summary.json")
+KEY = {"Synonym mean": "syn", '"a photo of"': "photo", "Mean of 7 templates": "tpl", "Name plus definition": "namedef", "Definition alone": "def"}; last = ""
+for r in table(8):
+    last = r[0] or last; m = "yw" if "YOLO" in r[1] else "owl"; k = f"{m} {KEY[last]} B1000"
+    if k not in pl["contrasts"]: out.append((f"Table 8, {last}, {r[1]}", r[3], P + "summary.json (first plan)", "looked up below")); continue
+    c = pl["contrasts"][k]; w = f"Table 8, {last}, {r[1]}"; s = P + "prompts_large.json: contrasts/" + k
+    want(w + ", dAP", r[3], [c["AP"]["d"], *c["AP"]["ci95"]], s); want(w + ", adjusted", r[4], c["AP"]["ci_adj"], s); want(w + ", dAPr", r[5], [c["APr"]["d"], *c["APr"]["ci95"]], s)
+old = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]; sh = list(es); new = ["yw photo", "yw tpl", "yw namedef", "yw def", "owl tpl", "owl namedef", "owl def"]
+for i, r in enumerate(table(14)):
+    if i < 7: a, s, src = ss["contrasts"][old[i]], es[sh[i]], P + f"small_set_test.json: {old[i]}; effect_shape.json: {sh[i]}"
+    else: a = ps["contrasts"][new[i - 7] + " B300"]; s = a["shape"]; src = P + f"prompt_sizes.json: {new[i - 7]} B300"
+    b = a["by_size"]["1000"]; w = f"Table 14, {r[0]}, {r[1]}"
+    for c, v in zip(r[2:], ([a["full_d"]], [b["d"], b["sd"]], [b["S1"]["ratio"]], [b["S2"]["ratio"]], [s["pct_with_net"]], [s["pct_against_net"]], [s["gross_over_net"]])): want(w, c, v, src)
+lp, ve = load(P + "llm_prompts/pairs_t4.json"), load(P + "verifier_large.json")
+for r, k in zip(table(9), ("lsyn-name", "ldesc-name", "ldesc-lswap", "ldesc-lrand")):
+    for m, c in (("yw", r[1]), ("owl", r[2])): v = lp[f"{m} {k} B1000"]["AP"]; want(f"Table 9, {r[0]}, {m}", c, [v[0], v[3], v[4]], P + f"llm_prompts/pairs_t4.json: {m} {k} B1000")
+for r, (m, k) in zip(table(10), (("yw", "clip"), ("yw", "siglip"), ("owl", "clip"), ("owl", "siglip"))):
+    q = lambda K, a: ve["cells"][f"{m} {k} K{K}"][a]
+    for c, v in zip(r[2:], ([q(100, "AP")[i] for i in (0, 3, 4)], [q(100, "APr")[i] for i in (0, 3, 4)], [q(10, "AP")[0]], [q(1000, "AP")[0]])): want(f"Table 10, {m}, {k}", c, v, P + f"verifier_large.json: cells/{m} {k}")
+def leaves(o, p=""):
+    if isinstance(o, (dict, list)):
+        for k, v in (o.items() if isinstance(o, dict) else enumerate(o)): yield from leaves(v, f"{p}/{k}")
+    elif isinstance(o, (int, float)) and not isinstance(o, bool) and math.isfinite(o): yield p, o
+lev = sorted(str(f.relative_to(R)) for f in (R / L).glob("*.json"))
+SRC = {2: lev, 3: lev, 4: lev, 5: [P + "summary.json"], 6: [P + "summary.json"], 7: [P + "selection_large_yw.json", P + "selection_large_owl.json"], 11: lev, 12: lev, 13: [P + "set_size_gain.json"], "S4": [P + "set_size_gain.json"]}
+miss = []
+for n, fs in SRC.items():
+    lv = [(f, p, v) for f in fs for p, v in leaves(load(f))]
+    for r in table(n):
+        for c in r[1:] if n not in (2,) else r[2:]:
+            for x in nums(c):
+                h = next(((f, p) for f, p, v in lv if eq(x, v, (1, 100))), None)
+                if h: out.append((f"Table {n}, {r[0][:40]}", x, f"{h[0]}: {h[1].strip('/')}", "found"))
+                else: miss.append((n, r[0][:40], x))
+tr = (R / "papers/P8-null-A-edge-levers/number-trace.md").read_text().split("\n"); have = set(x.replace(",", "").lstrip("+-") for x in nums(t)); kept = []; head = {}; sec = ""
+for l in tr:
+    if l.startswith("## "): sec = l[3:]
+    c = [x.strip() for x in l.strip("|").split("|")] if l.startswith("|") else None
+    if c and sec[:1] in ("1", "2") and len(c) >= 4 and c[0] != "id" and not c[0].startswith("---"):
+        if sec[0] == "2": c = [c[0], c[1], "computed from the result files", "", c[2]]
+        if any(re.fullmatch(r"-?\d[\d.,]*", x) and x.lstrip("-") in have for x in c[4:5]): kept.append(c)
+oldv = set(); [oldv.update(x.lstrip("-") for x in c[4:5] if re.fullmatch(r"-?\d[\d.,]*", x)) for c in kept]
+left = [m for m in miss if m[2].lstrip("+-").replace(",", "") not in oldv]
+print("cell checks", sum(o[3] in ("ok", "FAIL") for o in out), "failures", len(bad), bad[:5]); print("looked up", sum(o[3] == "found" for o in out), "not in the table's files", len(miss), "of which not in the older list either", len(left)); print(left)
+if len(sys.argv) > 3:
+    e = lambda s: str(s).replace("|", "\\|")
+    d = ["# S2. Where the numbers come from", "", "Paper: What Survives a Second Detector? Twelve Tests of Training-Free Changes to Open-Vocabulary Detection. Files are in the public code repository. Made by `papers/P8-dmlr/trace.py`.", "",
+     f"Part A checks Tables 8, 9, 10 and 14 cell by cell against the result files ({sum(o[3] == 'ok' for o in out)} cells, {len(bad)} failures). Part B gives, for each number in the other data tables, one place in that table's result files that holds the same value after rounding; two entries can share a value. The one number not found that way, 1.70 in Table S4, is the sum of its class and image parts. Part C is the value list made when the twelve tests were first written up, cut to the {len(kept)} entries whose value still occurs in the paper. Its letters are the file labels of Supplement A.", ""]
+    for name, st in (("A. Tables 8, 9, 10 and 14, cell by cell", ("ok", "FAIL")), ("B. Other tables, looked up by value", ("found",))): d += ["## " + name, "", "| Place | Printed | Source | Status |", "|---|---|---|---|"] + [f"| {e(a)} | {e(b)} | {e(c)} | {s} |" for a, b, c, s in out if s in st] + [""]
+    d += ["## C. Value list of the twelve tests", "", "| Id | Claim | File | Key or rule | Printed |", "|---|---|---|---|---|"] + ["| " + " | ".join(c[:5]) + " |" for c in kept]; pathlib.Path(sys.argv[3]).write_text("\n".join(d) + "\n")

@@ -1,0 +1,368 @@
+{
+ "tag": "pilot",
+ "n_eval": 200,
+ "n_cal": 8,
+ "ids": {
+  "eval_sha1": "47a8be2276bc711a31ef618da96c1c2959be71b7",
+  "eval_overlap_first1000": 0,
+  "cal": [
+   51156,
+   77686,
+   381925,
+   413008,
+   418409,
+   499959,
+   502605,
+   551024
+  ],
+  "pool": 101392
+ },
+ "versions": {
+  "tensorflow": "2.21.0",
+  "ai-edge-litert": "2.1.2",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.20.2",
+  "onnx2tf": "2.6.9",
+  "onnx": "1.20.1",
+  "numpy": "2.2.6"
+ },
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+ "ncpu": 4,
+ "wall_s": 7060.1,
+ "bias_and_tail_check": {
+  "ok": true,
+  "max_box_diff_vs_model": 0.0,
+  "max_logit_diff_vs_model": 7.450580596923828e-06,
+  "step_s": 2.5
+ },
+ "torch_squash": {
+  "AP": 36.898,
+  "AP50": 56.703,
+  "AP75": 39.377,
+  "APs": 15.809,
+  "APm": 44.533,
+  "APl": 63.729,
+  "APr": 6.0,
+  "APc": 38.851,
+  "APf": 37.009,
+  "n_dets": 60000,
+  "n_images_with_dets": 200,
+  "step_s": 270.1
+ },
+ "torch_pad": {
+  "AP": 35.404,
+  "AP50": 53.62,
+  "AP75": 38.876,
+  "APs": 15.58,
+  "APm": 45.317,
+  "APl": 61.493,
+  "APr": 6.0,
+  "APc": 39.39,
+  "APf": 35.171,
+  "n_dets": 60000,
+  "n_images_with_dets": 200,
+  "step_s": 248.8
+ },
+ "input_mode": "squash",
+ "export_onnx": {
+  "ok": true,
+  "ops": {
+   "Conv": 1,
+   "Reshape": 50,
+   "Transpose": 49,
+   "Concat": 1,
+   "Add": 159,
+   "ReduceMean": 54,
+   "Sub": 27,
+   "Pow": 27,
+   "Sqrt": 27,
+   "Div": 29,
+   "Mul": 68,
+   "MatMul": 78,
+   "Split": 12,
+   "Softmax": 12,
+   "Sigmoid": 12,
+   "Slice": 2,
+   "Expand": 1,
+   "Erf": 2
+  },
+  "erf_nodes": 2,
+  "step_s": 21.6
+ },
+ "float_build_erf": {
+  "ok": false,
+  "error": "ConverterError: Could not translate MLIR to FlatBuffer.<unknown>:0: error: loc(callsite(fused[\"Erf:\", \"model_424/tf.math.erf/Erf@__inference_<lambda>_139081\"] at callsite(fused[\"PartitionedCall:\", \"PartitionedCall@__inference_signature_wrapper_<lambda>_139485\"] at fused[\"PartitionedCall:\", \"PartitionedCall\"]))): 'tf.Erf' op is neither a custom op nor a flex op\n<unknown>:0: note: loc(callsite(fused[\"PartitionedCall:\", \"PartitionedCall@__inference_signature_wrapper_<lambda>_139485\"] at fused[\"PartitionedCall:\", \"PartitionedCall\"])): called from\n<unknown>:0: note: loc(fused[\"PartitionedCall:\", \"PartitionedCall\"]): called from\n<unknown>:0: note: loc(callsite(fused[\"Erf:\", \"model_424/tf.math.erf/Erf@__inference_<lambda>_139081\"] at callsite(fused[\"PartitionedCall:\", \"PartitionedCall@__inference_signature_wrapper_<lambda>_139485\"] at fused[\"PartitionedCall:\", \"PartitionedCall\"]))): see current operation: %798 = \"tf.Erf\"(%797) {device = \"\"} : (tensor<1x576x768xf32>) -> tensor<1x576x768xf32>\n<unknown>:0: note: loc(callsite(fused[\"Erf:\", \"model_424/tf.math.erf/Erf@__inference_<lambda>_139081\"] at callsite(fused[\"PartitionedCall:\", \"PartitionedCall@__inference_signature_wrapper_<lambda>_139485\"] at fused[\"PartitionedCall:\", \"PartitionedCall\"]))): Error code: ERROR_NEEDS_FLEX_OPS\n<unknown>:0: error: loc(callsite(fused[\"Erf:\", \"model_424/tf.math.erf_1/Erf@__inference_<lambda>_139081\"] at callsite(fused[\"PartitionedCall:\", \"PartitionedCall@__inference_signature_wrapper_<lambda>_139485\"] at fused[\"Partiti",
+  "trace": [
+   "  %805 = \"tfl.mul\"(%801, %804) <{fused_activation_function = \"NONE\"}> : (tensor<1x576x768xf32>, tensor<1x576x768xf32>) -> tensor<1x576x768xf32>",
+   "  %806 = \"tfl.fully_connected\"(%805, %0, %5) <{fused_activation_function = \"NONE\", keep_num_dims = true, weights_format = \"DEFAULT\"}> : (tensor<1x576x768xf32>, tensor<4x768xf32>, tensor<4xf32>) -> tensor<1x576x4xf32>",
+   "  %807 = \"tfl.fully_connected\"(%795, %49, %4) <{fused_activation_function = \"NONE\", keep_num_dims = true, weights_format = \"DEFAULT\"}> : (tensor<1x576x768xf32>, tensor<512x768xf32>, tensor<512xf32>) -> tensor<1x576x512xf32>",
+   "  %808 = \"tfl.fully_connected\"(%795, %48, %3) <{fused_activation_function = \"NONE\", keep_num_dims = true, weights_format = \"DEFAULT\"}> : (tensor<1x576x768xf32>, tensor<1x768xf32>, tensor<1xf32>) -> tensor<1x576x1xf32>",
+   "  %809 = \"tfl.fully_connected\"(%795, %47, %2) <{fused_activation_function = \"NONE\", keep_num_dims = true, weights_format = \"DEFAULT\"}> : (tensor<1x576x768xf32>, tensor<1x768xf32>, tensor<1xf32>) -> tensor<1x576x1xf32>",
+   "  \"func.return\"(%807, %809, %806, %808) : (tensor<1x576x512xf32>, tensor<1x576x1xf32>, tensor<1x576x4xf32>, tensor<1x576x1xf32>) -> ()",
+   "}) {tf.entry_function = {control_outputs = \"\", inputs = \"serving_default_images:0\", outputs = \"PartitionedCall:1,PartitionedCall:3,PartitionedCall:0,PartitionedCall:2\"}, tf_saved_model.exported_names = [\"serving_default\"]} : () -> ()",
+   ""
+  ],
+  "step_s": 1491.6
+ },
+ "float_build_tanh": {
+  "ok": true,
+  "map": [
+   [
+    2,
+    false
+   ],
+   [
+    0,
+    false
+   ],
+   [
+    3,
+    false
+   ],
+   [
+    1,
+    false
+   ]
+  ],
+  "max_abs_diff_vs_torch": [
+   0.00091552734375,
+   2.668052911758423e-05,
+   8.58306884765625e-06,
+   0.0001506805419921875
+  ],
+  "size_MB": 359.655908,
+  "ops": {
+   "CONV_2D": 1,
+   "TRANSPOSE": 50,
+   "RESHAPE": 50,
+   "CONCATENATION": 1,
+   "ADD": 119,
+   "MEAN": 54,
+   "SUB": 27,
+   "MUL": 129,
+   "RSQRT": 27,
+   "FULLY_CONNECTED": 54,
+   "STRIDED_SLICE": 38,
+   "BATCH_MATMUL": 24,
+   "SOFTMAX": 12,
+   "LOGISTIC": 12,
+   "TANH": 2
+  },
+  "float_ops": {
+   "CONV_2D": 1,
+   "TRANSPOSE": 50,
+   "RESHAPE": 50,
+   "CONCATENATION": 1,
+   "ADD": 119,
+   "MEAN": 54,
+   "SUB": 27,
+   "MUL": 129,
+   "RSQRT": 27,
+   "FULLY_CONNECTED": 54,
+   "STRIDED_SLICE": 38,
+   "BATCH_MATMUL": 24,
+   "SOFTMAX": 12,
+   "LOGISTIC": 12,
+   "TANH": 2
+  },
+  "step_s": 1498.8
+ },
+ "float_eval_tanh": {
+  "ok": true,
+  "AP": 36.898,
+  "AP50": 56.703,
+  "AP75": 39.377,
+  "APs": 15.809,
+  "APm": 44.533,
+  "APl": 63.729,
+  "APr": 6.0,
+  "APc": 38.851,
+  "APf": 37.009,
+  "n_dets": 60000,
+  "n_images_with_dets": 200,
+  "infer_s": 932.3,
+  "s_per_image_4_workers": 4.662,
+  "step_s": 962.6
+ },
+ "gate_A_tanh": {
+  "torch": 36.898,
+  "tflite": 36.898,
+  "pass": true
+ },
+ "calibrate_tanh": {
+  "ok": true,
+  "n_tensors": 601,
+  "per_image_max_equals_converter": true,
+  "per_image_s": 18.6,
+  "minmax_requant_equals_standard_conversion": true,
+  "step_s": 481.2
+ },
+ "rung_2_tanh": {
+  "asked_float": {},
+  "size_MB": 91.922952,
+  "ops": {
+   "QUANTIZE": 1,
+   "CONV_2D": 1,
+   "TRANSPOSE": 50,
+   "RESHAPE": 50,
+   "CONCATENATION": 1,
+   "ADD": 119,
+   "MEAN": 54,
+   "SUB": 27,
+   "MUL": 129,
+   "RSQRT": 27,
+   "FULLY_CONNECTED": 54,
+   "STRIDED_SLICE": 38,
+   "BATCH_MATMUL": 24,
+   "SOFTMAX": 12,
+   "LOGISTIC": 12,
+   "TANH": 2,
+   "DEQUANTIZE": 4
+  },
+  "float_ops": {},
+  "cosine_vs_torch": {
+   "box": 0.6771,
+   "emb": 0.4826,
+   "shift": 0.9644,
+   "scale": 0.9838
+  },
+  "ok": true,
+  "AP": 1.745,
+  "AP50": 4.109,
+  "AP75": 1.13,
+  "APs": 0.0,
+  "APm": 0.225,
+  "APl": 6.862,
+  "APr": 0.0,
+  "APc": 1.571,
+  "APf": 1.797,
+  "n_dets": 60000,
+  "n_images_with_dets": 200,
+  "infer_s": 593.5,
+  "s_per_image_4_workers": 2.967,
+  "keeps": 0.0473,
+  "gate_B": false,
+  "step_s": 661.5
+ },
+ "rung_3_box_float": {
+  "asked_float": {
+   "FULLY_CONNECTED": 3,
+   "MUL": 10,
+   "ADD": 4,
+   "TANH": 2
+  },
+  "size_MB": 95.433416,
+  "ops": {
+   "QUANTIZE": 1,
+   "CONV_2D": 1,
+   "TRANSPOSE": 50,
+   "RESHAPE": 50,
+   "CONCATENATION": 1,
+   "ADD": 119,
+   "MEAN": 54,
+   "SUB": 27,
+   "MUL": 129,
+   "RSQRT": 27,
+   "FULLY_CONNECTED": 54,
+   "STRIDED_SLICE": 38,
+   "BATCH_MATMUL": 24,
+   "SOFTMAX": 12,
+   "LOGISTIC": 12,
+   "DEQUANTIZE": 4,
+   "TANH": 2
+  },
+  "float_ops": {
+   "FULLY_CONNECTED": 3,
+   "MUL": 10,
+   "ADD": 4,
+   "TANH": 2
+  },
+  "cosine_vs_torch": {
+   "box": 0.6236,
+   "emb": 0.4826,
+   "shift": 0.9644,
+   "scale": 0.9838
+  },
+  "ok": true,
+  "AP": 1.839,
+  "AP50": 4.28,
+  "AP75": 1.293,
+  "APs": 0.0,
+  "APm": 0.218,
+  "APl": 7.106,
+  "APr": 0.0,
+  "APc": 1.571,
+  "APf": 1.907,
+  "n_dets": 60000,
+  "n_images_with_dets": 200,
+  "infer_s": 589.1,
+  "s_per_image_4_workers": 2.946,
+  "keeps": 0.0498,
+  "gate_B": false,
+  "step_s": 656.8
+ },
+ "rung_4_layernorm_float": {
+  "asked_float": {
+   "SUB": 27,
+   "MEAN": 54,
+   "ADD": 58,
+   "RSQRT": 27,
+   "MUL": 64,
+   "FULLY_CONNECTED": 3,
+   "TANH": 2
+  },
+  "size_MB": 95.562672,
+  "ops": {
+   "QUANTIZE": 55,
+   "CONV_2D": 1,
+   "TRANSPOSE": 50,
+   "RESHAPE": 50,
+   "CONCATENATION": 1,
+   "ADD": 119,
+   "DEQUANTIZE": 56,
+   "MEAN": 54,
+   "SUB": 27,
+   "MUL": 129,
+   "RSQRT": 27,
+   "FULLY_CONNECTED": 54,
+   "STRIDED_SLICE": 38,
+   "BATCH_MATMUL": 24,
+   "SOFTMAX": 12,
+   "LOGISTIC": 12,
+   "TANH": 2
+  },
+  "float_ops": {
+   "MEAN": 54,
+   "SUB": 27,
+   "ADD": 58,
+   "RSQRT": 27,
+   "MUL": 64,
+   "FULLY_CONNECTED": 3,
+   "TANH": 2
+  },
+  "cosine_vs_torch": {
+   "box": 0.6533,
+   "emb": 0.3503,
+   "shift": 0.9407,
+   "scale": 0.9821
+  },
+  "ok": true,
+  "AP": 1.426,
+  "AP50": 2.89,
+  "AP75": 1.429,
+  "APs": 0.026,
+  "APm": 0.064,
+  "APl": 5.979,
+  "APr": 0.0,
+  "APc": 0.0,
+  "APf": 1.672,
+  "n_dets": 60000,
+  "n_images_with_dets": 200,
+  "infer_s": 565.8,
+  "s_per_image_4_workers": 2.829,
+  "keeps": 0.0386,
+  "gate_B": false,
+  "step_s": 631.7
+ },
+ "passed_rung": null
+}

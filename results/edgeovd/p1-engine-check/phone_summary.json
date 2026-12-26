@@ -1,0 +1,443 @@
+{
+ "devices": {
+  "MediumPhone.arm-34": {
+   "device": "Google sdk_gphone64_arm64",
+   "soc": "AOSP ranchu",
+   "hardware": "ranchu",
+   "sdk": 34,
+   "1.4.2": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 339.5,
+     "lvis_n128_s4_mer_XNN": 312.5,
+     "lvis_n8_s4_minmax_OPT": 404,
+     "lvis_n128_s4_mer_OPT": 395
+    },
+    "app_seconds": 21.1
+   },
+   "2.1.1": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 24,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 127.5,
+     "lvis_n128_s4_mer_XNN": 121.5,
+     "lvis_n8_s4_minmax_OPT": 501,
+     "lvis_n128_s4_mer_OPT": 450
+    },
+    "app_seconds": 13.8
+   },
+   "2.1.3": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 328.0,
+     "lvis_n128_s4_mer_XNN": 333.0,
+     "lvis_n8_s4_minmax_OPT": 260,
+     "lvis_n128_s4_mer_OPT": 258
+    },
+    "app_seconds": 20.7
+   }
+  },
+  "a16-35": {
+   "device": "samsung SM-A165M",
+   "soc": "Mediatek MT6789V/CD",
+   "hardware": "mt6789",
+   "sdk": 35,
+   "1.4.2": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 1052.5,
+     "lvis_n128_s4_mer_XNN": 1016.0,
+     "lvis_n8_s4_minmax_OPT": 1541,
+     "lvis_n128_s4_mer_OPT": 1559
+    },
+    "app_seconds": 65.4
+   },
+   "2.1.1": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 24,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 367.5,
+     "lvis_n128_s4_mer_XNN": 372.5,
+     "lvis_n8_s4_minmax_OPT": 1124,
+     "lvis_n128_s4_mer_OPT": 1019
+    },
+    "app_seconds": 33.5
+   },
+   "2.1.3": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 1127.0,
+     "lvis_n128_s4_mer_XNN": 1091.0,
+     "lvis_n8_s4_minmax_OPT": 984,
+     "lvis_n128_s4_mer_OPT": 980
+    },
+    "app_seconds": 62.4
+   }
+  },
+  "a54x-34": {
+   "device": "samsung SM-A546U",
+   "soc": "Samsung s5e8835",
+   "hardware": "s5e8835",
+   "sdk": 34,
+   "1.4.2": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 881.5,
+     "lvis_n128_s4_mer_XNN": 769.5,
+     "lvis_n8_s4_minmax_OPT": 858,
+     "lvis_n128_s4_mer_OPT": 842
+    },
+    "app_seconds": 47.5
+   },
+   "2.1.1": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 24,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 302.0,
+     "lvis_n128_s4_mer_XNN": 297.0,
+     "lvis_n8_s4_minmax_OPT": 580,
+     "lvis_n128_s4_mer_OPT": 573
+    },
+    "app_seconds": 23.1
+   },
+   "2.1.3": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 676.0,
+     "lvis_n128_s4_mer_XNN": 669.0,
+     "lvis_n8_s4_minmax_OPT": 568,
+     "lvis_n128_s4_mer_OPT": 573
+    },
+    "app_seconds": 38.2
+   }
+  },
+  "e1q-34": {
+   "device": "samsung SM-S921U",
+   "soc": "QTI SM8650",
+   "hardware": "qcom",
+   "sdk": 34,
+   "1.4.2": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 354.0,
+     "lvis_n128_s4_mer_XNN": 335.5,
+     "lvis_n8_s4_minmax_OPT": 522,
+     "lvis_n128_s4_mer_OPT": 527
+    },
+    "app_seconds": 22.4
+   },
+   "2.1.1": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 24,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 138.5,
+     "lvis_n128_s4_mer_XNN": 131.5,
+     "lvis_n8_s4_minmax_OPT": 334,
+     "lvis_n128_s4_mer_OPT": 332
+    },
+    "app_seconds": 12.6
+   },
+   "2.1.3": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 328.0,
+     "lvis_n128_s4_mer_XNN": 311.0,
+     "lvis_n8_s4_minmax_OPT": 300,
+     "lvis_n128_s4_mer_OPT": 302
+    },
+    "app_seconds": 19.2
+   }
+  },
+  "shiba-34": {
+   "device": "Google Pixel 8",
+   "soc": "Google Tensor G3",
+   "hardware": "shiba",
+   "sdk": 34,
+   "1.4.2": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 491.0,
+     "lvis_n128_s4_mer_XNN": 662.5,
+     "lvis_n8_s4_minmax_OPT": 938,
+     "lvis_n128_s4_mer_OPT": 988
+    },
+    "app_seconds": 37.0
+   },
+   "2.1.1": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 24,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 147.5,
+     "lvis_n128_s4_mer_XNN": 160.0,
+     "lvis_n8_s4_minmax_OPT": 465,
+     "lvis_n128_s4_mer_OPT": 473
+    },
+    "app_seconds": 15.4
+   },
+   "2.1.3": {
+    "fatal": null,
+    "one_op_wrong_xnnpack": 0,
+    "all_with_nonzero_zero_point": true,
+    "one_op_wrong_builtin": 0,
+    "median_ms": {
+     "lvis_n8_s4_minmax_XNN": 431.5,
+     "lvis_n128_s4_mer_XNN": 528.5,
+     "lvis_n8_s4_minmax_OPT": 441,
+     "lvis_n128_s4_mer_OPT": 438
+    },
+    "app_seconds": 27.8
+   }
+  }
+ },
+ "identical_outputs": {
+  "1.4.2": {
+   "devices": 5,
+   "image_runs": 50,
+   "identical_on_all": 50,
+   "one_op_identical": true
+  },
+  "2.1.1": {
+   "devices": 5,
+   "image_runs": 50,
+   "identical_on_all": 50,
+   "one_op_identical": true
+  },
+  "2.1.3": {
+   "devices": 5,
+   "image_runs": 50,
+   "identical_on_all": 50,
+   "one_op_identical": true
+  }
+ },
+ "score": {
+  "MediumPhone.arm-34/1.4.2": {
+   "lvis_n8_s4_minmax_OPT": {
+    "errors": [],
+    "n": 5,
+    "AP": 45.7,
+    "max_code_error": 1.1652096435553612e-05,
+    "median_ms": 404.0,
+    "kaggle_1.4.2_OPT": {
+     "AP_scores_over_0.1": 41.43,
+     "boxes_phone": 128,
+     "boxes_kaggle": 132,
+     "matched_iou95": 108
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.87,
+     "boxes_phone": 128,
+     "boxes_kaggle": 126,
+     "matched_iou95": 101
+    },
+    "AP_scores_over_0.1": 40.52
+   },
+   "lvis_n8_s4_minmax_XNN": {
+    "errors": [],
+    "n": 20,
+    "AP": 45.56,
+    "max_code_error": 1.2632520310860188e-05,
+    "median_ms": 339.5,
+    "kaggle_1.4.2_XNN": {
+     "AP_scores_over_0.1": 41.8,
+     "boxes_phone": 382,
+     "boxes_kaggle": 391,
+     "matched_iou95": 339
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.62,
+     "boxes_phone": 382,
+     "boxes_kaggle": 357,
+     "matched_iou95": 287
+    },
+    "AP_scores_over_0.1": 40.79,
+    "corr_with_builtin_on_phone": [
+     0.983,
+     0.999,
+     0.992,
+     0.993,
+     0.983
+    ]
+   },
+   "lvis_n128_s4_mer_OPT": {
+    "errors": [],
+    "n": 5,
+    "AP": 49.26,
+    "max_code_error": 1.2713159612613443e-05,
+    "median_ms": 395.0,
+    "kaggle_1.4.2_OPT": {
+     "AP_scores_over_0.1": 40.91,
+     "boxes_phone": 94,
+     "boxes_kaggle": 94,
+     "matched_iou95": 81
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.57,
+     "boxes_phone": 94,
+     "boxes_kaggle": 94,
+     "matched_iou95": 86
+    },
+    "AP_scores_over_0.1": 41.63
+   },
+   "lvis_n128_s4_mer_XNN": {
+    "errors": [],
+    "n": 20,
+    "AP": 45.54,
+    "max_code_error": 8.976064426600028e-06,
+    "median_ms": 312.5,
+    "kaggle_1.4.2_XNN": {
+     "AP_scores_over_0.1": 39.08,
+     "boxes_phone": 266,
+     "boxes_kaggle": 253,
+     "matched_iou95": 236
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 40.98,
+     "boxes_phone": 266,
+     "boxes_kaggle": 273,
+     "matched_iou95": 228
+    },
+    "AP_scores_over_0.1": 39.29,
+    "corr_with_builtin_on_phone": [
+     0.994,
+     0.999,
+     0.995,
+     0.994,
+     0.992
+    ]
+   }
+  },
+  "MediumPhone.arm-34/2.1.1": {
+   "lvis_n8_s4_minmax_OPT": {
+    "errors": [],
+    "n": 5,
+    "AP": 45.79,
+    "max_code_error": 1.1739706183189354e-05,
+    "median_ms": 501.0,
+    "kaggle_2.1.1_OPT": {
+     "AP_scores_over_0.1": 41.87,
+     "boxes_phone": 129,
+     "boxes_kaggle": 126,
+     "matched_iou95": 102
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.87,
+     "boxes_phone": 129,
+     "boxes_kaggle": 126,
+     "matched_iou95": 102
+    },
+    "AP_scores_over_0.1": 40.3
+   },
+   "lvis_n8_s4_minmax_XNN": {
+    "errors": [],
+    "n": 20,
+    "AP": 3.28,
+    "max_code_error": 1.2632520310860188e-05,
+    "median_ms": 127.5,
+    "kaggle_2.1.1_XNN": {
+     "AP_scores_over_0.1": 0.07,
+     "boxes_phone": 275,
+     "boxes_kaggle": 275,
+     "matched_iou95": 275
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.62,
+     "boxes_phone": 275,
+     "boxes_kaggle": 357,
+     "matched_iou95": 0
+    },
+    "AP_scores_over_0.1": 0.07,
+    "corr_with_builtin_on_phone": [
+     0.912,
+     0.897,
+     0.916,
+     0.907,
+     0.909
+    ]
+   },
+   "lvis_n128_s4_mer_OPT": {
+    "errors": [],
+    "n": 5,
+    "AP": 50.02,
+    "max_code_error": 1.2713159612613443e-05,
+    "median_ms": 450.0,
+    "kaggle_2.1.1_OPT": {
+     "AP_scores_over_0.1": 41.57,
+     "boxes_phone": 96,
+     "boxes_kaggle": 94,
+     "matched_iou95": 84
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.57,
+     "boxes_phone": 96,
+     "boxes_kaggle": 94,
+     "matched_iou95": 84
+    },
+    "AP_scores_over_0.1": 40.07
+   },
+   "lvis_n128_s4_mer_XNN": {
+    "errors": [],
+    "n": 20,
+    "AP": 5.81,
+    "max_code_error": 8.976064426600028e-06,
+    "median_ms": 121.5,
+    "kaggle_2.1.1_XNN": {
+     "AP_scores_over_0.1": 2.16,
+     "boxes_phone": 74,
+     "boxes_kaggle": 74,
+     "matched_iou95": 74
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 40.98,
+     "boxes_phone": 74,
+     "boxes_kaggle": 273,
+     "matched_iou95": 0
+    },
+    "AP_scores_over_0.1": 2.16,
+    "corr_with_builtin_on_phone": [
+     0.917,
+     0.908,
+     0.92,
+     0.907,
+     0.918
+    ]
+   }
+  }
+ }
+}

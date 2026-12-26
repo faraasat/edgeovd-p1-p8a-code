@@ -1,0 +1,15 @@
+{
+ "arm": "yw_fp32_fp16math",
+ "model": "yoloworld_s_fp32.tflite",
+ "flags": "--use_xnnpack=true --xnnpack_force_fp16=true",
+ "n": 100,
+ "n_ok": 100,
+ "images_with_nan": 0,
+ "n_dets": 20685,
+ "fails": {},
+ "AP": 47.76,
+ "AP50": 62.96,
+ "stored_AP_same_file_no_fp16": 41.94,
+ "difference": 5.82,
+ "single_run_ms_median": 520.196
+}

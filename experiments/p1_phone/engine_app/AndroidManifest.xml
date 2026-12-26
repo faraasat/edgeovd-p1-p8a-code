@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.p1engine" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <application android:label="p1engine" android:extractNativeLibs="true" android:largeHeap="true">
+        <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+            <intent-filter><action android:name="com.google.intent.action.TEST_LOOP" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="application/javascript" /></intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,68 @@
+{
+ "note": "cut-graph TFLite model only (backbone+neck+box/embedding branches), CPU/XNNPACK, 4 threads, benchmark_model 15 runs x 3 repeats x 2 rounds (round order k0,k5,k10 each round), 12 s pause; draw-0 mer files; excludes the float contrastive head matmul (1203 prompts) and NMS which run outside the graph",
+ "models": {
+  "k0": {
+   "reps_ms": [
+    366.303,
+    365.59,
+    368.379,
+    363.532,
+    366.013,
+    363.327
+   ],
+   "median_ms": 365.8,
+   "min_ms": 363.3,
+   "max_ms": 368.4
+  },
+  "k5": {
+   "reps_ms": [
+    411.509,
+    397.196,
+    396.984,
+    395.193,
+    398.159,
+    397.531
+   ],
+   "median_ms": 397.4,
+   "min_ms": 395.2,
+   "max_ms": 411.5
+  },
+  "k10": {
+   "reps_ms": [
+    424.073,
+    423.109,
+    425.246,
+    442.217,
+    426.102,
+    423.316
+   ],
+   "median_ms": 424.7,
+   "min_ms": 423.1,
+   "max_ms": 442.2
+  }
+ },
+ "ratio_vs_k0": {
+  "k5": 1.086,
+  "k10": 1.161
+ },
+ "device": {
+  "model": "TECNO CE7j",
+  "manufacturer": "TECNO MOBILE LIMITED",
+  "android": "11",
+  "sdk": "30",
+  "platform": "mt6768",
+  "abi": "arm64-v8a",
+  "core_max_khz": [
+   1700000,
+   1700000,
+   1700000,
+   1700000,
+   1700000,
+   1700000,
+   2000000,
+   2000000
+  ],
+  "mem_gb": 5.9
+ },
+ "date": "2026-10-30 21:30"
+}

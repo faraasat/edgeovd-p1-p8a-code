@@ -1,0 +1,102 @@
+{
+ "2.1.2": {
+  "builtin": [],
+  "xnnpack": [
+   "batch1_zb102_za0_adj0_const",
+   "batch1_zb102_za0_adj0_input",
+   "batch1_zb102_za0_adj1_const",
+   "batch1_zb102_za0_adj1_input",
+   "batch1_zb102_za6_adj0_const",
+   "batch1_zb102_za6_adj0_input",
+   "batch1_zb102_za6_adj1_const",
+   "batch1_zb102_za6_adj1_input",
+   "batch2_zb102_za0_adj0_const",
+   "batch2_zb102_za0_adj0_input",
+   "batch2_zb102_za0_adj1_const",
+   "batch2_zb102_za0_adj1_input",
+   "batch2_zb102_za6_adj0_const",
+   "batch2_zb102_za6_adj0_input",
+   "batch2_zb102_za6_adj1_const",
+   "batch2_zb102_za6_adj1_input",
+   "batch4_zb102_za0_adj0_const",
+   "batch4_zb102_za0_adj0_input",
+   "batch4_zb102_za0_adj1_const",
+   "batch4_zb102_za0_adj1_input",
+   "batch4_zb102_za6_adj0_const",
+   "batch4_zb102_za6_adj0_input",
+   "batch4_zb102_za6_adj1_const",
+   "batch4_zb102_za6_adj1_input"
+  ],
+  "n": 48
+ },
+ "2.1.1": {
+  "builtin": [],
+  "xnnpack": [
+   "batch1_zb102_za0_adj0_const",
+   "batch1_zb102_za0_adj0_input",
+   "batch1_zb102_za0_adj1_const",
+   "batch1_zb102_za0_adj1_input",
+   "batch1_zb102_za6_adj0_const",
+   "batch1_zb102_za6_adj0_input",
+   "batch1_zb102_za6_adj1_const",
+   "batch1_zb102_za6_adj1_input",
+   "batch2_zb102_za0_adj0_const",
+   "batch2_zb102_za0_adj0_input",
+   "batch2_zb102_za0_adj1_const",
+   "batch2_zb102_za0_adj1_input",
+   "batch2_zb102_za6_adj0_const",
+   "batch2_zb102_za6_adj0_input",
+   "batch2_zb102_za6_adj1_const",
+   "batch2_zb102_za6_adj1_input",
+   "batch4_zb102_za0_adj0_const",
+   "batch4_zb102_za0_adj0_input",
+   "batch4_zb102_za0_adj1_const",
+   "batch4_zb102_za0_adj1_input",
+   "batch4_zb102_za6_adj0_const",
+   "batch4_zb102_za6_adj0_input",
+   "batch4_zb102_za6_adj1_const",
+   "batch4_zb102_za6_adj1_input"
+  ],
+  "n": 48
+ },
+ "2.1.3": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.1.4": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.1.5": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.1.6": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.2.0": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.3.0": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.4.1": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ },
+ "2.5.0": {
+  "builtin": [],
+  "xnnpack": [],
+  "n": 48
+ }
+}

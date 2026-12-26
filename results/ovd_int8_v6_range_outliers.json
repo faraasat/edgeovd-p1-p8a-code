@@ -1,0 +1,1263 @@
+{
+ "seeds_with_dump": [
+  0,
+  1,
+  2,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "bad_seeds": [
+  7,
+  9
+ ],
+ "typical_seeds": [
+  0,
+  1,
+  2,
+  5,
+  6,
+  8
+ ],
+ "ap_by_seed": {
+  "0": 26.83,
+  "1": 26.529999999999998,
+  "2": 26.950000000000003,
+  "5": 26.61,
+  "6": 26.290000000000003,
+  "7": 21.83,
+  "8": 27.21,
+  "9": 22.54
+ },
+ "n_common_tensors": 310,
+ "targets": {
+  "s7": {
+   "median_ratio": 1.0,
+   "geomean_ratio": 1.0061493681048388,
+   "n_tensors_ratio_gt_1.5": 0,
+   "n_tensors_ratio_gt_2": 0,
+   "n_tensors_ratio_lt_0.67": 0,
+   "n_tensors_outside_typical_loo_envelope": 18,
+   "max_ratio": 1.2147052669174647,
+   "top_by_abs_log_ratio": [
+    {
+     "tensor": "model_68/tf.math.reduce_max_7/Max",
+     "ratio": 1.215,
+     "typical_loo_max_abs_log": 0.065,
+     "width": 155.091,
+     "typical_width": 127.678,
+     "shape": [
+      1,
+      8,
+      400
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.linalg.matmul_7/MatMul;;model_68/tf.compat.v1.transpose_718/transpose",
+     "ratio": 1.215,
+     "typical_loo_max_abs_log": 0.065,
+     "width": 155.091,
+     "typical_width": 127.678,
+     "shape": [
+      1,
+      8,
+      400,
+      1203
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_1/truediv;model_68/tf.reshape_21/Reshape;",
+     "ratio": 1.214,
+     "typical_loo_max_abs_log": 0.273,
+     "width": 10.531,
+     "typical_width": 8.677,
+     "shape": [
+      1,
+      2,
+      6400
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_57/Add",
+     "ratio": 1.214,
+     "typical_loo_max_abs_log": 0.273,
+     "width": 10.531,
+     "typical_width": 8.677,
+     "shape": [
+      1,
+      2,
+      80,
+      80
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_1/truediv;model_68/tf.reshape_21/Reshape;1",
+     "ratio": 1.214,
+     "typical_loo_max_abs_log": 0.273,
+     "width": 10.531,
+     "typical_width": 8.677,
+     "shape": [
+      1,
+      2,
+      80,
+      80
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_3/truediv;model_68/tf.reshape_47/Reshape;",
+     "ratio": 1.21,
+     "typical_loo_max_abs_log": 0.06,
+     "width": 27.103,
+     "typical_width": 22.399,
+     "shape": [
+      1,
+      8,
+      400
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_3/truediv;model_68/tf.reshape_47/Reshape;1",
+     "ratio": 1.21,
+     "typical_loo_max_abs_log": 0.06,
+     "width": 27.103,
+     "typical_width": 22.399,
+     "shape": [
+      1,
+      8,
+      20,
+      20
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_83/Add",
+     "ratio": 1.189,
+     "typical_loo_max_abs_log": 0.054,
+     "width": 29.641,
+     "typical_width": 24.937,
+     "shape": [
+      1,
+      8,
+      20,
+      20
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_55/Add;model_68/tf.nn.convolution_35/convolution;Const_72",
+     "ratio": 1.188,
+     "typical_loo_max_abs_log": 0.205,
+     "width": 63.789,
+     "typical_width": 53.697,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.reshape_18/Reshape",
+     "ratio": 1.188,
+     "typical_loo_max_abs_log": 0.205,
+     "width": 63.789,
+     "typical_width": 53.697,
+     "shape": [
+      1,
+      2,
+      32,
+      80,
+      80
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_653/transpose",
+     "ratio": 1.188,
+     "typical_loo_max_abs_log": 0.205,
+     "width": 63.789,
+     "typical_width": 53.697,
+     "shape": [
+      1,
+      64,
+      80,
+      80
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_210/Mul",
+     "ratio": 1.181,
+     "typical_loo_max_abs_log": 0.162,
+     "width": 15.02,
+     "typical_width": 12.719,
+     "shape": [
+      1,
+      40,
+      40,
+      64
+     ],
+     "is_graph_output": false
+    }
+   ]
+  },
+  "s9": {
+   "median_ratio": 1.0,
+   "geomean_ratio": 1.0086393589995104,
+   "n_tensors_ratio_gt_1.5": 0,
+   "n_tensors_ratio_gt_2": 0,
+   "n_tensors_ratio_lt_0.67": 0,
+   "n_tensors_outside_typical_loo_envelope": 57,
+   "max_ratio": 1.3944526043187062,
+   "top_by_abs_log_ratio": [
+    {
+     "tensor": "model_68/tf.math.multiply_47/Mul",
+     "ratio": 1.394,
+     "typical_loo_max_abs_log": 0.213,
+     "width": 9.073,
+     "typical_width": 6.507,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_9/Add;model_68/tf.nn.convolution_6/convolution;Const_154",
+     "ratio": 1.294,
+     "typical_loo_max_abs_log": 0.138,
+     "width": 25.15,
+     "typical_width": 19.435,
+     "shape": [
+      1,
+      80,
+      80,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_8/Add;model_68/tf.nn.convolution_5/convolution;Const_157",
+     "ratio": 1.261,
+     "typical_loo_max_abs_log": 0.081,
+     "width": 52.516,
+     "typical_width": 41.642,
+     "shape": [
+      1,
+      160,
+      160,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_25/Mul",
+     "ratio": 1.242,
+     "typical_loo_max_abs_log": 0.064,
+     "width": 20.735,
+     "typical_width": 16.698,
+     "shape": [
+      1,
+      160,
+      160,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.pad_2/Pad",
+     "ratio": 1.242,
+     "typical_loo_max_abs_log": 0.064,
+     "width": 20.735,
+     "typical_width": 16.698,
+     "shape": [
+      1,
+      162,
+      162,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_69/Mul",
+     "ratio": 0.818,
+     "typical_loo_max_abs_log": 0.095,
+     "width": 12.36,
+     "typical_width": 15.102,
+     "shape": [
+      1,
+      40,
+      40,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_560/transpose",
+     "ratio": 1.211,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 32.849,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_561/transpose",
+     "ratio": 1.211,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 32.849,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_562/transpose",
+     "ratio": 1.211,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 32.849,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      160,
+      160,
+      96
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.strided_slice_1/StridedSlice",
+     "ratio": 1.211,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 32.849,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      160,
+      160,
+      32
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_7/Add",
+     "ratio": 1.211,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 32.849,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      160,
+      160,
+      32
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_7/transpose",
+     "ratio": 1.211,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 32.849,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    }
+   ]
+  },
+  "r15_file_200cal": {
+   "median_ratio": 1.0,
+   "geomean_ratio": 1.0164161607256137,
+   "n_tensors_ratio_gt_1.5": 0,
+   "n_tensors_ratio_gt_2": 0,
+   "n_tensors_ratio_lt_0.67": 0,
+   "n_tensors_outside_typical_loo_envelope": 51,
+   "max_ratio": 1.3277933007942337,
+   "top_by_abs_log_ratio": [
+    {
+     "tensor": "model_68/tf.compat.v1.pad_5/Pad",
+     "ratio": 1.328,
+     "typical_loo_max_abs_log": 0.129,
+     "width": 10.203,
+     "typical_width": 7.684,
+     "shape": [
+      1,
+      82,
+      82,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_161/Mul",
+     "ratio": 1.328,
+     "typical_loo_max_abs_log": 0.129,
+     "width": 10.203,
+     "typical_width": 7.684,
+     "shape": [
+      1,
+      80,
+      80,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "PartitionedCall:21",
+     "ratio": 1.206,
+     "typical_loo_max_abs_log": 0.2,
+     "width": 66.082,
+     "typical_width": 54.802,
+     "shape": [
+      1,
+      40,
+      40,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_115/Mul",
+     "ratio": 1.195,
+     "typical_loo_max_abs_log": 0.073,
+     "width": 18.402,
+     "typical_width": 15.404,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.nn.pool_2/max_pool",
+     "ratio": 1.195,
+     "typical_loo_max_abs_log": 0.073,
+     "width": 18.402,
+     "typical_width": 15.404,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.nn.pool_1/max_pool",
+     "ratio": 1.195,
+     "typical_loo_max_abs_log": 0.073,
+     "width": 18.402,
+     "typical_width": 15.404,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.concat_200/concat",
+     "ratio": 1.195,
+     "typical_loo_max_abs_log": 0.073,
+     "width": 18.402,
+     "typical_width": 15.404,
+     "shape": [
+      1,
+      20,
+      20,
+      1024
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.nn.pool/max_pool",
+     "ratio": 1.195,
+     "typical_loo_max_abs_log": 0.073,
+     "width": 18.402,
+     "typical_width": 15.404,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_101/Mul",
+     "ratio": 1.182,
+     "typical_loo_max_abs_log": 0.34,
+     "width": 19.993,
+     "typical_width": 16.91,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_43/Add;model_68/tf.nn.convolution_25/convolution;Const_102",
+     "ratio": 1.166,
+     "typical_loo_max_abs_log": 0.051,
+     "width": 34.837,
+     "typical_width": 29.875,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_69/Mul",
+     "ratio": 1.154,
+     "typical_loo_max_abs_log": 0.095,
+     "width": 17.422,
+     "typical_width": 15.102,
+     "shape": [
+      1,
+      40,
+      40,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_243/Mul",
+     "ratio": 0.872,
+     "typical_loo_max_abs_log": 0.128,
+     "width": 19.298,
+     "typical_width": 22.118,
+     "shape": [
+      1,
+      20,
+      20,
+      512
+     ],
+     "is_graph_output": false
+    }
+   ]
+  },
+  "s0_typical": {
+   "median_ratio": 1.0,
+   "geomean_ratio": 1.0035786478825541,
+   "n_tensors_ratio_gt_1.5": 1,
+   "n_tensors_ratio_gt_2": 0,
+   "n_tensors_ratio_lt_0.67": 0,
+   "n_tensors_outside_typical_loo_envelope": 0,
+   "max_ratio": 1.6205747059446833,
+   "top_by_abs_log_ratio": [
+    {
+     "tensor": "model_68/tf.math.multiply_93/Mul",
+     "ratio": 1.621,
+     "typical_loo_max_abs_log": 0.498,
+     "width": 16.337,
+     "typical_width": 10.081,
+     "shape": [
+      1,
+      20,
+      20,
+      512
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_35/Add;model_68/tf.nn.convolution_20/convolution;Const_116",
+     "ratio": 1.367,
+     "typical_loo_max_abs_log": 0.341,
+     "width": 28.165,
+     "typical_width": 20.61,
+     "shape": [
+      1,
+      20,
+      20,
+      512
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_47/Mul",
+     "ratio": 0.835,
+     "typical_loo_max_abs_log": 0.213,
+     "width": 5.432,
+     "typical_width": 6.507,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_36/Add;model_68/tf.nn.convolution_21/convolution;Const_114",
+     "ratio": 1.185,
+     "typical_loo_max_abs_log": 0.186,
+     "width": 49.463,
+     "typical_width": 41.724,
+     "shape": [
+      1,
+      20,
+      20,
+      512
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "PartitionedCall:21",
+     "ratio": 1.185,
+     "typical_loo_max_abs_log": 0.2,
+     "width": 64.956,
+     "typical_width": 54.802,
+     "shape": [
+      1,
+      40,
+      40,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_64/Add;model_68/tf.nn.convolution_42/convolution;Const_63",
+     "ratio": 0.868,
+     "typical_loo_max_abs_log": 0.149,
+     "width": 22.421,
+     "typical_width": 25.821,
+     "shape": [
+      1,
+      40,
+      40,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_560/transpose",
+     "ratio": 1.129,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 30.632,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_561/transpose",
+     "ratio": 1.129,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 30.632,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_562/transpose",
+     "ratio": 1.129,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 30.632,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      160,
+      160,
+      96
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.strided_slice_1/StridedSlice",
+     "ratio": 1.129,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 30.632,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      160,
+      160,
+      32
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_7/Add",
+     "ratio": 1.129,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 30.632,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      160,
+      160,
+      32
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_7/transpose",
+     "ratio": 1.129,
+     "typical_loo_max_abs_log": 0.167,
+     "width": 30.632,
+     "typical_width": 27.127,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    }
+   ]
+  },
+  "s1_typical": {
+   "median_ratio": 1.0,
+   "geomean_ratio": 1.0056001433408706,
+   "n_tensors_ratio_gt_1.5": 0,
+   "n_tensors_ratio_gt_2": 0,
+   "n_tensors_ratio_lt_0.67": 0,
+   "n_tensors_outside_typical_loo_envelope": 0,
+   "max_ratio": 1.3795286772948676,
+   "top_by_abs_log_ratio": [
+    {
+     "tensor": "model_68/tf.math.multiply_101/Mul",
+     "ratio": 1.38,
+     "typical_loo_max_abs_log": 0.34,
+     "width": 23.328,
+     "typical_width": 16.91,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "PartitionedCall:01",
+     "ratio": 1.235,
+     "typical_loo_max_abs_log": 0.239,
+     "width": 60.41,
+     "typical_width": 48.907,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_222/Mul",
+     "ratio": 1.209,
+     "typical_loo_max_abs_log": 0.215,
+     "width": 45.35,
+     "typical_width": 37.51,
+     "shape": [
+      1,
+      40,
+      40,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_37/Add;model_68/tf.nn.convolution_22/convolution;Const_110",
+     "ratio": 1.202,
+     "typical_loo_max_abs_log": 0.195,
+     "width": 39.673,
+     "typical_width": 33.01,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_189/Mul",
+     "ratio": 1.155,
+     "typical_loo_max_abs_log": 0.194,
+     "width": 10.604,
+     "typical_width": 9.178,
+     "shape": [
+      1,
+      40,
+      40,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_66/Add;model_68/tf.nn.convolution_44/convolution;Const_59",
+     "ratio": 1.139,
+     "typical_loo_max_abs_log": 0.141,
+     "width": 20.976,
+     "typical_width": 18.422,
+     "shape": [
+      1,
+      40,
+      40,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.pad_5/Pad",
+     "ratio": 1.133,
+     "typical_loo_max_abs_log": 0.129,
+     "width": 8.707,
+     "typical_width": 7.684,
+     "shape": [
+      1,
+      82,
+      82,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_161/Mul",
+     "ratio": 1.133,
+     "typical_loo_max_abs_log": 0.129,
+     "width": 8.707,
+     "typical_width": 7.684,
+     "shape": [
+      1,
+      80,
+      80,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_169/Mul",
+     "ratio": 0.891,
+     "typical_loo_max_abs_log": 0.219,
+     "width": 14.815,
+     "typical_width": 16.622,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_251/Mul",
+     "ratio": 0.897,
+     "typical_loo_max_abs_log": 0.111,
+     "width": 11.35,
+     "typical_width": 12.65,
+     "shape": [
+      1,
+      20,
+      20,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_62/Add;model_68/tf.nn.convolution_40/convolution;Const_6",
+     "ratio": 1.105,
+     "typical_loo_max_abs_log": 0.105,
+     "width": 153.314,
+     "typical_width": 138.731,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_93/Mul",
+     "ratio": 0.906,
+     "typical_loo_max_abs_log": 0.498,
+     "width": 9.137,
+     "typical_width": 10.081,
+     "shape": [
+      1,
+      20,
+      20,
+      512
+     ],
+     "is_graph_output": false
+    }
+   ]
+  }
+ },
+ "bound_shift": {
+  "s7": {
+   "n_tensors_shift_gt_0.25_width": 0,
+   "n_tensors_shift_gt_0.5_width": 0,
+   "n_outside_typical_loo_shift_envelope": 18,
+   "top": [
+    {
+     "tensor": "model_68/tf.math.divide_1/truediv;model_68/tf.reshape_21/Reshape;",
+     "lo_shift": -0.211,
+     "hi_shift": 0.004,
+     "typical_loo_max_shift": 0.304,
+     "shape": [
+      1,
+      2,
+      6400
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_1/truediv;model_68/tf.reshape_21/Reshape;1",
+     "lo_shift": -0.211,
+     "hi_shift": 0.004,
+     "typical_loo_max_shift": 0.304,
+     "shape": [
+      1,
+      2,
+      80,
+      80
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_57/Add",
+     "lo_shift": -0.211,
+     "hi_shift": 0.004,
+     "typical_loo_max_shift": 0.304,
+     "shape": [
+      1,
+      2,
+      80,
+      80
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.reduce_max_7/Max",
+     "lo_shift": -0.201,
+     "hi_shift": 0.016,
+     "typical_loo_max_shift": 0.058,
+     "shape": [
+      1,
+      8,
+      400
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.linalg.matmul_7/MatMul;;model_68/tf.compat.v1.transpose_718/transpose",
+     "lo_shift": -0.201,
+     "hi_shift": 0.016,
+     "typical_loo_max_shift": 0.058,
+     "shape": [
+      1,
+      8,
+      400,
+      1203
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_3/truediv;model_68/tf.reshape_47/Reshape;",
+     "lo_shift": -0.197,
+     "hi_shift": 0.017,
+     "typical_loo_max_shift": 0.059,
+     "shape": [
+      1,
+      8,
+      400
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.divide_3/truediv;model_68/tf.reshape_47/Reshape;1",
+     "lo_shift": -0.197,
+     "hi_shift": 0.017,
+     "typical_loo_max_shift": 0.059,
+     "shape": [
+      1,
+      8,
+      20,
+      20
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_210/Mul",
+     "lo_shift": -0.0,
+     "hi_shift": 0.181,
+     "typical_loo_max_shift": 0.173,
+     "shape": [
+      1,
+      40,
+      40,
+      64
+     ],
+     "is_graph_output": false
+    }
+   ]
+  },
+  "s9": {
+   "n_tensors_shift_gt_0.25_width": 2,
+   "n_tensors_shift_gt_0.5_width": 0,
+   "n_outside_typical_loo_shift_envelope": 51,
+   "top": [
+    {
+     "tensor": "model_68/tf.math.multiply_47/Mul",
+     "lo_shift": -0.001,
+     "hi_shift": 0.394,
+     "typical_loo_max_shift": 0.196,
+     "shape": [
+      1,
+      80,
+      80,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.add_9/Add;model_68/tf.nn.convolution_6/convolution;Const_154",
+     "lo_shift": -0.296,
+     "hi_shift": 0.014,
+     "typical_loo_max_shift": 0.114,
+     "shape": [
+      1,
+      80,
+      80,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_25/Mul",
+     "lo_shift": 0.001,
+     "hi_shift": 0.243,
+     "typical_loo_max_shift": 0.065,
+     "shape": [
+      1,
+      160,
+      160,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.pad_2/Pad",
+     "lo_shift": 0.001,
+     "hi_shift": 0.243,
+     "typical_loo_max_shift": 0.065,
+     "shape": [
+      1,
+      162,
+      162,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_560/transpose",
+     "lo_shift": 0.001,
+     "hi_shift": 0.212,
+     "typical_loo_max_shift": 0.182,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_561/transpose",
+     "lo_shift": 0.001,
+     "hi_shift": 0.212,
+     "typical_loo_max_shift": 0.182,
+     "shape": [
+      1,
+      32,
+      160,
+      160
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.transpose_562/transpose",
+     "lo_shift": 0.001,
+     "hi_shift": 0.212,
+     "typical_loo_max_shift": 0.182,
+     "shape": [
+      1,
+      160,
+      160,
+      96
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.strided_slice_1/StridedSlice",
+     "lo_shift": 0.001,
+     "hi_shift": 0.212,
+     "typical_loo_max_shift": 0.182,
+     "shape": [
+      1,
+      160,
+      160,
+      32
+     ],
+     "is_graph_output": false
+    }
+   ]
+  },
+  "r15_file_200cal": {
+   "n_tensors_shift_gt_0.25_width": 2,
+   "n_tensors_shift_gt_0.5_width": 0,
+   "n_outside_typical_loo_shift_envelope": 44,
+   "top": [
+    {
+     "tensor": "model_68/tf.compat.v1.pad_5/Pad",
+     "lo_shift": -0.001,
+     "hi_shift": 0.327,
+     "typical_loo_max_shift": 0.137,
+     "shape": [
+      1,
+      82,
+      82,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_161/Mul",
+     "lo_shift": -0.001,
+     "hi_shift": 0.327,
+     "typical_loo_max_shift": 0.137,
+     "shape": [
+      1,
+      80,
+      80,
+      128
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "PartitionedCall:21",
+     "lo_shift": -0.001,
+     "hi_shift": 0.205,
+     "typical_loo_max_shift": 0.214,
+     "shape": [
+      1,
+      40,
+      40,
+      64
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.math.multiply_115/Mul",
+     "lo_shift": 0.001,
+     "hi_shift": 0.195,
+     "typical_loo_max_shift": 0.078,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.nn.pool_2/max_pool",
+     "lo_shift": 0.001,
+     "hi_shift": 0.195,
+     "typical_loo_max_shift": 0.078,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.nn.pool_1/max_pool",
+     "lo_shift": 0.001,
+     "hi_shift": 0.195,
+     "typical_loo_max_shift": 0.078,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.concat_200/concat",
+     "lo_shift": 0.001,
+     "hi_shift": 0.195,
+     "typical_loo_max_shift": 0.078,
+     "shape": [
+      1,
+      20,
+      20,
+      1024
+     ],
+     "is_graph_output": false
+    },
+    {
+     "tensor": "model_68/tf.compat.v1.nn.pool/max_pool",
+     "lo_shift": 0.001,
+     "hi_shift": 0.195,
+     "typical_loo_max_shift": 0.078,
+     "shape": [
+      1,
+      20,
+      20,
+      256
+     ],
+     "is_graph_output": false
+    }
+   ]
+  }
+ },
+ "typical_loo_envelope_median_maxabslog": 0.0728400264834645
+}

@@ -1,0 +1,72 @@
+{
+ "budget 100-300 yw": {
+  "full_d": 2.397,
+  "pct_with_net": 69.436,
+  "pct_against_net": 3.179,
+  "gross_over_net": 1.033,
+  "mean_with_full": 2.998,
+  "mean_with_sub": 4.567,
+  "mean_against_full": -0.779,
+  "mean_against_sub": 0.052
+ },
+ "budget 100-300 owl": {
+  "full_d": 2.838,
+  "pct_with_net": 73.846,
+  "pct_against_net": 4.923,
+  "gross_over_net": 1.04,
+  "mean_with_full": 3.511,
+  "mean_with_sub": 5.044,
+  "mean_against_full": -0.804,
+  "mean_against_sub": 0.835
+ },
+ "agnostic yw": {
+  "full_d": -11.662,
+  "pct_with_net": 86.051,
+  "pct_against_net": 3.282,
+  "gross_over_net": 1.011,
+  "mean_with_full": -12.103,
+  "mean_with_sub": -18.026,
+  "mean_against_full": 1.632,
+  "mean_against_sub": -2.872
+ },
+ "agnostic owl": {
+  "full_d": -11.451,
+  "pct_with_net": 86.872,
+  "pct_against_net": 6.359,
+  "gross_over_net": 1.059,
+  "mean_with_full": -11.385,
+  "mean_with_sub": -16.673,
+  "mean_against_full": 3.235,
+  "mean_against_sub": -2.22
+ },
+ "threshold yw": {
+  "full_d": -1.852,
+  "pct_with_net": 77.026,
+  "pct_against_net": 0.0,
+  "gross_over_net": 1.0,
+  "mean_with_full": -2.305,
+  "mean_with_sub": -3.743,
+  "mean_against_full": NaN,
+  "mean_against_sub": NaN
+ },
+ "photo owl": {
+  "full_d": -0.863,
+  "pct_with_net": 51.897,
+  "pct_against_net": 36.0,
+  "gross_over_net": 3.99,
+  "mean_with_full": -3.332,
+  "mean_with_sub": -2.989,
+  "mean_against_full": 2.827,
+  "mean_against_sub": 2.821
+ },
+ "synonym owl": {
+  "full_d": 0.615,
+  "pct_with_net": 30.564,
+  "pct_against_net": 39.897,
+  "gross_over_net": 3.25,
+  "mean_with_full": 3.125,
+  "mean_with_sub": 3.141,
+  "mean_against_full": -1.202,
+  "mean_against_sub": -1.303
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "wall_s": 1338.8,
+ "part": "ovwhy",
+ "one_op": {
+  "ok": false,
+  "error": "ValidationError: Field 'shape' of 'type' is required but missing.",
+  "trace": [
+   "        protobuf_string,",
+   "        ^^^^^^^^^^^^^^^^",
+   "    ...<2 lines>...",
+   "        check_custom_domain,",
+   "        ^^^^^^^^^^^^^^^^^^^^",
+   "    )",
+   "    ^",
+   "onnx.onnx_cpp2py_export.checker.ValidationError: Field 'shape' of 'type' is required but missing."
+  ],
+  "step_s": 0.0
+ },
+ "part_files": {
+  "ok": true,
+  "O1": {
+   "nodes": 152,
+   "sha1": "3cb40a18f544ded66469272c2c7665dc8829ae64"
+  },
+  "OC": {
+   "nodes": 9,
+   "sha1": "1915f413e42ac2bdb4a2573340cb091ff0eef76d"
+  },
+  "OW": {
+   "nodes": 113,
+   "sha1": "89b4087c750ff606809d4184330b10620885e336"
+  },
+  "OB": {
+   "nodes": 30,
+   "sha1": "4c911dd73f83279b6e060d902034f5249cef82e7"
+  },
+  "step_s": 64.4
+ },
+ "test|O1|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 58.35,
+  "AP50": 77.42,
+  "raw_sha": "3f1a778d17db",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.22,
+  "step_s": 64.8
+ },
+ "test|O1|OV|2026.5.1": {
+  "ok": true,
+  "AP": 50.5,
+  "AP50": 73.94,
+  "raw_sha": "6e180d89faca",
+  "xnnpack_parts": null,
+  "model_s_per_image": 6.386,
+  "step_s": 176.2
+ },
+ "test|OC|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 60.86,
+  "AP50": 79.7,
+  "raw_sha": "f70917c6b598",
+  "xnnpack_parts": null,
+  "model_s_per_image": 1.941,
+  "step_s": 55.1
+ },
+ "test|OC|OV|2026.5.1": {
+  "ok": true,
+  "AP": 53.86,
+  "AP50": 75.77,
+  "raw_sha": "accbb2a71eb6",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.228,
+  "step_s": 118.4
+ },
+ "test|OW|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 59.34,
+  "AP50": 79.02,
+  "raw_sha": "0170fab5d1b8",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.151,
+  "step_s": 60.0
+ },
+ "test|OW|OV|2026.5.1": {
+  "ok": true,
+  "AP": 59.71,
+  "AP50": 80.2,
+  "raw_sha": "3b13b876ae3a",
+  "xnnpack_parts": null,
+  "model_s_per_image": 5.989,
+  "step_s": 164.1
+ },
+ "test|OB|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 60.66,
+  "AP50": 79.78,
+  "raw_sha": "387df67e72c5",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.102,
+  "step_s": 59.2
+ },
+ "test|OB|OV|2026.5.1": {
+  "ok": true,
+  "AP": 60.63,
+  "AP50": 79.57,
+  "raw_sha": "8efadd776eae",
+  "xnnpack_parts": null,
+  "model_s_per_image": 5.025,
+  "step_s": 139.5
+ },
+ "test|O1|OVN|2024.1.0": {
+  "ok": true,
+  "AP": 57.79,
+  "AP50": 78.37,
+  "raw_sha": "9d3a4cf3b451",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.977,
+  "step_s": 139.0
+ },
+ "test|O1|OVN|2026.5.1": {
+  "ok": true,
+  "AP": 58.58,
+  "AP50": 78.52,
+  "raw_sha": "65dbc8e43062",
+  "xnnpack_parts": null,
+  "model_s_per_image": 5.117,
+  "step_s": 142.2
+ }
+}

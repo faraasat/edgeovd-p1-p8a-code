@@ -1,0 +1,291 @@
+{
+ "wall_s": 2928.9,
+ "part": "onnx",
+ "ort_files": {
+  "ok": true,
+  "opsets": {
+   "": 17
+  },
+  "O1": {
+   "MB": 37.0,
+   "sha1": "e66a130277c5433b8f90a548bf900f70c3c7144c",
+   "ops": {
+    "DequantizeLinear": 427,
+    "QuantizeLinear": 301,
+    "Conv": 9,
+    "MatMul": 140,
+    "Gemm": 3
+   }
+  },
+  "O2": {
+   "MB": 42.2,
+   "sha1": "cd8a31d935a05ece80900cdbe9c327f4fd84b27e",
+   "ops": {
+    "DequantizeLinear": 399,
+    "Conv": 9,
+    "QuantizeLinear": 283,
+    "MatMul": 140,
+    "Gemm": 3
+   }
+  },
+  "step_s": 41.9
+ },
+ "sel_ofloat": {
+  "ok": true,
+  "AP": 57.15,
+  "AP50": 72.57,
+  "raw_sha": "ef9ef2961ae6",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.284,
+  "step_s": 28.2
+ },
+ "sel_O1": {
+  "ok": true,
+  "AP": 54.94,
+  "AP50": 70.15,
+  "raw_sha": "506cd2570127",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.701,
+  "step_s": 30.3
+ },
+ "picked_ort": "O1",
+ "test|O1|ORTOFF|1.26.0": {
+  "ok": true,
+  "AP": 58.35,
+  "AP50": 77.42,
+  "raw_sha": "3f1a778d17db",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.665,
+  "step_s": 73.6
+ },
+ "test|ofloat|ORT|1.26.0": {
+  "ok": true,
+  "AP": 61.02,
+  "AP50": 79.63,
+  "raw_sha": "3907eb971781",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.257,
+  "step_s": 63.7
+ },
+ "test|O1|ORT|1.17.3": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.189,
+  "step_s": 62.2
+ },
+ "test|O1|ORT|1.18.1": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.192,
+  "step_s": 62.2
+ },
+ "test|O1|ORT|1.19.2": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.188,
+  "step_s": 61.9
+ },
+ "test|O1|ORT|1.20.1": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.154,
+  "step_s": 61.1
+ },
+ "test|O1|ORT|1.21.1": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.159,
+  "step_s": 61.3
+ },
+ "test|O1|ORT|1.22.1": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.161,
+  "step_s": 61.0
+ },
+ "test|O1|ORT|1.23.2": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.27,
+  "step_s": 65.5
+ },
+ "test|O1|ORT|1.24.4": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f8a51c5945b1",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.167,
+  "step_s": 61.9
+ },
+ "test|O1|ORT|1.25.1": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f3ffed176f2d",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.127,
+  "step_s": 60.9
+ },
+ "test|O1|ORT|1.26.0": {
+  "ok": true,
+  "AP": 57.65,
+  "AP50": 77.68,
+  "raw_sha": "f3ffed176f2d",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.127,
+  "step_s": 60.7
+ },
+ "test|O1|ORT|1.27.0": {
+  "ok": true,
+  "AP": 58.2,
+  "AP50": 78.29,
+  "raw_sha": "9f4ee217d6f7",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.234,
+  "step_s": 63.3
+ },
+ "test|O1|ORT|1.28.0": {
+  "ok": true,
+  "AP": 58.2,
+  "AP50": 78.29,
+  "raw_sha": "9f4ee217d6f7",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.245,
+  "step_s": 63.8
+ },
+ "test|O1|ORT|1.29.0": {
+  "ok": true,
+  "AP": 58.2,
+  "AP50": 78.29,
+  "raw_sha": "9f4ee217d6f7",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.253,
+  "step_s": 64.1
+ },
+ "test|O1|ORT|1.30.0": {
+  "ok": true,
+  "AP": 58.08,
+  "AP50": 78.36,
+  "raw_sha": "3222ffe52d6e",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.134,
+  "step_s": 61.2
+ },
+ "test|O1|ORT|1.31.1": {
+  "ok": true,
+  "AP": 58.08,
+  "AP50": 78.36,
+  "raw_sha": "3222ffe52d6e",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.114,
+  "step_s": 60.9
+ },
+ "test|O1|ORT|1.32.0": {
+  "ok": true,
+  "AP": 58.3,
+  "AP50": 78.21,
+  "raw_sha": "d8aeb44f8642",
+  "xnnpack_parts": null,
+  "model_s_per_image": 2.147,
+  "step_s": 61.4
+ },
+ "test|O1|OV|2024.1.0": {
+  "ok": true,
+  "AP": 51.46,
+  "AP50": 75.1,
+  "raw_sha": "802f8dd5117f",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.336,
+  "step_s": 125.6
+ },
+ "test|O1|OV|2024.3.0": {
+  "ok": true,
+  "AP": 51.46,
+  "AP50": 75.1,
+  "raw_sha": "802f8dd5117f",
+  "xnnpack_parts": null,
+  "model_s_per_image": 4.344,
+  "step_s": 124.6
+ },
+ "test|O1|OV|2024.6.0": {
+  "ok": false,
+  "error": "pu::brgemm_utils: Unsupported hardware configuration: int8 is supported only on vnni platforms\n\n\n\nRuntimeError: Exception from src/inference/src/cpp/core.cpp:121:\nException from src/inference/src/dev/plugin.cpp:58:\nException from src/plugins/intel_cpu/src/transformations/snippets/x64/op/brgemm_utils.cpp:35:\nov::intel_cpu::brgemm_utils: Unsupported hardware configuration: int8 is supported only on vnni platforms\n\n\n\n\n    super().compile_model(model, device_name, {} if config is None else config),\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Exception from src/inference/src/cpp/core.cpp:121:\nException from src/inference/src/dev/plugin.cpp:58:\nException from src/plugins/intel_cpu/src/transformations/snippets/x64/op/brgemm_utils.cpp:35:\nov::intel_cpu::brgemm_utils: Unsupported hardware configuration: int8 is supported only on vnni platforms\n\n\n\n",
+  "step_s": 8.1
+ },
+ "test|O1|OV|2025.1.0": {
+  "ok": true,
+  "AP": 50.43,
+  "AP50": 74.07,
+  "raw_sha": "aac7b7e6ecd5",
+  "xnnpack_parts": null,
+  "model_s_per_image": 8.072,
+  "step_s": 218.3
+ },
+ "test|O1|OV|2025.3.0": {
+  "ok": true,
+  "AP": 50.43,
+  "AP50": 74.07,
+  "raw_sha": "aac7b7e6ecd5",
+  "xnnpack_parts": null,
+  "model_s_per_image": 8.06,
+  "step_s": 218.2
+ },
+ "test|O1|OV|2025.4.1": {
+  "ok": true,
+  "AP": 50.43,
+  "AP50": 74.07,
+  "raw_sha": "aac7b7e6ecd5",
+  "xnnpack_parts": null,
+  "model_s_per_image": 8.042,
+  "step_s": 218.1
+ },
+ "test|O1|OV|2026.1.0": {
+  "ok": true,
+  "AP": 50.43,
+  "AP50": 74.07,
+  "raw_sha": "aac7b7e6ecd5",
+  "xnnpack_parts": null,
+  "model_s_per_image": 8.036,
+  "step_s": 217.4
+ },
+ "test|O1|OV|2026.3.0": {
+  "ok": true,
+  "AP": 51.07,
+  "AP50": 74.46,
+  "raw_sha": "922d1a4cc4e7",
+  "xnnpack_parts": null,
+  "model_s_per_image": 6.346,
+  "step_s": 176.0
+ },
+ "test|O1|OV|2026.5.1": {
+  "ok": true,
+  "AP": 50.5,
+  "AP50": 73.94,
+  "raw_sha": "6e180d89faca",
+  "xnnpack_parts": null,
+  "model_s_per_image": 6.377,
+  "step_s": 176.7
+ }
+}

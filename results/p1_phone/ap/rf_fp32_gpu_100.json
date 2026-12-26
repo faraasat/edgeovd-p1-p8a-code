@@ -1,0 +1,15 @@
+{
+ "arm": "rf_fp32_gpu",
+ "model": "b4_fp32.tflite",
+ "flags": "--use_gpu=true",
+ "n": 100,
+ "n_ok": 100,
+ "images_with_nan": 0,
+ "n_dets": 30000,
+ "fails": {},
+ "AP": 0.0,
+ "AP50": 0.0,
+ "stored_AP_same_file_no_fp16": 55.09,
+ "difference": -55.09,
+ "single_run_ms_median": 1333.92
+}

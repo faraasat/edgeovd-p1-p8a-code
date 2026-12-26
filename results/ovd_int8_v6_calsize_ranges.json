@@ -1,0 +1,74 @@
+{
+ "n_runs_with_ranges": 64,
+ "sizes": [
+  1,
+  2,
+  4,
+  8,
+  16,
+  32,
+  128
+ ],
+ "n_common_tensors": 373,
+ "n_per_tensor_quantised": 309,
+ "n_varying_activation_tensors": 233,
+ "frac_tensors_positive_spearman_width_vs_log2n": 1.0,
+ "median_tensor_spearman": 0.7805357555663591,
+ "runlevel_spearman_meanlogwidth_vs_AP": -0.39923989235498536,
+ "runlevel_p_perm": 0.0017998200179982,
+ "per_size_width": {
+  "1": {
+   "mean_log_width_over_tensors": 2.8521414888074093,
+   "geomean_width": 17.3248431008577,
+   "n_runs": 10
+  },
+  "2": {
+   "mean_log_width_over_tensors": 2.9325789276405434,
+   "geomean_width": 18.775990031670677,
+   "n_runs": 10
+  },
+  "4": {
+   "mean_log_width_over_tensors": 2.973861014450545,
+   "geomean_width": 19.567323653664946,
+   "n_runs": 10
+  },
+  "8": {
+   "mean_log_width_over_tensors": 3.028140526210005,
+   "geomean_width": 20.658782387514325,
+   "n_runs": 8
+  },
+  "16": {
+   "mean_log_width_over_tensors": 3.086743424232845,
+   "geomean_width": 21.905624366389873,
+   "n_runs": 10
+  },
+  "32": {
+   "mean_log_width_over_tensors": 3.1313024795277404,
+   "geomean_width": 22.903791843253938,
+   "n_runs": 8
+  },
+  "128": {
+   "mean_log_width_over_tensors": 3.207797316202551,
+   "geomean_width": 24.72456580051616,
+   "n_runs": 8
+  }
+ },
+ "geomean_width_ratio_n128_over_n1_or_smallest": null,
+ "geomean_width_ratio_largest_over_smallest_n": 1.4271162893990148,
+ "output_tensors_varying": 0,
+ "H_C_i": true,
+ "H_C_ii": false,
+ "H_C_verdict": "mixed",
+ "top10_width_ratio_tensors": {
+  "model_68/tf.math.multiply_93/Mul": 4.071601921348211,
+  "model_68/tf.math.multiply_222/Mul": 4.016510906912742,
+  "model_68/tf.math.multiply_101/Mul": 3.7248072157046903,
+  "model_68/tf.math.multiply_243/Mul": 3.143188093531179,
+  "model_68/tf.math.add_74/Add;model_68/tf.nn.convolution_50/convolution;Const_25": 3.135723832850132,
+  "model_68/tf.math.multiply_202/Mul": 2.9861895575354636,
+  "model_68/tf.compat.v1.pad_6/Pad": 2.9861895575354636,
+  "model_68/tf.math.multiply_97/Mul": 2.8458678864839997,
+  "model_68/tf.math.add_41/Add": 2.8458678864839997,
+  "model_68/tf.compat.v1.transpose_607/transpose": 2.8458678864839997
+ }
+}

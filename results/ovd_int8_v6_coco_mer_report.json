@@ -1,0 +1,247 @@
+{
+  "cfg": {
+    "shard": "coco_mer",
+    "n_eval": 500,
+    "fp32": [
+      "first"
+    ]
+  },
+  "configs_planned": [
+    "coco300",
+    "lvis_n128_s0",
+    "lvis_n128_s1",
+    "lvis_n128_s2",
+    "lvis_n128_s3",
+    "lvis_n128_s4"
+  ],
+  "subset": {
+    "first": {
+      "n_images": 500,
+      "ids_sha1": "456bdf370248ca4c6c915454764e42a0ebee338f"
+    }
+  },
+  "model": "yolov8s-worldv2.pt",
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "ncpu": 4,
+  "versions": {
+    "tensorflow": "2.21.0",
+    "ai-edge-litert": "2.1.2",
+    "ultralytics": "8.4.258",
+    "torch": "2.11.0+cpu",
+    "onnx2tf": "2.6.9",
+    "numpy": "2.2.6"
+  },
+  "export_saved_model": {
+    "ok": true,
+    "wall_s": 226.9
+  },
+  "fp32_torch_first": {
+    "AP": 41.94,
+    "AP50": 57.15,
+    "n_dets": 101090,
+    "wall_s": 187.5
+  },
+  "cfg_coco300": {
+    "size": 300,
+    "seed": -1,
+    "draw": "coco300",
+    "cal_ids_sha1": "74379f2f5ab4e3ce08d00349091aecfd3433c356",
+    "n_stat_tensors": 303,
+    "per_image_global_equals_converter_calibration": true,
+    "n_missing_hist_tensors": 0,
+    "missing_hist_examples": [],
+    "stats_s": 1596.5,
+    "control_minmax_requant_scales_equal_standard_convert": true,
+    "evals": {
+      "minmax|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "74abd83de4814233621f3e160696dcc9a69f5da4",
+        "AP": 33.36,
+        "AP50": 44.86,
+        "n_dets": 147285,
+        "infer_s": 1229.8
+      },
+      "mer|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "3c9415e21ad766e59241e543f1a0a91c1abe88cf",
+        "AP": 41.22,
+        "AP50": 56.66,
+        "n_dets": 104820,
+        "infer_s": 1228.7
+      },
+      "minmax|first|OPT": {
+        "n_edited": 303,
+        "tflite_sha1": "74abd83de4814233621f3e160696dcc9a69f5da4",
+        "AP": 33.23,
+        "AP50": 44.88,
+        "n_dets": 147631,
+        "infer_s": 284.5
+      },
+      "mer|first|OPT": {
+        "n_edited": 303,
+        "tflite_sha1": "3c9415e21ad766e59241e543f1a0a91c1abe88cf",
+        "AP": 41.2,
+        "AP50": 56.89,
+        "n_dets": 104585,
+        "infer_s": 277.4
+      }
+    },
+    "wall_s": 5317.4
+  },
+  "cfg_lvis_n128_s0": {
+    "size": 128,
+    "seed": 0,
+    "draw": "lvis_n128_s0",
+    "cal_ids_sha1": "e2452c4b7953496c72410e8ca94a977e55496377",
+    "n_stat_tensors": 303,
+    "per_image_global_equals_converter_calibration": true,
+    "n_missing_hist_tensors": 0,
+    "missing_hist_examples": [],
+    "stats_s": 696.6,
+    "control_minmax_requant_scales_equal_standard_convert": true,
+    "evals": {
+      "minmax|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "12036f101f0c0503b9f7e2636ed2c104b0251dab",
+        "AP": 33.81,
+        "AP50": 46.23,
+        "n_dets": 130604,
+        "infer_s": 1231.5
+      },
+      "mer|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "6654db860f9d90f88ccdb7f018f94b236c776c4a",
+        "AP": 40.6,
+        "AP50": 55.87,
+        "n_dets": 106500,
+        "infer_s": 1227.7
+      }
+    },
+    "wall_s": 3464.8
+  },
+  "cfg_lvis_n128_s1": {
+    "size": 128,
+    "seed": 1,
+    "draw": "lvis_n128_s1",
+    "cal_ids_sha1": "575937df7fd6c7156f99fe3b10803133cc7cfa8c",
+    "n_stat_tensors": 303,
+    "per_image_global_equals_converter_calibration": true,
+    "n_missing_hist_tensors": 0,
+    "missing_hist_examples": [],
+    "stats_s": 695.2,
+    "control_minmax_requant_scales_equal_standard_convert": true,
+    "evals": {
+      "minmax|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "77ec3d57c5a1cdaee25f24fcf16b404c8fe6ab8b",
+        "AP": 37.54,
+        "AP50": 51.53,
+        "n_dets": 126406,
+        "infer_s": 1230.5
+      },
+      "mer|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "110a6c27383243ec07261a0ad86194e6b36487f4",
+        "AP": 40.65,
+        "AP50": 55.84,
+        "n_dets": 104870,
+        "infer_s": 1228.1
+      }
+    },
+    "wall_s": 3462.7
+  },
+  "cfg_lvis_n128_s2": {
+    "size": 128,
+    "seed": 2,
+    "draw": "lvis_n128_s2",
+    "cal_ids_sha1": "53301ab2bb30c6a05640e63c133693cbd4d60495",
+    "n_stat_tensors": 303,
+    "per_image_global_equals_converter_calibration": true,
+    "n_missing_hist_tensors": 0,
+    "missing_hist_examples": [],
+    "stats_s": 676.9,
+    "control_minmax_requant_scales_equal_standard_convert": true,
+    "evals": {
+      "minmax|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "ac0fd73b550a5e4d6b2a81183cc9d495b0fd2d2b",
+        "AP": 32.88,
+        "AP50": 44.74,
+        "n_dets": 148379,
+        "infer_s": 1233.7
+      },
+      "mer|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "cbfb77d6c58f6ddf1f5837997510de3cf39ce5ca",
+        "AP": 40.57,
+        "AP50": 55.7,
+        "n_dets": 108347,
+        "infer_s": 1230.2
+      }
+    },
+    "wall_s": 3449.1
+  },
+  "cfg_lvis_n128_s3": {
+    "size": 128,
+    "seed": 3,
+    "draw": "lvis_n128_s3",
+    "cal_ids_sha1": "12bad08a793a0b3bfaf4def0aa1244c943a4c927",
+    "n_stat_tensors": 303,
+    "per_image_global_equals_converter_calibration": true,
+    "n_missing_hist_tensors": 0,
+    "missing_hist_examples": [],
+    "stats_s": 676.5,
+    "control_minmax_requant_scales_equal_standard_convert": true,
+    "evals": {
+      "minmax|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "c461a3d928844abc2d22363b462462256f710e99",
+        "AP": 33.35,
+        "AP50": 45.4,
+        "n_dets": 144643,
+        "infer_s": 1235.6
+      },
+      "mer|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "09e077dbf78f3b111fd8b1a1042e5c8e420822f5",
+        "AP": 40.87,
+        "AP50": 56.52,
+        "n_dets": 105113,
+        "infer_s": 1230.5
+      }
+    },
+    "wall_s": 3450.5
+  },
+  "cfg_lvis_n128_s4": {
+    "size": 128,
+    "seed": 4,
+    "draw": "lvis_n128_s4",
+    "cal_ids_sha1": "ca379141c51e5b49dde872ed9d22fc9fc9e38ed8",
+    "n_stat_tensors": 303,
+    "per_image_global_equals_converter_calibration": true,
+    "n_missing_hist_tensors": 0,
+    "missing_hist_examples": [],
+    "stats_s": 686.7,
+    "control_minmax_requant_scales_equal_standard_convert": true,
+    "evals": {
+      "minmax|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "5ec300cca661619d163fae3454a93b693bd00e3d",
+        "AP": 34.82,
+        "AP50": 46.88,
+        "n_dets": 131995,
+        "infer_s": 1234.4
+      },
+      "mer|first|REF": {
+        "n_edited": 303,
+        "tflite_sha1": "e4452e100ad66294ccf9ec9d2353423a7e8487d7",
+        "AP": 40.76,
+        "AP50": 55.75,
+        "n_dets": 105232,
+        "infer_s": 1232.8
+      }
+    },
+    "wall_s": 3463.6
+  },
+  "total_wall_s": 23134.9
+}
