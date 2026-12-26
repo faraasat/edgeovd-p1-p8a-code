@@ -1,0 +1,156 @@
+# Supplement to What Survives a Second Detector?
+
+Section, table and figure numbers without an S refer to the paper. The reference list at the end belongs to this supplement.
+
+## A. Protocol status of each row
+
+**Table S1.** Protocol status of the 21 rows of the series. P, D and V rows are the twelve tests of this paper, and C rows are the companion rows of Supplement C. File label: the name used in the protocol and result files. Dates are the git author dates (UTC+5) of the first commit of the protocol and of the first result file. A date alone does not show the order within a day. Amend.: amendments recorded in the protocol. A dash marks something that does not exist or that we could not establish.
+
+| Row | File label | Protocol file | Protocol | First run | Amend. | Class |
+|---|---|---|---|---|---|---|
+| P1 | A1 | p8-prompt-levers.md | 2026-10-29 | 2026-10-30 | 0 | Protocol-first |
+| P2 | A2 | p8-prompt-levers.md | 2026-10-29 | 2026-10-30 | 0 | Protocol-first, descriptive |
+| P3 | A3 | p8-prompt-levers.md | 2026-10-29 | 2026-10-30 | 0 | Protocol-first |
+| D1 | B1 | p8-decode-levers.md | 2026-10-29 | 2026-10-30 | 1 | Protocol-first |
+| D2 | B2 | p8-decode-levers.md | 2026-10-29 | 2026-10-30 | 1 | Protocol-first |
+| D3 | B3 | p8-decode-levers.md | 2026-10-29 | 2026-10-30 | 1 | Protocol-first, descriptive |
+| D4 | B4 | p8-decode-levers.md | 2026-10-29 | 2026-10-30 | 1 | Protocol-first |
+| D5 | B5 | — | — | — | — | Exploratory |
+| D6 | C1 | p8-background-gate.md | 2026-10-30 | 2026-10-30 | 0 | Protocol-first |
+| V1 | F1 | p5-budget.md | 2026-10-28 | 2026-10-28 | — | Protocol-first |
+| V2 | F2 | — | — | 2026-10-28 | — | Exploratory |
+| V3 | F3 | — | — | 2026-10-27 | — | Exploratory |
+| C1 | F4 | llmcv-feature-pilot.md | 2026-10-28 | 2026-10-28 | — | Partly retrospective |
+| C2 | L1 | llmcv-frozen-head.md | 2026-10-31 | 2026-10-31 | — | Protocol-first |
+| C3 | H1 | p2-reduced-gpu.md | 2026-10-31 | 2026-10-31 | 1 | Protocol-first, gate failed |
+| C4 | H2 | p2-absorb-gpu.md | 2026-10-31 | 2026-10-31 | — | Protocol-first |
+| C5 | E1 | p8-tail-damage.md | 2026-10-30 | 2026-10-30 | — | Partly retrospective |
+| C6 | O14 | p18-tail-int8-audit.md | 2026-10-31 | 2026-11-03 | — | Protocol-first, gate failed |
+| C7 | D1 | p8-unscored-audit.md | 2026-10-31 | 2026-10-31 | 2 | Protocol-first, gate failed |
+| C8 | I1 | p7-latency-predictor.md | 2026-10-29 | 2026-10-29 | 1 | Partly retrospective |
+| C9 | J1 | p10-lvis-audit.md | 2026-10-31 | 2026-10-31 | 3 | Protocol-first |
+
+Three rows are partly retrospective. The protocol of C5 cites a ratio already visible in the committed files and was written 55 seconds before the results commit. For C1 the protocol and the results are one commit. For C8 the decision rule predates the analysis, but the latency medians it used had been recorded earlier.
+
+The repeats on the larger set have their own protocols. The plan of Section 5 is described there. The prompt repeats of Section 5.3 follow p8a-remaining-rows-prereg.md, and the second round of Section 6.3 follows p8a-prompt-size-prereg.md, both of 26 December 2026 and committed before their runs. The check by a second model (Section 5.4) follows p8a-verifier-prereg.md, and the prompts written by a language model (Table 9) follow p8a-llm-prompts-prereg.md, of the same day. That protocol discards a run if the plain-name AP is more than 0.05 from the stored value. A first run on one L4 GPU missed this for OWLv2 by 0.003 (28.583 against 28.636) and passed for YOLO-World. We kept the limit and repeated the whole test on two T4 GPUs, the hardware of the stored values. There both controls matched exactly, and Table 9 reports that run. No AP difference between the two runs' contrasts exceeds 0.07, and all verdicts agree.
+
+**Instructions to the language model (Section 5.3).** Qwen2.5-7B-Instruct answered one request per class and kind of text, with greedy decoding. The braces stand for the class name.
+
+- Synonyms: "List 5 other common English names for the object "{}". Each must mean the same object and have at most 3 words. Answer with a JSON array of strings only."
+- Descriptions: "List 5 visual features that help to recognise the object "{}" in a photo. Each feature must have at most 6 words and must not name the object. Answer with a JSON array of strings only."
+
+Fixed rules removed empty answers, repeats, synonyms of more than 5 words, features of more than 8 words, and synonyms that are the name of another LVIS class (481 of them). Of the 1,203 classes, 1,198 kept at least one synonym and all kept at least one feature. Each feature enters the prompt as "name, feature". OWLv2 reads 16 tokens, start and end marks included. No synonym is longer, and 19 of the 6,011 descriptions, 23 of the swapped ones and 35 of the random ones are.
+
+**The controls against the plain name (secondary, no verdict).** dAP at budget 1,000 with the interval adjusted for eight tests. Swapped: $-1.23$ [$-1.77$, $-0.68$] on YOLO-World and $-5.34$ [$-5.99$, $-4.69$] on OWLv2. Random words: $-0.54$ [$-1.05$, $-0.02$] and $-4.21$ [$-4.81$, $-3.62$].
+
+**Weights of the second model (Section 5.4).** The weight was chosen from 0, 0.25, 0.5, 1, 1.5, 2, 3 and 4 by the highest AP on the 2,000 images of tune2. The mean and SD used to standardise the second score come from the checked tune2 boxes.
+
+| Detector | Second model | $K=10$ | $K=100$ | $K=1{,}000$ |
+|---|---|---|---|---|
+| YOLO-World | CLIP | 0.25 | 0.5 | 0.5 |
+| YOLO-World | SigLIP | 0.25 | 1.0 | 1.5 |
+| OWLv2 | CLIP | 0.25 | 0.25 | 0.25 |
+| OWLv2 | SigLIP | 0.25 | 0.25 | 0.25 |
+
+**Image processing of OWLv2 (Section 5).** On the first 200 confirm images we also ran the library's own image processor in FP32. It scores 43.55 AP against 42.89 for our pipeline, and 82% of its boxes with a score of at least 0.1 have a partner of the same class at IoU 0.9 in ours. This gap of 0.66 AP is above the 0.5 we had set as the level to report.
+
+**Time of the two winning changes (Section 5.4).** One NVIDIA L4, one image at a time, 100 confirm images after 10 for warm-up, images already in memory, median in ms with the 95th percentile in brackets. The check of 1,000 boxes ran on every third image (33 images). YOLO-World runs in FP32, OWLv2 in FP16 and the second models in FP32, with crops prepared one by one on the GPU and scored in batches of up to 256. The plan (p8a-timing-plan.md) was written before the run. It was first meant for a Tesla T4 with 200 images and three passes, and was moved and reduced before any run.
+
+| Stage | YOLO-World | OWLv2 |
+|---|---|---|
+| Detector: preprocessing and forward pass | 13.2 (66.7) | 34.3 (35.5) |
+| Candidates, NMS, transfer; 300 kept | 19.1 (25.5) | 27.7 (33.5) |
+| Candidates, NMS, transfer; 1,000 kept | 19.1 (25.9) | 27.2 (33.4) |
+| CLIP check of 10 boxes | 21.0 (22.9) | 21.0 (23.0) |
+| CLIP check of 100 boxes | 141.1 (145.5) | 139.4 (140.8) |
+| CLIP check of 1,000 boxes | 1,517.0 (1,546.7) | 1,517.6 (1,547.5) |
+| SigLIP check of 10 boxes | 53.2 (55.3) | 53.9 (55.3) |
+| SigLIP check of 100 boxes | 548.3 (566.2) | 548.2 (566.4) |
+| SigLIP check of 1,000 boxes | 5,647.9 (5,801.1) | 5,649.7 (5,810.4) |
+
+## B. Why the budget and the IoU matter
+
+Only the two changes that beat their baseline can be studied from the detections themselves, so we looked at what the extra detections and the lower IoU change. The numbers come from the confirm set. The analysis is exploratory, and the explanations are untested.
+
+**Budget: the candidate list is not exhausted at 300.** Figure S1 shows the share of ground-truth boxes that a correctly labelled detection finds within the first $k$ detections of an image. For YOLO-World the rare-class share is 0.076 at $k=100$, 0.136 at 300 and 0.238 at 1,000, and the curves for common and frequent classes are still rising at 1,000. Per class, 73.3% of the 975 classes with ground truth gain AP from the larger budget, 6.2% lose and 20.5% are unchanged. The top tenth of classes carry 46.7% of the positive gain. A class's gain tracks its number of images (Spearman 0.41) more than its boxes per image (0.23). The extra correct boxes are mostly frequent-class boxes (13,746 of 14,754 for YOLO-World, 86 rare), which agrees with the small and unstable rare-class gains. For OWLv2, 72.1% of classes gain (Spearman correlation of gain with boxes per image 0.34).
+
+![Share of ground-truth boxes found by a correct-class detection within the first k detections of an image, by LVIS frequency group; left panel YOLO-World, right panel OWLv2.](https://raw.githubusercontent.com/faraasat/edgeovd-p1-p8a-code/v1.0.3/supplement/figures/recall_by_rank.png)
+
+**Figure S1.** Share of ground-truth boxes found by a correct-class detection (IoU 0.5, LVIS eligibility rules) within the first $k$ detections of an image, by LVIS frequency group, confirm set; left panel YOLO-World, right panel OWLv2. Line styles distinguish the three groups, as in the legend.
+
+**NMS IoU: a few duplicates.** Figure S2 follows each kept detection at budget 300. Lowering the IoU from 0.7 to 0.5 removes most duplicates, meaning false positives that overlap an already matched ground-truth box at IoU 0.5 or more. The count falls from 15,348 to 1,945 for YOLO-World. The correct detections kept rise slightly, from 55,719 to 56,061, probably because a suppressed duplicate frees a slot for another hypothesis. An IoU of 0.8 adds duplicates and loses AP. OWLv2 shows the same pattern (13,351 duplicates at IoU 0.7 against 2,604 at 0.5) and yet its tuned IoU gives no AP gain.
+
+![Fate of the kept detections per image at budget 300 by per-class NMS IoU, confirm set.](https://raw.githubusercontent.com/faraasat/edgeovd-p1-p8a-code/v1.0.3/supplement/figures/fate_by_iou.png)
+
+**Figure S2.** Fate of the kept detections per image at budget 300 by per-class NMS IoU, confirm set. True positive: matched to a ground-truth box of the right class. Duplicate: a labelled false positive that overlaps a matched box at IoU 0.5 or more. Other scored false positives are scored pairs that match nothing. Detections in pairs that LVIS does not score (the large majority) are not shown.
+
+## C. Companion rows of the series
+
+Nine rows of the same series do not test a training-free change to the detector. C1 and C2 train small heads on frozen features, C3 and C4 distil into a student detector, C5 and C6 concern 8-bit integer (INT8) quantisation, C7 audits unscored detections with a verifier, C8 predicts phone latency and C9 audits reporting in the literature. We list them so that the series is complete (Tables S2 and S3).
+
+**Table S2.** Companion rows with a result. KD: knowledge distillation. LOO MAPE: leave-one-out mean absolute percentage error. R: ratio of the rare-class loss to the overall loss.
+
+| Row | Question | Rule | Result [95% CI] | Verdict |
+|---|---|---|---|---|
+| C1 | Can heads on the detector's own features rank rare detections? | AUROC difference to the detector above 0 | Logistic head $-0.025$ [$-0.108$, $+0.057$] against the detector; $-0.207$ [$-0.319$, $-0.111$] against the SigLIP crop | Failed |
+| C2 | Does a head on frozen SigLIP crop features beat zero-shot SigLIP? | AUROC gain $\ge+0.02$ and CI above 0 | $+0.004$ [$-0.010$, $+0.021$] (0.966 against 0.962) | Weak null |
+| C4 | Does group-aware distillation help rare classes? | Best group arm dAP$_r$ above 0 on tuning | Plain KD over the frozen student $+0.87$ [$+0.16$, $+1.90$] AP; best group arm dAP$_r$ $-1.66$ [$-5.53$, $+2.36$] | Null on tuning |
+| C5 | Does INT8 hurt rare classes more? | Null if $R<1.5$ and CI includes 1 | Mean-of-extremes ranges $R=3.29$ [$-0.78$, $5.41$]; min/max $R=1.68$ [$0.49$, $2.69$] | Suggestive, not established |
+| C8 | Can graph quantities predict phone latency? | LOO MAPE $\le\max(10\%,2N)$ and Spearman $\ge0.9$ | 16 models: MAPE 628 to 731% (linear), 66.0% (log-log); Spearman $-0.04$ to $0.51$ | Not good enough |
+| C9 | Do LVIS papers state AP variant, cap and split? | Stop if fewer than 15 eligible papers state all three | 27 eligible of 35; 4 state all three (7 under a lenient cap) | Stopped |
+
+In C1 a transformer head tried afterwards reaches $+0.055$ [$-0.002$, $+0.124$] AUROC over the detector, and distilled heads reach at most 0.723 against 0.962 for the teacher. A block of geometry and score features alone reached 0.798. The training set held 959 rare detections. In C4 the test result is exploratory by protocol. There the best group arm shows dAP$_r$ $+4.05$ [$+1.02$, $+6.83$] over plain distillation, but plain distillation itself is at $-4.61$ [$-18.51$, $+3.53$] against the frozen student, the opposite sign to tuning, and we make no claim in either direction. In C8 a set of 11 full detectors chosen afterwards gives MAPE 11.1% and Spearman 0.891. In C9 the papers were coded once, without an independent second coder. Of the 27 papers, all state the split, 63% the AP variant, 15% the cap in a strict sense and 4% the NMS settings.
+
+**Table S3.** Companion rows that support no claim, because a gate failed before their question was read.
+
+| Row | Question | Gate and outcome | What survives |
+|---|---|---|---|
+| C3 | Does group-aware distillation into a frozen-box student transfer more rare-class AP than plain distillation? | Plain distillation must beat the frozen student by $\ge+0.3$ AP on tuning. It was $-3.31$ [$-4.29$, $-2.45$] after a second attempt ($-10.55$ [$-11.92$, $-9.34$] in the first). | No claim about group weighting. The second attempt was designed after the first tuning result. |
+| C6 | Is INT8 damage per category concentrated in rare categories beyond instance count, box size and FP32 AP? | New kernels must reproduce the committed AP values at two decimals. One cell gave 22.94 AP against 22.95. | No category claim. A platform difference is the likely cause and was not tested. |
+| C7 | How many confident detections that LVIS does not score are correct? | AUROC of the verifier on true positives against labelled false positives must be $\ge0.85$; it was 0.707 [0.652, 0.760]. Disagreement between verifiers on 60 crops must be $\le30\%$; it was 21 of 60. | Nothing about the share correct. The count of unscored detections is a separate measurement (Table 11). |
+
+Against the 22 verified-negative false positives alone, the verifier of C7 scores AUROC 0.930 [0.882, 0.970]. The rule used all labelled false positives, so the gate stands. Some of those labelled false positives may be correct objects that LVIS never labelled. In C3 and C6 the threshold was fixed without trying the gate on a small slice first, which would have shown the problem earlier.
+
+## D. Class and image parts of the set-size effect
+
+A smaller set differs in two ways: fewer classes have ground truth in it, and each class is scored on fewer images. Table S4 separates the two. The class part is the full-set gain averaged over the classes present in the subset, minus the full-set gain over all classes. The image part is what remains, the change in gain for those same classes.
+
+**Table S4.** The extra budget gain of a smaller set over the 13,000 images, split into two parts (AP, mean over the 40 subsets of Table 13). Class: different classes have ground truth. Image: the same classes are scored on fewer images. Parts may not add up exactly because of rounding.
+
+| Images | YOLO-World, extra | Class | Image | Image, % | OWLv2, extra | Class | Image | Image, % |
+|---|---|---|---|---|---|---|---|---|
+| 500 | 1.45 | 0.24 | 1.21 | 84 | 1.70 | 0.29 | 1.41 | 83 |
+| 1,000 | 1.33 | 0.19 | 1.14 | 86 | 1.29 | 0.23 | 1.06 | 82 |
+| 2,000 | 1.06 | 0.17 | 0.89 | 84 | 0.91 | 0.18 | 0.73 | 80 |
+| 4,000 | 0.64 | 0.10 | 0.54 | 84 | 0.52 | 0.10 | 0.42 | 81 |
+| 8,000 | 0.21 | 0.04 | 0.18 | 82 | 0.17 | 0.02 | 0.15 | 86 |
+
+The change is largest for classes with few labelled images. At 1,000 images the rare classes present gain 4.87 AP for YOLO-World, against 1.25 for the same classes on all 13,000. Common classes gain 4.25 against 1.73, and frequent classes 2.30 against 1.80. OWLv2 shows the same order (4.37 against 1.29, 3.86 against 1.75, and 2.79 against 2.21). One likely reason is that AP counts a class only when the set has a box for it. A seldom-seen class then enters a small set with more positive images, relative to its negative ones, than it has in the full set. How much of the effect this explains is an open question.
+
+The 2,000 images of tune2 are not among the 13,000. They give $+2.85$ AP for YOLO-World and $+2.88$ for OWLv2, inside the range of the subsets of that size. Averaging only over classes with at least 10 images in the subset brought the bias down to the limits we had set, but it keeps 155 of 534 classes and no rare or common ones, so we do not recommend it for LVIS.
+
+## E. Further detail on Sections 4.1, 6.2 and 6.3
+
+The paper gives these results in short form.
+
+**NMS, selection, gating and verification on the small split (Section 4.1)**
+
+**NMS, selection and gating.** Class-agnostic NMS drops AP from 32.4 to 14.6 and AP$_r$ to 0. A tuned IoU of 0.6 meets its rule at budget 100 and shrinks to $+0.15$ [$-0.01$, $+0.31$] at budget 200. In the tuning grids, frequency-aware selection only trades one group for another. At budget 50 a rare offset of 1 moves AP$_r$ from 5.3 to 11.6 and AP from 19.8 to 17.6. The best fit for AP was therefore to do nothing. A boost of 2 at budget 100 gives dAP $-6.93$ [$-7.85$, $-6.01$] and dAP$_r$ $+11.3$ [0.0, $+24.1$]. The background gate moved the share of an image's top-10 detections that belong to classes absent from the image from 84.40% to 83.86% without raising AP. LVIS does not score most of the detections concerned (Section 6.1).
+
+**Verification.** Checking all 87.5 candidate detections per image with CLIP raises AP$_r$ by $+2.69$ and AP by $+0.94$ over 6 random splits. Only 15 of 70 rare classes improve, 7 worsen and 48 are unchanged, and the top 5 classes carry 96% of the gain. Under a limit of 10 calls the gain mostly vanishes. An oracle that uses test labels recovers the gain of verifying everything with about 2.2 to 2.6 calls per image. A handful of detections carry the value, and no feature available before verification picked them out. The SigLIP crop separates correct from wrong rare detections far better than the detector score (V3). Small heads trained to copy that signal failed (Supplement C).
+
+**Set size (Section 6.2)**
+
+Set size accounts for about 70% of the gap between $+3.45$ on the first split and $+1.57$ on the confirm set. The remaining difference is within the spread of 1,000-image subsets (1.82 to 3.49). Sampling noise alone does not explain the gap. Taking $+1.57$ as the true gain, the first split was about six standard errors too high. For the IoU it does: if $+0.12$ is the true gain, the small split had about 14% power, and a significant result there would be expected to overstate the gain about 2.8 times [1], which is what we saw ($+0.33$). An interval from resampling images cannot show the effect of set size, because it describes sets of the same size only.
+
+**Why some effects grow (Section 6.3)**
+
+The last three columns suggested a reason. A decoding change moves nearly every affected class in the same direction, so its overall effect is close to the sum of the class effects. Within the classes that move that way, the mean effect grows on 1,000-image subsets. For the budget it goes from $+3.00$ to $+4.57$ AP on YOLO-World. A prompt change helps some classes and hurts others. The absolute class changes add up to three to four times the net effect, and those class-level changes barely depend on set size (for the photo prompt $-3.33$ and $-2.99$ AP for the classes that lose, $+2.83$ and $+2.82$ for those that gain).
+
+The second round also corrects what the first one seemed to show. All four prompt losses on YOLO-World are exaggerated, by a factor of 1.34 to 1.44, and none of the three second-round losses on OWLv2 is. A prompt effect can therefore look larger or smaller on a small set, and two mild changes on one detector were too few to tell. We read two regularities from Table 14 after the runs and offer them as hypotheses only. The ratio falls as gross/net rises (Spearman correlation $-0.91$ over the 14 contrasts, which share images and baselines). And relative to AP, all nine prompt effects are smaller on small sets (0.38 to 0.95), while four of the five decoding effects are larger (0.96 to 1.32). The YOLO-World prompt losses thus grow, but a little less than AP itself does.
+
+Picking the best setting on 1,000 images gave a different choice from the full set in 25% of subsets for YOLO-World and 2.5% for OWLv2, at a mean cost of about 0.02 AP, so the wrong choices were between near-ties.
+
+## References
+
+[1] Andrew Gelman, John Carlin. Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors. Perspectives on Psychological Science 9(6):641–651, 2014. doi:10.1177/1745691614551642

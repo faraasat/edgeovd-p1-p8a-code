@@ -21,10 +21,11 @@ Manuscripts are not in this repository. Author: Farasat Ali, independent researc
 | `experiments/p8a` | P8 capture of top-12000 candidate pools and evaluation; `set_size_gain.py` (budget gain by number of images), `small_set_test.py` (seven changes on 1,000-image subsets), `effect_shape.py` (direction of class effects), `selection_large.py` (rare-class offsets on 13,000 images), `figures_main.py` |
 | `experiments/p8a/verifier.py`, `experiments/p8a/cloud/` | CLIP and SigLIP check of the most confident boxes on both detectors; the one-GPU job that ran it |
 | `notebooks/kaggle/p8a_llm` | prompts written by a language model against plain, swapped and random text; raw answers, cleaned texts and driver |
+| `notebooks/kaggle/p8a_timing` | time per image of the detectors, the larger budget and the box checks on one GPU; needs `experiments/p8a/capture.py` in the same folder, run by `experiments/p8a/cloud/job.py`; result in `results/p8a/timing_l4.json` |
 | `experiments/p1_phone/label_free.py` | agreement of two builds on unlabelled images |
 | `notebooks/kaggle/p1_scene_words` | short prompt lists per scene from two language models, against frequency and random lists |
 | `docs/phases/` | study plans written before the runs, with amendments and results |
-| `supplement/figures/` | figures shown in the papers' written supplements |
+| `supplement/` | the written supplements of the three papers and their figures |
 | `scripts/` | `p8_vocab_trace.py` (vocabulary-scaling rows used by the P1 trace), `p8a_add_norm_ci.py` |
 | `src/llmcv/` | modules imported by the experiments (cascade, conformal, decode and background-gate levers, budget, verify) |
 | `results/` | small stored summaries the traces read; `results/edgeovd/MANIFEST.tsv` lists the large outputs with sha256 |

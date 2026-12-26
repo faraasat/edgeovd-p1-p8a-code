@@ -13,18 +13,23 @@ def ywp(f):
     v = Y[f"yw {f} B1000"]["AP"]; return v["d"], *v["ci95"]
 rows = {"left": [("Budget 300 to 1,000", (3.45, 2.83, 4.07), lambda c: c["h1_budget"]), ("Class-agnostic NMS,\nbudget 1,000", (-17.85, None, None), lambda c: c["agnostic"]["B1000"]), ("\"a photo of\" prompt", (-3.93, -4.62, -3.24), "photo")],
         "right": [("NMS IoU 0.6,\nbudget 100", (.33, .06, .60), lambda c: c["iou"]["0.6"]["B100"]), ("Synonym prompts", (.07, -.30, .43), "syn"), ("Threshold 0.01,\nbudget 300", (0, None, None), None)]}
-fig, ax = plt.subplots(1, 2, figsize=(6.8, 2.7))
-for a, side in zip(ax, ("left", "right")):
+L, V = (json.loads((pathlib.Path(__file__).resolve().parents[2] / "results/p8a" / f).read_text()) for f in ("llm_prompts/summary_t4.json", "verifier_large.json"))
+def llm(f): return {m: (v["d"], *v["ci95"]) for m in ("yw", "owl") for v in [L["contrasts"][f"{m} {f} B1000"]["AP"]]}
+def chk(v): return {m: V["cells"][f"{m} {v} K100"]["AP"][:3] for m in ("yw", "owl")}
+rows["new"] = [("SigLIP checks\n100 boxes", None, chk("siglip")), ("CLIP checks\n100 boxes", None, chk("clip")), ("LLM synonyms", None, llm("lsyn")), ("LLM descriptions", None, llm("ldesc"))]
+fig, ax = plt.subplots(1, 3, figsize=(9.6, 2.9))
+for a, side in zip(ax, ("left", "right", "new")):
     for i, (lab, small, f) in enumerate(rows[side]):
         y = -i
         pts = [(small, G, "s", .22)]
         if f is None: pts += [((-.002, -.005, .001), B, "o", 0), ((0, 0, 0), R, "D", -.22)]
+        elif isinstance(f, dict): pts = [(f["yw"], B, "o", .11), (f["owl"], R, "D", -.11)]
         elif isinstance(f, str): pts += [(ywp(f), B, "o", 0), (big("owl", lambda c, f=f: c["prompts"][f]["B1000"]), R, "D", -.22)]
         else: pts += [(big("yw", f), B, "o", 0), (big("owl", f), R, "D", -.22)]
         for (d, l, h), c, m, dy in pts:
             if l is not None: a.plot([l, h], [y + dy] * 2, color=c, lw=1.3)
             a.plot(d, y + dy, m, color=c, ms=4.5)
-    a.axvline(0, color="#444", lw=.7); a.set_yticks([0, -1, -2]); a.set_yticklabels([r[0] for r in rows[side]]); a.set_ylim(-2.6, .6); a.set_xlabel("difference in AP"); a.tick_params(left=False)
+    a.axvline(0, color="#444", lw=.7); k = len(rows[side]); a.set_yticks([-i for i in range(k)]); a.set_yticklabels([r[0] for r in rows[side]]); a.set_ylim(-k + .4, .6); a.set_title({"left": "(a)", "right": "(b)", "new": "(c) larger set only"}[side], fontsize=8, loc="left"); a.set_xlabel("difference in AP"); a.tick_params(left=False)
 h = [plt.Line2D([], [], marker=m, color=c, ls="", ms=5) for m, c in (("s", G), ("o", B), ("D", R))]
 fig.legend(h, ["YOLO-World, 1,000 images", "YOLO-World, 13,000 images", "OWLv2, 13,000 images"], ncol=3, frameon=False, loc="upper center", fontsize=7.5)
 fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(O / "effects_by_set.png", dpi=300); plt.close(fig)

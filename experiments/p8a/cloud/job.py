@@ -40,13 +40,18 @@ def trial_rate(t, n): say(f"trial took {t:.0f} s for {n} images")
 for d in (IN, TMP / "code", WORK): d.mkdir(parents=True, exist_ok=True)
 sh("nvidia-smi", "--query-gpu=name,driver_version,memory.total", "--format=csv,noheader")
 sh(PY, "-m", "pip", "install", "-q", "--no-cache-dir", "transformers==5.20.2", "accelerate", "sentencepiece", "protobuf", "opencv-python-headless")
-if what == "llm":
+if what in ("llm", "timing"):
     sh(PY, "-m", "pip", "install", "-q", "--no-cache-dir", "--no-deps", "ultralytics==8.4.259"); sh(PY, "-m", "pip", "install", "-q", "--no-cache-dir", "matplotlib", "scipy", "psutil", "polars", "ultralytics-thop", "ftfy", "regex", "requests", "pyyaml", "pillow", "tqdm")
     sh("bash", "-c", "apt-get -qq update && apt-get -qq install -y git >/dev/null"); sh(PY, "-m", "pip", "install", "-q", "--no-cache-dir", "--no-deps", "git+https://github.com/ultralytics/CLIP.git")
 shutil.copytree(OUT / "code", TMP / "code", dirs_exist_ok=True); shutil.copyfile(OUT / "data/lvis_v1_val.json", IN / "lvis_v1_val.json")
 code = TMP / "code"
 if what == "gen":
     hub("Qwen/Qwen2.5-7B-Instruct"); sh(PY, str(code / "gen.py")); save(WORK, "gen")
+elif what == "timing":   # docs/phases/p8a-timing-plan.md
+    import numpy as np
+    shutil.copyfile(OUT / "data/dets.npz", IN / "dets.npz"); Z = np.load(IN / "dets.npz"); (IN / "coco/train2017").mkdir(parents=True, exist_ok=True)
+    for u in [str(Z["urls"][p]) for p in Z["confirm_pos"] if "/train2017/" in str(Z["urls"][p])][:110]: (IN / "coco/train2017" / u.rsplit("/", 1)[1]).write_bytes(urllib.request.urlopen(u, timeout=30).read())
+    sh(PY, str(code / "timing/driver.py")); save(WORK, "timing")
 elif what == "verify":
     t = threading.Thread(target=images); t.start(); shutil.copyfile(OUT / "data/dets.npz", IN / "dets.npz"); hub("openai/clip-vit-base-patch32", "google/siglip-base-patch16-224"); t.join()
     import numpy as np

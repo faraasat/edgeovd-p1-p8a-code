@@ -21,7 +21,7 @@ def want():
     aps = [ap["FP32"], f"{pap('yw_fp32_gpu', 500):.2f}", f"{pap('yw_fp32_fp16math', 500):.2f}", ap["Dynamic INT8"], ap["+ cut before box decoding, float tail"], ap["+ float contrastive head"], rf["GPU-delegable FP32"], rf["Dynamic INT8"]]
     W[1] = [[fmt(B[k]["ms"]), f"{B[k]['rate']:.2f}", f"{fmt(B[k]['age_lo'])}--{fmt(B[k]['age_hi'])}", f"{B[k]['speed']:.2f}", a] for k, a in zip(ks, aps)]
     W[1].insert(6, W[1][5][:4] + [f"{sum(MR) / 6:.2f}"])
-    W[2] = [[r[1], "--", r[2], "--", r[3]] for r in ftab(6)]; W[2].insert(1, [f"{med('int8_n%d' % n):.0f}" for n in (80, 150, 300, 600, 1203)])
+    W[2] = [[r[1], "--", r[2], "--", r[3]] for r in ftab(6)]; W[2].insert(1, [f"{med('int8_n%d' % n):.0f}" for n in (80, 150, 300, 600, 1203)]); W[2] = W[2][:3]   # the class-matching rows are in Online Resource 1, S16
     m, s, g = ftab(3), ftab(4), {(r[0], r[1]): r for r in ftab(18)}; W[3] = []
     for i, (mod, n) in enumerate([(a, b) for a in "SM" for b in ("8", "32", "128")]):
         r = g[(f"{mod}, MER", n)]; W[3].append([n, m[i][2], s[i][2], s[i][7], m[i][3], s[i][3], s[i][8], " ".join(nums(r[2]) + nums(r[3]))])
@@ -86,7 +86,7 @@ def check(md):
     for n, rows in W.items():
         i = body.index(f"**Table {n}.**"); got = [[x.strip() for x in l.strip("|").split("|")] for l in body[body.index("\n|", i):].lstrip("\n").split("\n\n")[0].split("\n")[2:]]
         if len(got) != len(rows): bad.append(f"table {n}: {len(got)} rows, expected {len(rows)}"); continue
-        for q, lab in enumerate(LABELS_T.get(n, "").split("|") if n in LABELS_T else []):
+        for q, lab in enumerate(LABELS_T.get(n, "").split("|")[:len(rows)] if n in LABELS_T else []):
             if not got[q][0].endswith(lab): bad.append(f"table {n}: label {got[q][0]}")
         if n == 5 and [g[1] for g in got] != DRAWS: bad.append("table 5 draws")
         for g, w in zip(got, rows):
