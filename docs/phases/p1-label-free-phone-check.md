@@ -1,6 +1,6 @@
 # P1: does a check without labels catch the broken fast modes on the phone? (written 2026-12-26, before any agreement was computed)
 
-Same check as "Agreement" in `p1-engine-gate.md`, applied to the seven faster modes of `p1-phone-extra-prereg.md`. Saved phone outputs only, no new inference.
+An agreement check from a separate plan, applied to the seven faster modes of `p1-phone-extra-prereg.md`. Saved phone outputs only, no new inference.
 
 - **Pairs.** Each mode against the plain CPU run of the same file on the phone. For the two RF-DETR S FP32 modes no plain phone run of that file exists, so the plain run of its dynamic INT8 file is the reference (another file of the same detector).
 - **Disagreement** = 1 - F1 between the two sets of boxes: same class, IoU at least 0.5, greedy by score, one to one, score cut-off 0.25 for both detectors, pooled over images. Boxes with NaN or zero size count as absent.

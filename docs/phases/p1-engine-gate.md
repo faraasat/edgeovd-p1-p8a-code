@@ -1,32 +1,6 @@
-# P1: does the loss limit catch the broken engine, a third detector, and a second engine (plan written 2026-12-26, before any run)
+# P1: a third detector, and ONNX Runtime and OpenVINO (plan written 2026-12-26, before any run)
 
-Free Kaggle CPU. Why: open objections 1, 2 and 4 in `docs/research/edgeovd/notes/p1-engine-version-prior-art-2026-12-26.md`.
-
-## Part 1. Loss limit as a gate for engine updates
-Saved boxes only, no new inference. Code: `notebooks/kaggle/p1_engine_gate/`.
-
-**Situation.** An app already runs a compressed file on an approved release and wants to move to another release. Reference: the same file with XNNPACK on 1.4.0. Candidates: the same file with XNNPACK on every other release that loads.
-
-| Detector | Files | Images | Cut-off |
-|---|---|---|---|
-| YOLO-World S | 4 | 100 | 0.25 |
-| OWL-ViT B/32, file A | 1 | 100 | 0.1 (scores are lower; the model library's usual default) |
-
-Broken pairs: XNNPACK on 2.0.2 to 2.1.2. Good pairs: all others. For 2.1.4 and 2.1.5 only the rerun with the fixed runner counts.
-
-| Check | Labels | Alarm when |
-|---|---|---|
-| Limit | yes or no on new boxes only; the reference's boxes were judged once | F1-loss limit above 10% of the reference F1 (slack 0.05, IoU 0.5, as in the fresh test) |
-| Agreement | none | F1 disagreement between the two sets of boxes above 10% |
-| Repeat run | none | outputs of two runs differ. Not run: earlier runs were bit-identical, so it cannot alarm |
-
-**Rule.** The limit works as a gate if it alarms on every broken pair and on no good pair, with 100 images, and in at least 95% of 1,000 random draws of 20 images, for each detector.
-
-**Expected.** The agreement check probably does as well on a fault this large. If it does, the limit adds a guaranteed number and fewer false alarms at most, not detection, and the paper must say so.
-
-**Known before.** On 300 images the two-step recall limit already separated 2.1.2 from 2.3.0 (pilot). AP of every pair is known. Not known: F1 loss, F1 limit or disagreement of any pair here.
-
-Reported without a rule: the same against the float model; 5, 10 and 50 images; labels needed.
+Free Kaggle CPU. Part 1 of the original plan belongs to a separate study and is left out of this copy. The rest is unchanged.
 
 ## Part 2. Third detector, RF-DETR S (Apache-2.0, COCO, 30 BATCH_MATMUL)
 Same files (A to D), choice rule, releases and predictions 1 to 3 as `p1-engine-second-detector.md`. Choice on COCO val2017 positions 3,401 to 3,440, test on positions 1 to 100. COCO AP. This detector is not open-vocabulary.
@@ -36,32 +10,6 @@ One INT8 file of RF-DETR S, made once with ONNX Runtime's own static quantiser (
 Yardstick: the same file in ONNX Runtime with all graph optimisations off, where the arithmetic is done in float around the rounding steps.
 - **Collapse:** AP below half of the yardstick. **Loss:** below 90%.
 - Expected: neither, since no such fault is known to us. A null result is reported as such, and then the paper has one case, not a pattern.
-
-## Result of part 1 (2026-12-26): rule not met for YOLO-World, met for OWL-ViT
-Kaggle run complete, 100 images. Summary: `results/edgeovd/p1-engine-gate/gate_summary.json`. No limit was violated.
-
-**All 100 images**
-| Detector | Pairs | True F1 loss | Limit | Disagreement | Limit alarms | Agreement alarms |
-|---|---|---|---|---|---|---|
-| YOLO-World, broken | 20 | 16.0 to 27.1 (all but 0.2 to 0.5 of the reference F1, or all of it) | same | 97.6 to 100% | 20 of 20 | 20 of 20 |
-| YOLO-World, good | 42 | -0.2 to 0.6 | 0.0 to 0.8 | 0 to 7.6% | 0 of 42 | 0 of 42 |
-| OWL-ViT, broken | 2 | 9.8 of 33.7 | 9.8 | 61.3% | 2 of 2 | 2 of 2 |
-| OWL-ViT, good | 2 | -0.6 | -0.3 | 29.0% | 0 of 2 | **2 of 2** |
-
-**Random draws of fewer images** (share of 1,000 draws in which every pair is judged rightly)
-| Images | YOLO: broken caught, limit / agreement | YOLO: good passed | OWL: broken caught | OWL: good passed |
-|---|---|---|---|---|
-| 5 | 99.5 / 100 | 38.0 / 35.7 | 82.5 / 100 | 80.5 / 0.1 |
-| 10 | 100 / 100 | 53.2 / 47.5 | 91.3 / 100 | 88.2 / 0.0 |
-| **20 (the rule)** | 100 / 100 | **78.9** / 73.6 | 98.8 / 100 | 96.2 / 0.0 |
-| 50 | 100 / 100 | 99.3 / 98.6 | 100 / 100 | 100 / 0.0 |
-
-- **The rule is missed:** with 20 images the limit raises a false alarm on at least one of the 42 good YOLO-World pairs in 21% of draws (95% needed). It passes at 50 images, but that was not the rule.
-- **On YOLO-World the no-label check does practically as well**, as expected.
-- **On OWL-ViT the no-label check cannot tell** a harmless update from a harmful one at this threshold: ordinary rounding differences move 29% of boxes. The limit can. A threshold set per detector (29% against 61%) would separate them, but it needs a known good release to set it.
-- **The limit is not cheap there:** 768 of 820 OWL-ViT boxes count as new at slack 0.05, so it amounts to labelling almost everything.
-- Only two broken and two good OWL-ViT pairs, and within each group the outputs are identical, so this is one case each.
-- Against the float model the limit alarms on all good MER and 99.99th-percentile files too. Those alarms are right: the files really lose more than 10% of F1 at this cut-off.
 
 ## Parts 2 and 3: log
 - 2026-12-26: small trial (4 choice images, 4 test images, 2 calibration images) finished without a fault. All releases install. Its numbers are not used.
@@ -162,14 +110,4 @@ This is the documented overflow: it needs large weights and disappears with 7 bi
 - Overflow in this one layer would be the natural reading, but the file with 7-bit weights loses even more (10.8 to 11.4 AP). So for the detector the cause inside that layer stays **unexplained**.
 - Diagnosis ends here, as fixed beforehand.
 
-## What the three parts add up to
-| Objection | Before | Now |
-|---|---|---|
-| One bug in one engine | open | Weaker. A second engine loses 7 to 8 AP silently on the same kind of file. It is not a release regression, it concerns x86 without VNNI and not phones, and a similar fault is already public (issue 38972) |
-| Severe on one detector only | open | Stays. Loss on three of three detectors (kept: under a quarter, 58%, 81%), collapse on YOLO-World only |
-| Loss limit untested on broken releases | open | Tested. Right on every pair with 100 images, but the fixed rule was missed at 20 images. Adds something over a label-free check only where harmless updates also move many boxes (OWL-ViT, one good and one bad case) |
-| Share of apps on 2.0.2 to 2.1.2 | unknown | unknown |
-
-Scores (own judgement, 1 to 10): novelty 5 (unchanged), impact 6 (unchanged). The evidence is broader and the claims are narrower.
-
-**Not tested:** the loss limit on RF-DETR and on OpenVINO; OpenVINO on a VNNI machine; any other INT8 recipe in OpenVINO.
+**Not tested:** OpenVINO on a processor with VNNI; any other INT8 recipe in OpenVINO.

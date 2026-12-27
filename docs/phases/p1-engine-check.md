@@ -2,11 +2,11 @@
 
 Exploratory, no pass rule for the paper. Free Kaggle CPU, private. Code: `notebooks/kaggle/p1_engine_check/`.
 
-Known: 20 of 20 INT8 files collapse with XNNPACK in ai-edge-litert 2.1.2 and none in 2.3.0 (`p1-loss-limit-pilot.md`). One file gave different boxes on two Xeon types with the built-in kernels.
+Known: 20 of 20 INT8 files collapse with XNNPACK in ai-edge-litert 2.1.2 and none in 2.3.0 (an earlier run). One file gave different boxes on two Xeon types with the built-in kernels.
 
 | Question | Test |
 |---|---|
-| 1. Which releases fail? | 17 releases from 1.1.2 to 2.5.0; 4 INT8 files with XNNPACK, 2 of them also with built-in kernels; first 100 pilot images |
+| 1. Which releases fail? | 17 releases from 1.1.2 to 2.5.0; 4 INT8 files with XNNPACK, 2 of them also with built-in kernels; first 100 images |
 | 2. Which operation goes wrong? | Expose every intermediate tensor and compare XNNPACK with built-in kernels, 2.1.2 and 2.3.0; then expose one tensor at a time, because exposing all of them can change how operations are merged |
 | 3. Does the processor change the boxes? | Built-in kernels, same file and release, with the matrix library limited to AVX, AVX2 or AVX-512 (`RUY_PATHS`); also against the boxes saved from the cloud machines |
 
@@ -40,7 +40,7 @@ Still open: x86 confirmation, releases before 2.1.1, the processor question, and
 ## Kaggle smoke run and a correction (2026-12-25)
 - x86 confirmed on one file (Xeon 2.20 GHz, 12 images): XNNPACK AP 4.6 on 2.1.2 and 45.8 on 2.3.0, built-in kernels 46.4 on both. The one-operation test fails in the same 24 of 48 cases on 2.1.2 and none on 2.3.0.
 - Built-in kernels gave bit-identical raw outputs with AVX, AVX2 and automatic choice.
-- **Correction:** the observation behind question 3 (one file, different boxes on two Xeon types) was a mix-up of files; see `p1-fresh-test.md`. Question 3 now has no evidence behind it. The run still tests it.
+- **Correction:** the observation behind question 3 (one file, different boxes on two Xeon types) was a mix-up of files in an earlier run. Question 3 now has no evidence behind it. The run still tests it.
 - Kaggle's Python 3.13 has no packages for releases before 2.1.0, so the full run uses a Python 3.12 environment.
 
 ## Full Kaggle result (2026-12-25)
@@ -61,6 +61,6 @@ It is a regression: right in 1.x, wrong in five releases, right again from 2.1.3
 
 **Question 3, processor.** No effect found. Raw outputs are bit-identical with AVX, AVX2 and automatic choice for all 4 files. Against the cloud machines (one AMD EPYC, one Xeon 2.80 GHz), 0 of 16,176 boxes at score 0.25 or more changed. AVX-512 was not tested here because this processor lacks it.
 
-**Runner bug, found and fixed.** When a worker crashed, `infer.py` reused the partial files of the previous run. Two rows for 2.1.5 were such copies (raw outputs equal to another file's, 26 s instead of about 70 s) and are marked invalid. The pilot and fresh test used the same runner, so all pairs of builds within a shard were compared image by image (1,050 and 390 pairs): no image has identical boxes in two builds, so neither result is affected.
+**Runner bug, found and fixed.** When a worker crashed, `infer.py` reused the partial files of the previous run. Two rows for 2.1.5 were such copies (raw outputs equal to another file's, 26 s instead of about 70 s) and are marked invalid. Two earlier studies used the same runner, so all pairs of builds within a shard were compared image by image (1,050 and 390 pairs): no image has identical boxes in two builds, so neither result is affected.
 
 **Rerun of 2.1.4 and 2.1.5 with the fixed runner (AMD EPYC 7B12, AVX2).** 2.1.5 loads two files and gives normal AP; the other two stop with an error (XNNPACK fails to prepare node 308). This is a visible failure, unlike the silent one in 2.0.2 to 2.1.2. All 10 rows with a valid earlier result are bit-identical to the Xeon run, so XNNPACK also shows no difference between these two processors.

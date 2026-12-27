@@ -16,7 +16,7 @@ Manuscripts are not in this repository. Author: Farasat Ali, independent researc
 | `experiments/p1_gen` | OWLv2 generality study on LVIS and Open Images |
 | `experiments/p1_r3` | simulated INT8 study (`quantsim.py`, `run_study.py`, `analyze*.py`, `mech.py`) |
 | `experiments/p1_phone` | TFLite regeneration (`regen/`), Samsung and Firebase phone runs, AP from raw phone outputs; `engine_app/` is the app that compares LiteRT releases on a phone |
-| `notebooks/kaggle/p1_engine_check`, `p1_engine_second` | the same INT8 files under many LiteRT releases on x86, and the check on OWL-ViT |
+| `notebooks/kaggle/p1_engine_check`, `p1_engine_second` | the same INT8 files under many LiteRT releases on x86 (`run.py`, with a `PART` setting; code of a separate study was cut from it, and its `versions` and `trigger` parts were rerun on 2026-12-27 with results equal to the stored ones), and the check on OWL-ViT |
 | `notebooks/kaggle/owlvit_int8_pilot` | static INT8 conversion of OWL-ViT and RF-DETR (both failed) |
 | `experiments/p8a` | P8 capture of top-12000 candidate pools and evaluation; `set_size_gain.py` (budget gain by number of images), `small_set_test.py` (seven changes on 1,000-image subsets), `effect_shape.py` (direction of class effects), `selection_large.py` (rare-class offsets on 13,000 images), `figures_main.py` |
 | `experiments/p8a/verifier.py`, `experiments/p8a/cloud/` | CLIP and SigLIP check of the most confident boxes on both detectors; the one-GPU job that ran it |
@@ -67,4 +67,4 @@ Scripts name `~/research-store/edgeovd/...` as the working directory for large o
 
 ## Licence
 
-AGPL-3.0-or-later (`LICENSE`), because several scripts import `ultralytics`. Third-party licences: `THIRD_PARTY.md`. Citation: `CITATION.cff`. Archive: https://doi.org/10.5281/zenodo.25452120
+AGPL-3.0-or-later (`LICENSE`), because several scripts import `ultralytics`. Third-party licences: `THIRD_PARTY.md`. Citation: `CITATION.cff`. Archive: https://doi.org/10.5281/zenodo.25442287 (all versions)

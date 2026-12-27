@@ -438,6 +438,102 @@
      0.918
     ]
    }
+  },
+  "MediumPhone.arm-34/2.1.3": {
+   "lvis_n8_s4_minmax_OPT": {
+    "errors": [],
+    "n": 5,
+    "AP": 45.79,
+    "max_code_error": 1.1739706183189354e-05,
+    "median_ms": 260.0,
+    "kaggle_2.1.3_OPT": {
+     "AP_scores_over_0.1": 41.87,
+     "boxes_phone": 129,
+     "boxes_kaggle": 126,
+     "matched_iou95": 102
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.87,
+     "boxes_phone": 129,
+     "boxes_kaggle": 126,
+     "matched_iou95": 102
+    },
+    "AP_scores_over_0.1": 40.3
+   },
+   "lvis_n8_s4_minmax_XNN": {
+    "errors": [],
+    "n": 20,
+    "AP": 45.56,
+    "max_code_error": 1.2632520310860188e-05,
+    "median_ms": 328.0,
+    "kaggle_2.1.3_XNN": {
+     "AP_scores_over_0.1": 40.79,
+     "boxes_phone": 382,
+     "boxes_kaggle": 382,
+     "matched_iou95": 382
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.62,
+     "boxes_phone": 382,
+     "boxes_kaggle": 357,
+     "matched_iou95": 287
+    },
+    "AP_scores_over_0.1": 40.79,
+    "corr_with_builtin_on_phone": [
+     0.983,
+     0.999,
+     0.992,
+     0.993,
+     0.984
+    ]
+   },
+   "lvis_n128_s4_mer_OPT": {
+    "errors": [],
+    "n": 5,
+    "AP": 50.02,
+    "max_code_error": 1.2713159612613443e-05,
+    "median_ms": 258.0,
+    "kaggle_2.1.3_OPT": {
+     "AP_scores_over_0.1": 41.57,
+     "boxes_phone": 96,
+     "boxes_kaggle": 94,
+     "matched_iou95": 84
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 41.57,
+     "boxes_phone": 96,
+     "boxes_kaggle": 94,
+     "matched_iou95": 84
+    },
+    "AP_scores_over_0.1": 40.07
+   },
+   "lvis_n128_s4_mer_XNN": {
+    "errors": [],
+    "n": 20,
+    "AP": 45.54,
+    "max_code_error": 8.976064426600028e-06,
+    "median_ms": 333.0,
+    "kaggle_2.1.3_XNN": {
+     "AP_scores_over_0.1": 39.29,
+     "boxes_phone": 266,
+     "boxes_kaggle": 267,
+     "matched_iou95": 266
+    },
+    "kaggle_2.3.0_OPT": {
+     "AP_scores_over_0.1": 40.98,
+     "boxes_phone": 266,
+     "boxes_kaggle": 273,
+     "matched_iou95": 228
+    },
+    "AP_scores_over_0.1": 39.29,
+    "corr_with_builtin_on_phone": [
+     0.999,
+     0.999,
+     0.999,
+     0.999,
+     0.999
+    ]
+   }
   }
  }
 }

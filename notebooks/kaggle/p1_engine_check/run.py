@@ -1,8 +1,4 @@
-"""v6c range-estimator study (P1; pre-registration docs/phases/p1-range-estimators.md). Based on the v6b calibration-size template/intervention template.
-Per draw: calibrate-only conversion, per-image min/max (one Calibrator per image), a float-interpreter pass for pooled histograms (percentile), then for each estimator
-(minmax = converter default, mer = mean of per-image extremes, ema = debiased EMA(0.9) of per-image extremes in sorted-id order, p999/p9999 = pooled percentiles)
-the ranges are written into the calibrated flatbuffer, re-quantised with the converter's own mlir_quantize and evaluated (clean subprocess, 4 single-thread workers).
-CPU kernel only. Measure/export only: uses AGPL ultralytics inside this Kaggle script, not in our packages."""
+"""Four INT8 files of YOLO-World S on 17 LiteRT releases (plan and results: docs/p1-engine-check.md). Set PART below: versions, trigger (operation trace and processor paths), recheck (rerun of single releases) or smoke."""
 import hashlib
 import json
 import os
@@ -141,94 +137,7 @@ for k, (img_id, path) in enumerate(zip(J["ids"], J["paths"])):
 open(out + ".sha", "w").write(H.hexdigest()); json.dump(res, open(out, "w"))
 '''
 pathlib.Path("/kaggle/working/infer.py").write_text(INFER)
-LL = r'''"""Loss limit for a replacement detector D against a reference R (pure Python, no dependencies).
-Claim: match R and D one-to-one, same class, IoU >= 1-eps. A reference box correct at IoU tau+eps whose partner exists
-gives a D box correct at tau (1-IoU is a metric). So TP_D(tau) >= #(R boxes correct at tau+eps AND matched to D)."""
-from collections import defaultdict
-
-CUTS = (0.1, 0.25, 0.4)      # score cut-offs, same for R and D
-EPS = (0.02, 0.05, 0.1, 0.2, 0.3)
-TAU = 0.5
-
-
-def iou(a, b):               # COCO boxes x, y, w, h
-    w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0]); h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
-    if w <= 0 or h <= 0:
-        return 0.0
-    i = w * h
-    return i / (a[2] * a[3] + b[2] * b[3] - i)
-
-
-def matched(A, B, thr):
-    """Indices of A used by one maximum one-to-one matching of A and B. Items: (class, box)."""
-    byc = defaultdict(list)
-    for j, (c, b) in enumerate(B):
-        byc[c].append(j)
-    adj = [[j for j in byc.get(c, ()) if iou(a, B[j][1]) >= thr - 1e-12] for c, a in A]
-    owner = {}
-
-    def aug(u, seen):
-        for v in adj[u]:
-            if v not in seen:
-                seen.add(v)
-                if v not in owner or aug(owner[v], seen):
-                    owner[v] = u
-                    return True
-        return False
-    for u in range(len(A)):
-        aug(u, set())
-    return set(owner.values())
-
-
-def image_row(G, R, D):
-    """Counts for one image and one cut-off."""
-    row = {"g": len(G), "r": len(R), "d": len(D), "tpr": len(matched(R, G, TAU)), "tpd": len(matched(D, G, TAU)), "keep": [], "keepfree": [], "part": []}
-    for e in EPS:
-        a = matched(R, G, TAU + e); m = matched(R, D, 1 - e)
-        row["part"].append(len(m))                       # reference boxes with a partner (no labels)
-        row["keep"].append(len(a & m))                   # limit on TP_D when vanished boxes are labelled
-        row["keepfree"].append(len(a) - (len(R) - len(m)))   # limit without labelling vanished boxes
-        assert row["tpd"] >= row["keep"][-1] >= row["keepfree"][-1], "limit violated"
-    rr = sorted((c, *[round(v) for v in b]) for c, b in R); dd = sorted((c, *[round(v) for v in b]) for c, b in D)
-    row["same"] = int(rr == dd)                          # identical after rounding boxes to whole pixels
-    row["same95"] = int(len(R) == len(D) == len(matched(R, D, 0.95)))
-    return row
-
-
-def chain_row(G, R, H, P):
-    """Limit on phone-side TP from R->H (labels) and H->P (no labels); slacks add."""
-    tp = len(matched(P, G, TAU)); out = []
-    for e1 in (0.05, 0.1, 0.2):
-        for e2 in (0.02, 0.05):
-            lim = len(matched(R, G, TAU + e1 + e2) & matched(R, H, 1 - e1)) - (len(H) - len(matched(H, P, 1 - e2)))
-            assert tp >= lim, "chain limit violated"
-            out.append(lim)
-    return {"g": len(G), "tpr": len(matched(R, G, TAU)), "tpp": tp, "lim": out, "lost_hp": [len(H) - len(matched(H, P, 1 - e)) for e in (0.02, 0.05)]}
-
-
-def by_image(dets, cut, allowed):
-    o = defaultdict(list)
-    for d in dets:
-        if d["score"] >= cut and d["category_id"] in allowed[d["image_id"]]:
-            o[d["image_id"]].append((d["category_id"], d["bbox"]))
-    return o
-
-
-def compare(gt, ref, det, ids, allowed):
-    return {str(cut): [image_row(gt[i], R[i], D[i]) for i in ids] for cut in CUTS for R, D in [(by_image(ref, cut, allowed), by_image(det, cut, allowed))]}
-
-
-def summary(rows):
-    g = max(sum(r["g"] for r in rows), 1); s = lambda k: sum(r[k] for r in rows); v = lambda k, j: sum(r[k][j] for r in rows)
-    lab = [100 * (s("tpr") - v("keep", j)) / g for j in range(len(EPS))]; fre = [100 * (s("tpr") - v("keepfree", j)) / g for j in range(len(EPS))]
-    true = 100 * (s("tpr") - s("tpd")) / g
-    return {"n_gt": g, "recall_ref": round(100 * s("tpr") / g, 3), "true_loss": round(true, 3), "limit_labelled": round(min(lab), 3), "eps_labelled": EPS[lab.index(min(lab))],
-            "limit_free": round(min(fre), 3), "eps_free": EPS[fre.index(min(fre))], "gap_labelled": round(min(lab) - true, 3), "gap_free": round(min(fre) - true, 3),
-            "vanished_pct": [round(100 * (1 - v("part", j) / max(s("r"), 1)), 2) for j in range(len(EPS))], "vanished_n": [s("r") - v("part", j) for j in range(len(EPS))],
-            "images_not_identical_pct": round(100 * (1 - s("same") / len(rows)), 2), "images_not_same95_pct": round(100 * (1 - s("same95") / len(rows)), 2)}
-'''
-pathlib.Path("/kaggle/working/losslimit.py").write_text(LL)
-sys.path.insert(0, "/kaggle/working"); import losslimit, gzip
+sys.path.insert(0, "/kaggle/working"); import gzip
 DETS = {}
 
 base = pathlib.Path("/kaggle/input")
@@ -254,7 +163,7 @@ have = {int(p.stem) for p in VAL.glob("*.jpg")}
 all_ids = [i for i in sorted(gt.get_img_ids()) if i in have]
 ev_all = all_ids[:1000]
 assert hashlib.sha1(json.dumps(ev_all).encode()).hexdigest() == CFG["ev1000_sha1"], "evaluation image list differs from the pre-registered one"
-EVS = {"first": ev_all[:12]}
+EVS = {"first": ev_all[:100]}
 if CFG.get("heldout_ids"):
     EVS["heldout"] = [int(i) for i in CFG["heldout_ids"]]
     assert hashlib.sha1(json.dumps(EVS["heldout"]).encode()).hexdigest() == CFG["heldout_sha1"] and not (set(EVS["heldout"]) & set(ev_all)) and set(EVS["heldout"]) <= have
@@ -274,35 +183,11 @@ def lvis_eval(d, ids):
     return {k: round(float(v), 4) for k, v in e.get_results().items() if k.startswith("AP")}
 
 
-def ll_setup():
-    al, g = {}, {}
-    for i in EVS["first"]:
-        an = gt.load_anns(gt.get_ann_ids(img_ids=[i])); im = gt.load_imgs([i])[0]
-        g[i] = [(a["category_id"], a["bbox"]) for a in an]
-        al[i] = {a["category_id"] for a in an} | set(im["neg_category_ids"])   # LVIS labels are complete only for these classes
-    return g, al
-
-
-GTB, ALLOWED = ll_setup()
 low = lambda d: [x for x in d if x["score"] >= 0.1]
 
 
 def dump(name, o):
     with gzip.open(OUT / name, "wt") as f: json.dump(o, f, separators=(",", ":"))
-
-
-def ll_eval(tag, setname, d):
-    d = low(d); dump(f"dets_{tag}.json.gz", [[x["image_id"], x["category_id"], [round(v, 2) for v in x["bbox"]], round(x["score"], 4)] for x in d])
-    if setname == "first":
-        DETS[tag] = d
-        rows = losslimit.compare(GTB, DETS["float"], d, EVS["first"], ALLOWED); dump(f"rows_{tag}.json.gz", rows)
-        return {k: losslimit.summary(v) for k, v in rows.items()}
-    host = DETS[tag.split("_sub_")[0] + "_first_OPT"]; o = {}
-    for cut in losslimit.CUTS:
-        R, Q, S = [losslimit.by_image(x, cut, ALLOWED) for x in (DETS["float"], host, d)]
-        rows = [losslimit.chain_row(GTB[i], R[i], Q[i], S[i]) for i in EVS["sub"]]; n = max(sum(r["g"] for r in rows), 1)
-        o[str(cut)] = {"n_gt": n, "true_loss": round(100 * sum(r["tpr"] - r["tpp"] for r in rows) / n, 3), "limit_chain": round(min(100 * sum(r["tpr"] - r["lim"][j] for r in rows) / n for j in range(6)), 3), "lost_host_to_second": [sum(r["lost_hp"][j] for r in rows) for j in (0, 1)]}
-    return o
 
 
 def resolve_ids(c):
@@ -368,7 +253,7 @@ def fp32_torch_eval(setname):
 
 import numpy as np, gzip
 
-PART = "smoke"
+PART = "versions"
 SHA = json.loads('''{"lvis_n8_s4_minmax": "0f65469d644feaf929d8bcfed655296a66c3dd92", "lvis_n128_s7_minmax": "176c79cebed21649b0cfe42a90aaf0268efab6e4", "lvis_n128_s4_mer": "2ab3c730a057ad3b1bdca80a62dfa2159b3fbf69", "lvis_n128_s4_p9999": "91a10d59ae0aabad2b173787a460bc883f4b8624"}''')
 MINI = '"""One-operation INT8 BATCH_MATMUL models on random data. Usage: minimal_bmm.py LIB_ROOT WORKDIR OUT_JSON RELEASE...    Error is against exact arithmetic, in output steps."""\nimport itertools, json, os, subprocess, sys\nroot, wd, out, *rel = sys.argv[1:]; os.makedirs(wd, exist_ok=True)\nCH = r\'\'\'\nimport sys, json, glob; sys.path.insert(0, sys.argv[1]); import numpy as np; from ai_edge_litert.interpreter import Interpreter, OpResolverType as O\nR = {}\nfor f in sorted(glob.glob(sys.argv[2] + "/*.tflite")):\n    z = np.load(f[:-7] + ".npz"); n = f.split("/")[-1][:-7]; R[n] = {}\n    for k, t in (("builtin", O.BUILTIN_WITHOUT_DEFAULT_DELEGATES), ("xnnpack", O.AUTO)):\n        try:\n            it = Interpreter(model_path=f, num_threads=1, experimental_op_resolver_type=t); it.allocate_tensors()\n            for d in it.get_input_details(): it.set_tensor(d["index"], z["a"] if d["name"] == "a" else z["b"])\n            it.invoke(); y = it.get_tensor(it.get_output_details()[0]["index"]).astype(int); R[n][k] = [int(abs(y - z["y"]).max()), round(float(abs(y - z["y"]).mean()), 2)]\n        except Exception as e: R[n][k] = "error: " + str(e)[-80:]\nprint(json.dumps(R))\n\'\'\'\nsys.path.insert(0, f"{root}/{rel[0]}")\nimport numpy as np\nfrom ai_edge_litert import schema_py_generated as s\nfrom ai_edge_litert.tools import flatbuffer_utils as fu\nrng = np.random.default_rng(0); I8 = s.TensorType.INT8\n\n\ndef T(name, shape, scale, zp, buf):\n    t = s.TensorT(); t.name = name; t.shape = np.array(shape, np.int32); t.type = I8; t.buffer = buf; q = s.QuantizationParametersT(); q.scale = np.array([scale], np.float32); q.zeroPoint = np.array([zp], np.int64); t.quantization = q; return t\n\n\ndef make(n, batch, zb, za, adj, const, M=16, K=32, N=24):\n    a = rng.integers(-128, 128, (1, batch, K, M) if adj else (1, batch, M, K)).astype(np.int8); b = rng.integers(-128, 128, (1, batch, K, N)).astype(np.int8); sa, sb = .1, .05\n    y = np.matmul((np.swapaxes(a, 2, 3) if adj else a).astype(np.int64) - za, b.astype(np.int64) - zb); so = float(np.abs(y).max()) * sa * sb / 120; y = np.clip(np.round(y * sa * sb / so), -128, 127).astype(int)\n    m = s.ModelT(); m.version = 3; e, bb = s.BufferT(), s.BufferT(); m.buffers = [e, bb] if const else [e]\n    if const: bb.data = np.frombuffer(b.tobytes(), np.uint8)\n    c = s.OperatorCodeT(); c.builtinCode = s.BuiltinOperator.BATCH_MATMUL; c.deprecatedBuiltinCode = s.BuiltinOperator.BATCH_MATMUL; c.version = 2; m.operatorCodes = [c]\n    o = s.OperatorT(); o.opcodeIndex = 0; o.inputs, o.outputs = np.array([0, 1], np.int32), np.array([2], np.int32); o.builtinOptionsType = s.BuiltinOptions.BatchMatMulOptions; p = s.BatchMatMulOptionsT(); p.adjX, p.adjY, p.asymmetricQuantizeInputs = adj, False, False; o.builtinOptions = p\n    g = s.SubGraphT(); g.tensors = [T("a", a.shape, sa, za, 0), T("b", b.shape, sb, zb, 1 if const else 0), T("y", y.shape, so, 0, 0)]; g.inputs = np.array([0] if const else [0, 1], np.int32); g.outputs = np.array([2], np.int32); g.operators = [o]; g.name = "main"; m.subgraphs = [g]\n    fu.write_model(m, f"{wd}/{n}.tflite"); np.savez(f"{wd}/{n}.npz", a=a, b=b, y=y)\n\n\nfor batch, zb, za, adj, const in itertools.product((1, 2, 4), (0, 102), (0, 6), (False, True), (True, False)): make(f"batch{batch}_zb{zb}_za{za}_adj{int(adj)}_{\'const\' if const else \'input\'}", batch, zb, za, adj, const)\nR = {}\nfor v, p in [(v, subprocess.Popen([sys.executable, "-c", CH, f"{root}/{v}", wd], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)) for v in rel]:\n    o, e = p.communicate(); R[v] = json.loads(o.strip().splitlines()[-1]) if p.returncode == 0 else {"error": e[-300:]}\njson.dump(R, open(out, "w"), indent=1)\nfor v in rel:\n    if "error" in R[v]: print(v, R[v]); continue\n    bad = {k: sorted(n for n, r in R[v].items() if isinstance(r[k], str) or r[k][0] > 2) for k in ("builtin", "xnnpack")}; print(v, "of", len(R[v]), "wrong: builtin", len(bad["builtin"]), "xnnpack", len(bad["xnnpack"]), [(n, R[v][n]["xnnpack"]) for n in bad["xnnpack"]][:14])\n'
 VERS = ["1.1.2", "1.2.0", "1.3.0", "1.4.0", "2.0.2", "2.0.3", "2.1.0", "2.1.1", "2.1.2", "2.1.3", "2.1.4", "2.1.5", "2.1.6", "2.2.0", "2.3.0", "2.4.1", "2.5.0"]

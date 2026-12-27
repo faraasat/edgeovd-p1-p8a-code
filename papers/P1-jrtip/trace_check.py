@@ -45,7 +45,7 @@ DERIVED = {"41.75": pap("yw_fp32_fp16math", 500), "33.3": T, "30": 1000 / T, "32
  "140": B["yw80_dyn"]["ms"] - B["yw80_cut"]["ms"], "157": B["yw80_dyn"]["ms"] - B["yw80_floathead"]["ms"], "7.6": 40.65 - 33.01, "5.5": 40.65 - 35.16, "160": B["yw1203_fp32"]["ms"] - B["yw80_fp32"]["ms"], "1.64": B["rf_fp32"]["ms"] / B["rf_gpu"]["ms"],
  "2.8": 1.4 / .5, "119": 1000 * .5 / 1.4 / 3, "8.65": 30.15 - 21.50, "24": PP["total_app"]["median"], "36": PP["total_app"]["p95"], "33": PP["total_scoring"]["median"], "503": 479 + 24, "505": 481 + 24, "57": (350 - 24 - 323.6) / .0423, "529": (370 - 24 - 323.6) / .0423 - .5, "75": B["yw80_dyn"]["ms"] - B["yw80_dyn_fp16"]["ms"], "326.9": med("int8_n150"), "346.3": med("int8_n600"), "0.6": .6, "142": 142, "0.25": .25, "537": 536.9015, "0.5": .5, "12": 12.0, "2.3": 2.3, "9": 8.6, "16": 16.1}
 SCENE = {"1.17", "2024.1", "2026.5", "0.5", "1.4", "500", "340", "350", "10", "2020", "100", "370", "600", "345", "150", "2025", "14.2", "0.4", "2.4", "50", "4.1", "4.2", "1.5", "236"}   # chosen deadlines, scene example, values quoted from cited papers, section numbers; counts checked below
-LABELS_T = {2: "FP32|FP32, partly delegated|FP16 arithmetic|dynamic INT8|static INT8, float decoding|static INT8, float decoding and class head|The same build with MER ranges, six calibrations|FP32|dynamic INT8", 3: "Static INT8 graph|Static INT8 graph, later session|FP32 graph|Class matching alone, FP32|Class matching alone, INT8", 5: "FP32|INT8, min/max|INT8, MER|INT8, MER, 5 layers in float|INT8, MER, 10 layers in float", 6: "Min/max, draw 0 (good)|Min/max, draw 9 (bad)|Min/max, draw 7 (bad)|MER, draw 7"}
+LABELS_T = {2: "FP32|FP32, partly delegated|FP16 arithmetic|dynamic INT8|static INT8, float decoding|static INT8, float decoding and class head|The same build with MER ranges, six calibrations|FP32|dynamic INT8", 3: "Static INT8 graph|Static INT8 graph, later session|FP32 graph|Class matching alone, FP32|Class matching alone, INT8", 5: "FP32|Min/max|MER|MER, 5 float|MER, 10 float", 6: "Min/max 0, good|Min/max 9, bad|Min/max 7, bad|MER 7"}
 # engine releases (Table 7, Section 5.4)
 E = json.loads((R / "edgeovd/p1-engine-check/kaggle_summary.json").read_text())["versions"]; EP = json.loads((R / "edgeovd/p1-engine-check/phone_summary.json").read_text())["devices"]
 E2 = json.loads((R / "edgeovd/p1-engine-check/second_detector_summary.json").read_text()); PH = ["shiba-34", "e1q-34", "a54x-34", "a16-35"]; M7 = "lvis_n128_s4_mer"
@@ -82,7 +82,7 @@ SW = json.loads((R / "p1_scene_words/full.json").read_text())["summary"]["primar
 assert [f"{abs(v):.2f}" for v in SW] == ["1.06", "1.73", "0.38"]
 SCENE |= {"1.06", "1.73", "0.38", "97.5"}   # prompt lists by a language model, asserted above
 def check(md):
-    bad = []; body = md.split("## References")[0]; W = want()
+    bad = []; md = re.sub(r"\(arXiv:\d{4}\.\d{5}\)|doi:10\.\d+/ssrn\.\d+", "", md.replace("\u2013", "--")); body = md.split("## References")[0]; W = want()   # en dashes count as "--"
     for n, rows in W.items():
         i = body.index(f"**Table {n}.**"); got = [[x.strip() for x in l.strip("|").split("|")] for l in body[body.index("\n|", i):].lstrip("\n").split("\n\n")[0].split("\n")[2:]]
         if len(got) != len(rows): bad.append(f"table {n}: {len(got)} rows, expected {len(rows)}"); continue

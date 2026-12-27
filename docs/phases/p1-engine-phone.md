@@ -42,6 +42,7 @@ Accuracy on the 20 images, scores of 0.1 and up as stored for Kaggle:
 - **Every output is identical on all five devices**: 50 of 50 model and image runs per engine by checksum, so AP was computed once, on the virtual phone, and holds for the others. The virtual phone's XNNPACK outputs of 1.4.2 and 2.1.3 are also identical, 40 of 40.
 - In 2.1.1 the phone gives the same boxes as the Kaggle computer (275 of 275 and 74 of 74 at IoU 0.95): the wrong answer is reproducible too.
 - **Not planned, seen afterwards:** the failing engine is 2.2 to 4.1 times faster than the other two on every device. Choosing an engine by latency alone would pick the wrong one. Likely cause, checked on an Apple M4 Pro with the n8 file only: 2.1.1 runs the model in 3 XNNPACK parts, 2.1.3 in 7. The model has 4 BATCH_MATMUL operations, so the four extra splits fit those operations being handed back to the slower built-in kernels (58 against 359 ms, random input). The fix gives up speed for a right answer. Which operations sit between the parts was not read out, and 1.4.2 was not checked.
+- **Added 2026-12-27:** the corrected release, 2.1.3, was scored on the virtual phone too: 40.8 (n8 s4 min/max) and 39.3 (n128 s4 MER) with XNNPACK, the same AP as on the Kaggle computer (382 of 382 and 266 of 266 phone boxes matched at IoU 0.95).
 
 Limits: one detector, two files, 20 images, CPU, default settings; each phone was run once per engine.
 

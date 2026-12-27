@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated papers."
 title: "Code for EdgeOVD-Bench and What Survives a Second Detector"
-doi: "10.5281/zenodo.25452120"
-version: "1.0.3"
+doi: "10.5281/zenodo.25442287"
+version: "1.0.4"
 type: software
 authors:
   - family-names: Ali
