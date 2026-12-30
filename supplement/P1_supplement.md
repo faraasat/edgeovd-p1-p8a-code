@@ -6,31 +6,31 @@ Section, table and figure numbers without an S refer to the paper. The reference
 
 These results either predate the calibration studies, used one draw or one build, did not reach a conclusion, or are side results of Section 5. They are kept short so that others do not have to repeat them. Numbers are as in the result files named in the repository trace.
 
-**Recipe ladder for full INT8 of YOLO-World S.** Each row of Table S1 uses one calibration draw (first 500 COCO val2017 images, 80-class vocabulary, reference kernels). Cutting the graph before the box decoding lifted full INT8 from 27.54 to 33.01 AP, and the float tail itself loses nothing (41.94 AP on FP32 outputs). A float contrastive head and a short quantisation-aware fine-tune recovered more, but the best row is still 5.6 AP below FP32. 16-bit activations gave 41.3 AP but take 25.4 s per image because XNNPACK has no 16-bit-activation kernels. That AP comes from the period of the unreproduced collapse and was not re-evaluated. Selective float fallback, percentile clamping and float denylists did not beat the cut graph. A PyTorch fake-quantisation simulation scores 39.1--40.3 AP, 6 to 7 AP above the real TFLite cut model. We did not isolate the gap.
+**Recipe ladder for full INT8 of YOLO-World S.** Each row of Table S1 uses one calibration draw (first 500 COCO val2017 images, 80-class vocabulary, reference kernels). Cutting the graph before the box decoding lifted full INT8 from 27.54 to 33.01 AP, and the float tail itself loses nothing (41.94 AP on FP32 outputs). A float contrastive head and a short quantisation-aware fine-tune recovered more, but the best row is still 5.6 AP below FP32. 16-bit activations gave 41.3 AP but take 25.4 s per image because XNNPACK has no 16-bit-activation kernels. That AP comes from the period of the unreproduced collapse and was not re-evaluated. Selective float fallback, percentile clamping and float denylists did not beat the cut graph. A PyTorch fake-quantisation simulation scores 39.1–40.3 AP, 6 to 7 AP above the real TFLite cut model. We did not isolate the gap.
 
 The single draws of Table S1 understate what this recipe can do. We calibrated the build with a float contrastive head again on six image sets, five of 128 LVIS images and one of 300 COCO images, and scored each file on the same 500 images under both range rules. Min/max gave 33.36, 33.81, 37.54, 32.88, 33.35 and 34.82 AP (mean 34.29), and the mean of per-image extremes 41.22, 40.60, 40.65, 40.57, 40.87 and 40.76 (mean 40.78). The second rule won on all six sets, ended level with dynamic INT8 (40.65) and stayed 1.16 AP below FP32 at about two thirds of the dynamic build's latency. Most of these 500 images are also among those on which the rule was chosen.
 
-**Table S1.** Recipe ladder for YOLO-World S on the first 500 COCO val2017 images. The 339 ms covers the INT8 model only; the float tail takes 20.2--26.8 ms per image on a Kaggle CPU.
+**Table S1.** Recipe ladder for YOLO-World S on the first 500 COCO val2017 images. The 339 ms covers the INT8 model only; the float tail takes 20.2–26.8 ms per image on a Kaggle CPU.
 
 | Variant | AP | Size (MB) | Phone CPU (ms) |
 |---|---|---|---|
-| FP32 | 41.94 | -- | 986 |
+| FP32 | 41.94 | – | 986 |
 | Dynamic INT8 | 40.65 | 12.9 | 479 |
-| Full INT8 | 27.54 | -- | -- |
+| Full INT8 | 27.54 | – | – |
 | + cut before box decoding, float tail | 33.01 | 13.0 | 339 |
-| + float contrastive head | 35.16 | -- | 323 |
-| + quantisation-aware fine-tune (450 steps, distillation from FP32, learned clamps) | 36.38 | -- | 391 |
-| 16-bit activations, 8-bit weights | 41.3 | -- | 25,400 |
+| + float contrastive head | 35.16 | – | 323 |
+| + quantisation-aware fine-tune (450 steps, distillation from FP32, learned clamps) | 36.38 | – | 391 |
+| 16-bit activations, 8-bit weights | 41.3 | – | 25,400 |
 
 **Mixed precision on the full minival did not pay.** Keeping the 5 or 10 most sensitive transferable layers in float gains $+0.19$ (CI 0.07 to 0.37) and $+0.17$ (0.01 to 0.34) AP over MER on the same three draws, below the pre-registered bar of 0.5 AP. It costs $+8.6\%$ and $+16.1\%$ model-only phone latency (365.8, 397.4 and 424.7 ms) and $+2.1$ and $+2.4$ MB. Against FP32 on those draws, MER with 5 or 10 layers in float is still 0.61 and 0.63 AP below.
 
 **INT8 damage to rare categories.** On the full minival (Section 5.2), the relative loss of MER against FP32 is 12.5% for AP$_r$, 2.7% for AP$_c$ and 3.6% for AP$_f$ (point estimates), which we treat as suggestive only. The ratio of the rare drop to the overall drop is 3.29 (95% interval $-0.78$ to $5.41$), which includes 1. MER does not reduce the tail drop more than the head drop (difference of reductions $+0.025$, interval $-0.087$ to $+0.162$). Tail damage is *not established*.
 
-**A per-prompt latency model.** Over the three vocabulary sizes $N$ of Section 5.3 the phone latency is close to linear, $t(N)\approx t_0+cN$. Lines through the 80- and 1,203-prompt points give $t_0\approx 324$ ms and $c\approx0.042$ ms per prompt for the INT8 graph (the 300-prompt point lies within 1 ms) and $c\approx0.14$ ms for the FP32 graph (two points only). For the class matmul alone, $c\approx0.82$ ms in float and $c\approx0.17$ ms in INT8. The isolated matmul slopes exceed the whole-graph slopes, so micro-benchmarks do not add up to graph latency. The model is used only within 80--1,203 prompts.
+**A per-prompt latency model.** Over the three vocabulary sizes $N$ of Section 5.3 the phone latency is close to linear, $t(N)\approx t_0+cN$. Lines through the 80- and 1,203-prompt points give $t_0\approx 324$ ms and $c\approx0.042$ ms per prompt for the INT8 graph (the 300-prompt point lies within 1 ms) and $c\approx0.14$ ms for the FP32 graph (two points only). For the class matmul alone, $c\approx0.82$ ms in float and $c\approx0.17$ ms in INT8. The isolated matmul slopes exceed the whole-graph slopes, so micro-benchmarks do not add up to graph latency. The model is used only within 80–1,203 prompts.
 
 **Confidence-gate thresholds across INT8 builds.** A pre-registered study tested a group-conditional confidence gate calibrated on FP32 detections against INT8 detections for 6,682 LVIS images ($\alpha=0.10$). FP32-calibrated thresholds required recalibration on all 4 scale-matched min/max builds (excess silent error up to $+0.43$ for rare detections on the three typical draws, $+0.56$ on the bad draw) and on none of 3 scale-matched MER builds. A fourth MER build whose scales differed from the committed dump (20 of 375 tensors) did require it and is excluded, so MER builds are not shown never to need recalibration.
 
-**Detector-side levers (FP32 YOLO-World S v2, 1,203 prompts; 1,000 tuning and 1,000 test LVIS minival images).** A fitted per-group score offset, a rare quota and a per-class cap gave no gain on test. Class-name prompts were not beaten by any of six variants (templates lose 3.9 to 4.6 AP on test, definitions 6.7 to 12.4). The detection budget is what moved AP: 1,000 detections give 3.45 AP more than 300 (95% percentile CI 3.08 to 4.32). Score floors and per-class NMS IoU of 0.5--0.7 are flat, and class-agnostic NMS is harmful (14.6 against 32.4 AP).
+**Detector-side levers (FP32 YOLO-World S v2, 1,203 prompts; 1,000 tuning and 1,000 test LVIS minival images).** A fitted per-group score offset, a rare quota and a per-class cap gave no gain on test. Class-name prompts were not beaten by any of six variants (templates lose 3.9 to 4.6 AP on test, definitions 6.7 to 12.4). The detection budget is what moved AP: 1,000 detections give 3.45 AP more than 300 (95% percentile CI 3.08 to 4.32). Score floors and per-class NMS IoU of 0.5–0.7 are flat, and class-agnostic NMS is harmful (14.6 against 32.4 AP).
 
 **A MAC-based latency predictor (fails the pre-registered rule).** Fitted on 16 phone medians recorded on different days, four predictors reach leave-one-model-out MAPE of 66 to 731% and Spearman $-0.04$ to $0.51$, which fails the rule (MAPE $>20$% or $\rho<0.8$). The A16W8 graph runs in 25,380 ms against 419 to 827 predicted. A MAC predictor is at most a pre-filter, and the precision and kernel path must be a feature.
 
@@ -48,7 +48,7 @@ The single draws of Table S1 understate what this recipe can do. We calibrated t
 | 5.4 Vocabulary and AP | YOLO-World S v2, FP32 | Mac CPU, PyTorch | LVIS minival, 1,000 per split | 1,000 and 10,000 det.; 80 to 1,203 | 3 draws at 160 to 640 | STD loses $-3.11$ AP; the cap explains half |
 | 5.5 Second detector, dataset | OWLv2 B/16, FP32 | Mac; LVIS and Open Images | 1,000 per split | 1,000 and 10,000 det.; 80 to 1,203 (601) | as above | Penalty vanishes at the 10,000 cap |
 | 5.6 RF-DETR S operators [R] | RF-DETR S, FP32, FP16, dynamic INT8 | TECNO CE7j CPU and GPU | COCO val2017, first 500 | COCO classes | median of 3 runs; AP on the phone, 100 and 500 images | GPU delegate and FP16 faster than FP32 CPU, both at 0 AP |
-| App. B Delegate blockers [R, D] | RF-DETR S, YOLO-World S | TECNO CE7j GPU delegate | micro-models | -- | -- | Constant-operand `BATCH_MATMUL` blocks the GPU |
+| App. B Delegate blockers [R, D] | RF-DETR S, YOLO-World S | TECNO CE7j GPU delegate | micro-models | – | – | Constant-operand `BATCH_MATMUL` blocks the GPU |
 | 5.7 Kernel paths [R] | YOLO-World S v2, static INT8 TFLite | 4 x86 hosts; phone arm64 CPU | LVIS minival, first 500 | 1,203 prompts | 1 file; 3 runs per arm | Earlier collapse not reproduced |
 | 5.8 Second family, simulated [S] | YOLO-World S, OWLv2 B/16, W8A8 | L4 GPU, PyTorch | first 500 and 250 minival | 300 det.; 1,203 prompts | 10 at 8 and 128; 5 at 32 | TFLite effect not reproduced; MER gain $0.21$ and $1.21$ AP |
 | 5.9 More phones [R, D] | YOLO-World S, static INT8 TFLite | Galaxy A07, A36, A26 CPU | LVIS subset, first 50 (A07), 10 | 1,203 prompts | 4 builds, 1 run each | Phone and x86 AP differ by 0.0 to 1.1 |
@@ -59,16 +59,16 @@ The single draws of Table S1 understate what this recipe can do. We calibrated t
 
 **RF-DETR S: tanh-GELU and a GPU-delegable graph.** Replacing the 12 `Erf`-based GELU activations by the tanh approximation changes AP on the first 500 COCO images from 55.05 (original ONNX) to 55.09 (ONNX) and 55.09 (TFLite FP32). The converter then also produces FP16 and dynamic-range INT8 models (Table S3). On the phone, FP16 arithmetic halves the CPU latency (2,235 to 1,025 ms), and dynamic INT8 with FP16 arithmetic reaches 861 ms. The GPU delegate behaves differently for this model: only 35 of 1,412 nodes are offloaded, in 3 partitions, and GPU latency (2,424 ms) is above CPU latency. The logged reasons are in Table S4.
 
-A second rewrite (rank-4 tensors only, no 64-bit integer operations, constant-operand `BATCH_MATMUL` turned into `FULLY_CONNECTED` or made runtime-valued) gives a model of 1,267 nodes, all accepted in one GPU partition. ONNX outputs agree with the original to $6.2\times10^{-5}$ (maximum absolute difference of logits), and AP is 55.05 (ONNX) and 55.09 (TFLite CPU). The GPU delegate initialises and runs in 1,318 ms (median of the raw repeat, reps 1,309--1,326 ms). That is a 1.64$\times$ speed-up over 2,167 ms for FP32 CPU, and CPU with FP16 arithmetic is faster still (1,026 ms), but both modes return no usable output on the phone (Section 5.6). A per-block micro-benchmark attributes little of the time to the transformer parts (12 MLP blocks 47 ms, 12 attention blocks 70 ms, 3 deformable-attention blocks 38 ms, selection 15 ms). The remainder is presumably backbone convolution, which we did not profile. Dynamic INT8 of the GPU-delegable graph is not GPU-delegable (159 of 1,267 nodes, 3 partitions).
+A second rewrite (rank-4 tensors only, no 64-bit integer operations, constant-operand `BATCH_MATMUL` turned into `FULLY_CONNECTED` or made runtime-valued) gives a model of 1,267 nodes, all accepted in one GPU partition. ONNX outputs agree with the original to $6.2\times10^{-5}$ (maximum absolute difference of logits), and AP is 55.05 (ONNX) and 55.09 (TFLite CPU). The GPU delegate initialises and runs in 1,318 ms (median of the raw repeat, reps 1,309–1,326 ms). That is a 1.64$\times$ speed-up over 2,167 ms for FP32 CPU, and CPU with FP16 arithmetic is faster still (1,026 ms), but both modes return no usable output on the phone (Section 5.6). A per-block micro-benchmark attributes little of the time to the transformer parts (12 MLP blocks 47 ms, 12 attention blocks 70 ms, 3 deformable-attention blocks 38 ms, selection 15 ms). The remainder is presumably backbone convolution, which we did not profile. Dynamic INT8 of the GPU-delegable graph is not GPU-delegable (159 of 1,267 nodes, 3 partitions).
 
 **Table S3.** RF-DETR S after the `Erf`$\rightarrow$tanh-GELU change, first 500 COCO val2017 images (AP differs from the 52.8 of Table 1, which uses all 5,000; compare only within one image set), 512 px input. Phone medians of 3 runs of 15, 4 threads. The GPU-delegable model is a separate graph rewrite measured in a different session. Dynamic-INT8 GPU latency is for the partially delegated tanh model. AP is from x86 hosts. An asterisk marks modes whose outputs on the phone were scored and found broken (Section 5.6); the FP16 and GPU runs of the first row were not scored.
 
 | RF-DETR S (tanh-GELU) | AP | Size (MB) | CPU (ms) | CPU+FP16 (ms) | GPU (ms) |
 |---|---|---|---|---|---|
 | FP32 | 55.09 | 115.6 | 2,235 | 1,025 | 2,424 (35/1,412 nodes) |
-| FP16 weights | 55.11 | 58.6 | -- | -- | -- |
+| FP16 weights | 55.11 | 58.6 | – | – | – |
 | Dynamic INT8 | 54.94 | 32.4 | 1,343 | 861$^{*}$ | 1,311 |
-| GPU-delegable FP32 | 55.09 | -- | 2,167 | 1,026$^{*}$ | 1,318$^{*}$ (1,267/1,267 nodes) |
+| GPU-delegable FP32 | 55.09 | – | 2,167 | 1,026$^{*}$ | 1,318$^{*}$ (1,267/1,267 nodes) |
 
 Table S4 collects every blocker we logged for RF-DETR S and YOLO-World S, the stage at which it appears, and the workaround. Figure S1 shows the node counts and partitions of the RF-DETR S builds. Two observations are reusable beyond this model.
 
@@ -118,7 +118,7 @@ The four findings above carry the paper. Four things we tried or first believed 
 
 This study asks whether an INT8 open-vocabulary graph that takes the text embedding as an input loses AP when deployed with a vocabulary other than the one it was calibrated with, and whether MER ranges reduce that sensitivity. It was pre-registered and replaces earlier single-build observations, whose class-bootstrap intervals ignored a build-to-build variation of about 3 AP on the same data (COCO-80 scored 34.92 and 31.82 AP on two calibration image sets).
 
-Calibration vocabularies were COCO-80, 80 random LVIS names (redrawn per draw), all 1,203 LVIS names and a disjoint rare-only half (rare-A). Deployment vocabularies were all 1,203 names, the other rare half (rare-B, 12 categories, descriptive only) and the 80 COCO names (AP over the 57 LVIS categories whose name matches a COCO name). The same 5 calibration image draws ($n{=}128$, seeds 0--4) are reused across vocabularies. Evaluation is on the first 1,000 minival images sorted by image id (not the splits of Section 5.4), with OPT kernels and 300 detections. FP32 on these images is 30.15 (1,203 names) and 47.13 (COCO-80 names).
+Calibration vocabularies were COCO-80, 80 random LVIS names (redrawn per draw), all 1,203 LVIS names and a disjoint rare-only half (rare-A). Deployment vocabularies were all 1,203 names, the other rare half (rare-B, 12 categories, descriptive only) and the 80 COCO names (AP over the 57 LVIS categories whose name matches a COCO name). The same 5 calibration image draws ($n{=}128$, seeds 0–4) are reused across vocabularies. Evaluation is on the first 1,000 minival images sorted by image id (not the splits of Section 5.4), with OPT kernels and 300 detections. FP32 on these images is 30.15 (1,203 names) and 47.13 (COCO-80 names).
 
 The *mismatch penalty* of an estimator is the average, over deployments and the calibration vocabularies other than the deployment's matched one, of AP(matched) minus AP(mismatched), paired by draw. The pre-registered rule (H-A) calls the effect present if the min/max penalty is at least 1.0 AP, its 95% bootstrap interval over draws excludes 0 and it is positive on at least 4 of 5 draws. We call it null if the interval lies inside $[-1,1]$, and inconclusive otherwise. The MER comparison (H-B) was to be evaluated only if H-A held. Table S6 gives the cell means.
 
@@ -153,7 +153,7 @@ This appendix holds the detail behind Sections 5.1 and 5.8. The differences in T
 | SD | 0.57 | 1.13 | 0.94 | 0.63 | 1.24 | 0.54 | 1.95 |
 | Worst draw | 26.87 | 25.93 | 26.27 | 26.83 | 24.65 | 26.10 | 21.83 |
 | Best draw | 28.56 | 29.43 | 28.88 | 29.14 | 28.81 | 27.94 | 27.21 |
-| Held-out mean | -- | -- | -- | 27.21 | -- | 26.25 | 26.09 |
+| Held-out mean | – | – | – | 27.21 | – | 26.25 | 26.09 |
 
 *Range widths.* We dumped scale and zero-point from 64 converted files. The 233 per-tensor activation ranges that vary across runs widen with $\log_2 n$ in all of them (median Spearman 0.78). Their geometric-mean width is 1.43 times larger at $n{=}128$ than at $n{=}1$. The run-level correlation between mean log-width and AP is $\rho=-0.40$, against a pre-registered bar of $-0.5$. No tensor explains the two worst draws. Their largest per-tensor deviations are 1.33 and 1.37 times the other draws.
 
@@ -283,9 +283,9 @@ This appendix gives the detail behind Section 5.7.
 
 | Arm (500 LVIS images, same INT8 file) | AP | AP$_r$ | AP$_c$ | AP$_f$ |
 |---|---|---|---|---|
-| x86 FP32 (4 hosts) | 37.37 | -- | -- | -- |
-| x86 XNNPACK (4 hosts, 3 runs each) | 34.36 | -- | -- | -- |
-| x86 reference kernels (4 hosts, 3 runs each) | 34.18 | -- | -- | -- |
+| x86 FP32 (4 hosts) | 37.37 | – | – | – |
+| x86 XNNPACK (4 hosts, 3 runs each) | 34.36 | – | – | – |
+| x86 reference kernels (4 hosts, 3 runs each) | 34.18 | – | – | – |
 | phone arm64, XNNPACK (1 run) | 34.43 | 34.64 | 34.63 | 34.37 |
 | phone arm64, built-in NEON, no XNNPACK (1 run) | 34.37 | 34.41 | 34.03 | 34.46 |
 
@@ -367,7 +367,7 @@ The paper gives these results in short form.
 
 **Fixed class set: design and rules (Section 5.4)**
 
-Accuracy can also change when more prompts are present, even if only the same classes are scored. *Setup.* FP32 PyTorch on a Mac CPU, confidence 0.001, NMS IoU 0.7, at most 1,000 detections per image (a rerun with 10,000 is described at the end of this section). We froze an evaluated set $E$ of 80 LVIS classes with ground truth in both splits before any scored run (2 rare, 28 common and 50 frequent, so AP$_r$ is not interpretable). The vocabularies $V_n$ with $n\in\{80,160,320,640,1203\}$ are nested: $V_n$ is $E$ plus the first $n-80$ classes of a fixed random permutation of the other 1,123 classes, with three independent permutations for $n\in\{160,320,640\}$. Two decoding paths come from one forward pass. "STD" runs multi-label NMS over all $V_n$ classes and then keeps the detections of $E$ classes. "CTRL" drops the non-$E$ class scores before NMS. The neck is still conditioned on all of $V_n$, so CTRL differs from STD only in decoding, and the two coincide at $n=80$. The metric is $\mathrm{AP}_E$, the mean per-class Fixed AP [2] over the 80 classes (per-class top 10,000 detections per split), and $\Delta\mathrm{AP}(n)=\mathrm{AP}_E(V_n)-\mathrm{AP}_E(V_{80})$. The two splits are 1,000 images each ("tune" is positions 0--999 and "test" positions 1,000--1,999 of the seed-0 random order of the minival). Intervals are 95% paired bootstrap over images (1,000 resamples, one weight set shared by every configuration), so they reflect image sampling only. The study was pre-registered. Sanity checks passed. STD equals CTRL at 80 prompts. STD at 1,203 prompts equals the earlier name-prompt detections restricted to the 80 classes (34.82 against 34.82 on tune; 32.10 against 32.11 on test). The lvis-api agrees with the in-house evaluator to 0.005 AP.
+Accuracy can also change when more prompts are present, even if only the same classes are scored. *Setup.* FP32 PyTorch on a Mac CPU, confidence 0.001, NMS IoU 0.7, at most 1,000 detections per image (a rerun with 10,000 is described at the end of this section). We froze an evaluated set $E$ of 80 LVIS classes with ground truth in both splits before any scored run (2 rare, 28 common and 50 frequent, so AP$_r$ is not interpretable). The vocabularies $V_n$ with $n\in\{80,160,320,640,1203\}$ are nested: $V_n$ is $E$ plus the first $n-80$ classes of a fixed random permutation of the other 1,123 classes, with three independent permutations for $n\in\{160,320,640\}$. Two decoding paths come from one forward pass. "STD" runs multi-label NMS over all $V_n$ classes and then keeps the detections of $E$ classes. "CTRL" drops the non-$E$ class scores before NMS. The neck is still conditioned on all of $V_n$, so CTRL differs from STD only in decoding, and the two coincide at $n=80$. The metric is $\mathrm{AP}_E$, the mean per-class Fixed AP [2] over the 80 classes (per-class top 10,000 detections per split), and $\Delta\mathrm{AP}(n)=\mathrm{AP}_E(V_n)-\mathrm{AP}_E(V_{80})$. The two splits are 1,000 images each ("tune" is positions 0–999 and "test" positions 1,000–1,999 of the seed-0 random order of the minival). Intervals are 95% paired bootstrap over images (1,000 resamples, one weight set shared by every configuration), so they reflect image sampling only. The study was pre-registered. Sanity checks passed. STD equals CTRL at 80 prompts. STD at 1,203 prompts equals the earlier name-prompt detections restricted to the 80 classes (34.82 against 34.82 on tune; 32.10 against 32.11 on test). The lvis-api agrees with the in-house evaluator to 0.005 AP.
 
 Larger vocabularies lowered AP on the same 80 classes: $-1.53$ AP at 1,203 prompts on tune and $-3.11$ on test. The intervals exclude 0 and lie outside the pre-registered $[-0.5,+0.5]$ band, so the null rule did not trigger, and the expected decline at 1,203 prompts in $[-4,-1]$ AP was met on both splits. The decline is not shown to be monotone: on tune the 160 and 320 intervals include 0, so the formal monotone-scaling claim is not met. The draw of added classes matters at single steps (STD $\mathrm{AP}_E$ spans up to 0.7 AP over the three draws at 160 prompts on tune and 0.9 AP at 320 on test), so the expected draw spread below 0.5 AP was not met.
 
@@ -387,7 +387,7 @@ Larger vocabularies lowered AP on the same 80 classes: $-1.53$ AP at 1,203 promp
 
 *Why a simulation.* The TFLite pipeline above has no recipe for OWLv2 (a ViT with 3,600 tokens at 960 px) and no route for MSE or entropy ranges. We therefore ran a simulated W8A8 quantiser in PyTorch on an L4 GPU for both detectors. Weights are int8 per channel. Activations are int8 per tensor at the input of every convolution (YOLO-World, plus the six head outputs) or every linear layer and the patch convolution (OWLv2). Heads, attention matmuls and elementwise operations stay float. The calibration draws are those of Section 5.1 (10 draws at 8 and 128 images, 5 at 32), and all estimators share each draw. AP is the official LVIS AP with 1,203 prompts and 300 detections on the first 500 (YOLO-World) or 250 (OWLv2) minival images, so the intervals below cover draws only (Table S18). Two further range estimators are added to Section 5.1: MSE (the clip pair that minimises rounding plus clipping error on a pooled histogram) and entropy/KL (TensorRT style). The study was pre-registered with one amendment before the main run. A first KL implementation had collapsed in a pilot, so we replaced it by the standard form, and we cut the evaluation sets to fit the budget. Nothing here simulates integer accumulation, so these AP values are not comparable with Table 3.
 
-**Table S18.** Simulated W8A8 AP over calibration draws: mean, SD and worst single draw (10 draws at 8 and 128 images, 5 at 32; "--": not run). FP32 reference through the same code: 30.93 AP (YOLO-World S, 500 images) and 56.87 AP (OWLv2, 250 images).
+**Table S18.** Simulated W8A8 AP over calibration draws: mean, SD and worst single draw (10 draws at 8 and 128 images, 5 at 32; "–": not run). FP32 reference through the same code: 30.93 AP (YOLO-World S, 500 images) and 56.87 AP (OWLv2, 250 images).
 
 | Detector, eval | $n$ | Statistic | min/max | MER | EMA | p99.9 | MSE | KL |
 |---|---|---|---|---|---|---|---|---|
@@ -400,15 +400,15 @@ Larger vocabularies lowered AP on the same 80 classes: $-1.53$ AP at 1,203 promp
 |  | 128 | mean | 30.71 | 30.92 | 30.97 | 29.46 | 30.95 | 0.14 |
 |  |  | SD | 0.25 | 0.14 | 0.14 | 0.14 | 0.26 | 0.21 |
 |  |  | worst | 30.33 | 30.70 | 30.70 | 29.21 | 30.67 | 0.00 |
-| OWLv2 B/16, 250 imgs | 8 | mean | 48.58 | 49.08 | -- | -- | 44.74 | 36.90 |
-|  |  | SD | 0.35 | 0.30 | -- | -- | 0.89 | 1.37 |
-|  |  | worst | 47.92 | 48.52 | -- | -- | 43.22 | 33.83 |
-|  | 32 | mean | 48.06 | 49.08 | -- | -- | 44.44 | 37.94 |
-|  |  | SD | 0.19 | 0.35 | -- | -- | 0.73 | 0.88 |
-|  |  | worst | 47.90 | 48.72 | -- | -- | 43.83 | 37.17 |
-|  | 128 | mean | 47.75 | 48.96 | -- | -- | 44.75 | 38.54 |
-|  |  | SD | 0.39 | 0.35 | -- | -- | 0.60 | 0.99 |
-|  |  | worst | 47.05 | 48.21 | -- | -- | 43.62 | 37.11 |
+| OWLv2 B/16, 250 imgs | 8 | mean | 48.58 | 49.08 | – | – | 44.74 | 36.90 |
+|  |  | SD | 0.35 | 0.30 | – | – | 0.89 | 1.37 |
+|  |  | worst | 47.92 | 48.52 | – | – | 43.22 | 33.83 |
+|  | 32 | mean | 48.06 | 49.08 | – | – | 44.44 | 37.94 |
+|  |  | SD | 0.19 | 0.35 | – | – | 0.73 | 0.88 |
+|  |  | worst | 47.90 | 48.72 | – | – | 43.83 | 37.17 |
+|  | 128 | mean | 47.75 | 48.96 | – | – | 44.75 | 38.54 |
+|  |  | SD | 0.39 | 0.35 | – | – | 0.60 | 0.99 |
+|  |  | worst | 47.05 | 48.21 | – | – | 43.62 | 37.11 |
 
 *YOLO-World S: the TFLite effect is not reproduced.* For the five draws whose TFLite min/max AP is stored per draw (seeds 5 to 9, $n{=}128$), simulated and TFLite AP have a Spearman correlation of 0.70. But the size of the effect is lost: simulated AP lies between 30.47 and 31.22, and TFLite AP between 21.83 and 27.21. There is no size trend either: 8 minus 128 images is $0.06$ AP (95% CI $[-0.12,0.25]$).
 
@@ -429,6 +429,21 @@ The simulation quantises convolution and linear inputs and leaves attention prod
 **The benchmark script (Section 3)**
 
 The benchmark script drives the TFLite `benchmark_model` binary over adb for the delegates `cpu` (XNNPACK), `cpu_fp16` (XNNPACK with FP16 arithmetic forced), `gpu` and `nnapi`. It repeats each run with a pause and writes one JSON file with a device card. A failing delegate is recorded with its error lines. Export, operator-list and analysis scripts accompany it. The released code includes a trace from the numbers in this paper to their result files. Two sets of intervals cannot be recomputed from the release, because the detections behind them were not kept in it: the gate intervals of Supplement A and those of the YOLO-World vocabulary study.
+
+**Boxes at a fixed score (Section 5.12).**
+
+**Table S19.** YOLO-World S at a fixed and at a matched threshold, median (minimum to maximum) over ten draws. Boxes: ratio to FP32. P and R: precision and recall in percent. FP32 has P 83.4 and R 15.8 at 0.25.
+
+| Images | Ranges | Boxes at 0.25 | P at 0.25 | R at 0.25 | Matched threshold | P, matched | R, matched |
+|---|---|---|---|---|---|---|---|
+| 8 | min/max | 1.11 (0.89 to 1.51) | 82.0 (79.7 to 83.5) | 14.8 (13.3 to 17.0) | 0.26 (0.24 to 0.31) | 83.2 (82.4 to 85.1) | 14.0 (13.2 to 14.4) |
+| 8 | MER | 0.94 (0.54 to 1.22) | 84.0 (81.8 to 87.7) | 14.0 (9.8 to 15.8) | 0.24 (0.19 to 0.28) | 83.1 (81.4 to 83.5) | 14.3 (13.7 to 15.2) |
+| 8 | 99.99th percentile | 0.59 (0.50 to 0.89) | 85.8 (83.6 to 87.2) | 11.2 (10.0 to 13.8) | 0.20 (0.18 to 0.24) | 81.1 (80.2 to 82.8) | 14.8 (14.7 to 15.0) |
+| 128 | min/max | 4.49 (3.14 to 10.28) | 67.0 (52.5 to 71.8) | 20.1 (18.6 to 22.2) | 0.57 (0.47 to 0.86) | 82.7 (73.6 to 84.5) | 9.1 (4.1 to 9.9) |
+| 128 | MER | 1.02 (0.72 to 1.37) | 83.1 (80.2 to 85.9) | 14.8 (12.6 to 16.8) | 0.25 (0.21 to 0.29) | 83.2 (82.6 to 83.6) | 14.5 (13.9 to 15.0) |
+| 128 | 99.99th percentile | 0.57 (0.47 to 0.65) | 86.0 (85.2 to 87.2) | 10.8 (9.4 to 11.6) | 0.19 (0.18 to 0.21) | 81.3 (80.5 to 81.9) | 14.7 (14.6 to 14.9) |
+
+The disagreement test of Section 5.12 had three rules, written before the run: a rank correlation with AP loss of at least 0.7 over the 60 files (0.66 found), the two worst draws ranked last in at least 95% of 1,000 random sets of 100 images (100% found), and at most half the AP loss of a random draw when the draw that disagrees least is taken (0.42 AP found, 0.41 allowed). The plan is docs/phases/p1-label-free-draw-choice.md.
 
 ## References
 

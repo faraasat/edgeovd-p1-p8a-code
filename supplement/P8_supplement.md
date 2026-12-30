@@ -32,7 +32,7 @@ Section, table and figure numbers without an S refer to the paper. The reference
 
 Three rows are partly retrospective. The protocol of C5 cites a ratio already visible in the committed files and was written 55 seconds before the results commit. For C1 the protocol and the results are one commit. For C8 the decision rule predates the analysis, but the latency medians it used had been recorded earlier.
 
-The repeats on the larger set have their own protocols. The plan of Section 5 is described there. The prompt repeats of Section 5.3 follow p8a-remaining-rows-prereg.md, and the second round of Section 6.3 follows p8a-prompt-size-prereg.md, both of 26 December 2026 and committed before their runs. The check by a second model (Section 5.4) follows p8a-verifier-prereg.md, and the prompts written by a language model (Table 9) follow p8a-llm-prompts-prereg.md, of the same day. That protocol discards a run if the plain-name AP is more than 0.05 from the stored value. A first run on one L4 GPU missed this for OWLv2 by 0.003 (28.583 against 28.636) and passed for YOLO-World. We kept the limit and repeated the whole test on two T4 GPUs, the hardware of the stored values. There both controls matched exactly, and Table 9 reports that run. No AP difference between the two runs' contrasts exceeds 0.07, and all verdicts agree.
+The repeats on the larger set have their own protocols. The plan of Section 5 is described there. The prompt repeats of Section 5.3 follow p8a-remaining-rows-prereg.md, and the second round of Section 6.3 follows p8a-prompt-size-prereg.md, both of 26 December 2026 and committed before their runs. The check by a second model (Section 5.4) follows p8a-verifier-prereg.md, and the prompts written by a language model (Table 8) follow p8a-llm-prompts-prereg.md, of the same day. That protocol discards a run if the plain-name AP is more than 0.05 from the stored value. A first run on one L4 GPU missed this for OWLv2 by 0.003 (28.583 against 28.636) and passed for YOLO-World. We kept the limit and repeated the whole test on two T4 GPUs, the hardware of the stored values. There both controls matched exactly, and Table 8 reports that run. No AP difference between the two runs' contrasts exceeds 0.07, and all verdicts agree.
 
 **Instructions to the language model (Section 5.3).** Qwen2.5-7B-Instruct answered one request per class and kind of text, with greedy decoding. The braces stand for the class name.
 
@@ -54,7 +54,7 @@ Fixed rules removed empty answers, repeats, synonyms of more than 5 words, featu
 
 **Spreading the checks over the classes (Section 5.4).** The plan (p8a-class-balanced-checks-prereg.md) was written on 30 December 2026, after all other results of the paper. The cut-off of a class is the score of its $m$-th highest box on the 2,000 images of tune2, with $m = 2{,}000K/1{,}203$. All boxes count towards the cost, whether LVIS scores them or not. At $K=10$ the gain over the ten most confident boxes is $+0.37$ [$+0.11$, $+0.63$] AP on YOLO-World and $+0.19$ [$-0.07$, $+0.46$] on OWLv2. The rule needed an interval above zero and half of the gain of 100 checks on both detectors.
 
-**Table S5.** Spread checks against the most confident boxes, confirm set, budget 1,000. Checks: real mean number per image. Intervals adjusted as in Table 10.
+**Table S5.** Spread checks against the most confident boxes, confirm set, budget 1,000. Checks: real mean number per image. Intervals adjusted as in Table 9.
 
 | Detector | Second model and choice | $K$ | Checks | Weight | dAP | dAP$_r$ |
 |---|---|---|---|---|---|---|
@@ -132,7 +132,7 @@ In C1 a transformer head tried afterwards reaches $+0.055$ [$-0.002$, $+0.124$] 
 |---|---|---|---|
 | C3 | Does group-aware distillation into a frozen-box student transfer more rare-class AP than plain distillation? | Plain distillation must beat the frozen student by $\ge+0.3$ AP on tuning. It was $-3.31$ [$-4.29$, $-2.45$] after a second attempt ($-10.55$ [$-11.92$, $-9.34$] in the first). | No claim about group weighting. The second attempt was designed after the first tuning result. |
 | C6 | Is INT8 damage per category concentrated in rare categories beyond instance count, box size and FP32 AP? | New kernels must reproduce the committed AP values at two decimals. One cell gave 22.94 AP against 22.95. | No category claim. A platform difference is the likely cause and was not tested. |
-| C7 | How many confident detections that LVIS does not score are correct? | AUROC of the verifier on true positives against labelled false positives must be $\ge0.85$; it was 0.707 [0.652, 0.760]. Disagreement between verifiers on 60 crops must be $\le30\%$; it was 21 of 60. | Nothing about the share correct. The count of unscored detections is a separate measurement (Table 11). |
+| C7 | How many confident detections that LVIS does not score are correct? | AUROC of the verifier on true positives against labelled false positives must be $\ge0.85$; it was 0.707 [0.652, 0.760]. Disagreement between verifiers on 60 crops must be $\le30\%$; it was 21 of 60. | Nothing about the share correct. The count of unscored detections is a separate measurement (Table 10). |
 
 Against the 22 verified-negative false positives alone, the verifier of C7 scores AUROC 0.930 [0.882, 0.970]. The rule used all labelled false positives, so the gate stands. Some of those labelled false positives may be correct objects that LVIS never labelled. In C3 and C6 the threshold was fixed without trying the gate on a small slice first, which would have shown the problem earlier.
 
@@ -140,7 +140,7 @@ Against the 22 verified-negative false positives alone, the verifier of C7 score
 
 A smaller set differs in two ways: fewer classes have ground truth in it, and each class is scored on fewer images. Table S4 separates the two. The class part is the full-set gain averaged over the classes present in the subset, minus the full-set gain over all classes. The image part is what remains, the change in gain for those same classes.
 
-**Table S4.** The extra budget gain of a smaller set over the 13,000 images, split into two parts (AP, mean over the 40 subsets of Table 13). Class: different classes have ground truth. Image: the same classes are scored on fewer images. Parts may not add up exactly because of rounding.
+**Table S4.** The extra budget gain of a smaller set over the 13,000 images, split into two parts (AP, mean over the 40 subsets of Table 12). Class: different classes have ground truth. Image: the same classes are scored on fewer images. Parts may not add up exactly because of rounding.
 
 | Images | YOLO-World, extra | Class | Image | Image, % | OWLv2, extra | Class | Image | Image, % |
 |---|---|---|---|---|---|---|---|---|
@@ -190,9 +190,57 @@ Set size accounts for about 70% of the gap between $+3.45$ on the first split an
 
 The last three columns suggested a reason. A decoding change moves nearly every affected class in the same direction, so its overall effect is close to the sum of the class effects. Within the classes that move that way, the mean effect grows on 1,000-image subsets. For the budget it goes from $+3.00$ to $+4.57$ AP on YOLO-World. A prompt change helps some classes and hurts others. The absolute class changes add up to three to four times the net effect, and those class-level changes barely depend on set size (for the photo prompt $-3.33$ and $-2.99$ AP for the classes that lose, $+2.83$ and $+2.82$ for those that gain).
 
-The second round also corrects what the first one seemed to show. All four prompt losses on YOLO-World are exaggerated, by a factor of 1.34 to 1.44, and none of the three second-round losses on OWLv2 is. A prompt effect can therefore look larger or smaller on a small set, and two mild changes on one detector were too few to tell. We read two regularities from Table 14 after the runs and offer them as hypotheses only. The ratio falls as gross/net rises (Spearman correlation $-0.91$ over the 14 contrasts, which share images and baselines). And relative to AP, all nine prompt effects are smaller on small sets (0.38 to 0.95), while four of the five decoding effects are larger (0.96 to 1.32). The YOLO-World prompt losses thus grow, but a little less than AP itself does.
+The second round also corrects what the first one seemed to show. All four prompt losses on YOLO-World are exaggerated, by a factor of 1.34 to 1.44, and none of the three second-round losses on OWLv2 is. A prompt effect can therefore look larger or smaller on a small set, and two mild changes on one detector were too few to tell. We read two regularities from Table 13 after the runs and offer them as hypotheses only. The ratio falls as gross/net rises (Spearman correlation $-0.91$ over the 14 contrasts, which share images and baselines). And relative to AP, all nine prompt effects are smaller on small sets (0.38 to 0.95), while four of the five decoding effects are larger (0.96 to 1.32). The YOLO-World prompt losses thus grow, but a little less than AP itself does.
 
 Picking the best setting on 1,000 images gave a different choice from the full set in 25% of subsets for YOLO-World and 2.5% for OWLv2, at a mean cost of about 0.02 AP, so the wrong choices were between near-ties.
+
+## F. Set size and what a small split can detect
+
+**Table S7.** Observed difference and the smallest difference the 1,000-image split would detect with about 80% power (Section 4.2). The power value uses the width of the measured interval and not the observed effect.
+
+| Contrast | Observed | Detectable |
+|---|---|---|
+| Budget 300 to 1,000, dAP (D1) | $+3.45$ | 0.89 |
+| Budget 300 to 1,000, dAP$_r$ (D1) | $+3.39$ | 10.07 |
+| NMS IoU 0.6, budget 100, dAP (D2) | $+0.33$ | 0.38 |
+| NMS IoU 0.6, budget 300, dAP (D2) | $+0.07$ | 0.20 |
+| Synonym prompts, dAP (P1) | $+0.07$ | 0.52 |
+| Synonym prompts, dAP$_r$ (P1) | $+1.56$ | 3.52 |
+| Softmax gate, budget 300, dAP (D6) | $-0.02$ | 0.31 |
+
+**Table S8.** AP of YOLO-World at budget 300 by set size: 40 random subsets of minival per size, without replacement. Mean and SD over subsets (Section 6.2).
+
+| Images | AP (SD) | AP$_r$ (SD) | Rare classes (mean, min) | Rare boxes (mean, min) |
+|---|---|---|---|---|
+| 250 | 34.37 (1.81) | 26.10 (15.23) | 4.85, 2 | 14.8, 2 |
+| 500 | 31.48 (1.35) | 24.92 (8.86) | 9.7, 5 | 27.1, 5 |
+| 1,000 | 28.70 (0.97) | 20.99 (7.33) | 17.0, 8 | 54.1, 17 |
+| 2,000 | 26.22 (0.66) | 20.70 (4.54) | 32.2, 23 | 112.1, 66 |
+| 4,809 (full) | 22.11 | 16.67 | 70 | 255 |
+
+**Table S9.** Direction and size of a change on random subsets of the 13,000 images (Section 6.3): mean over 40 subsets divided by the full-set value, and the share of subsets with the wrong sign. Written after the runs. The ratio is left out where the full-set value is below 0.3 AP. Budget rows and prompts as in Table 13, the other rows at budget 1,000.
+
+| Change | Full set | Ratio, 1,000 | Ratio, 4,000 | Ratio, 8,000 | Wrong sign (%), 500 | Wrong sign (%), 1,000 | Wrong sign (%), 4,000 |
+|---|---|---|---|---|---|---|---|
+| Budget 100 to 300, YOLO-World | $+2.40$ | 1.69 | 1.37 | 1.14 | 0 | 0 | 0 |
+| Budget 100 to 300, OWLv2 | $+2.84$ | 1.60 | 1.29 | 1.12 | 0 | 0 | 0 |
+| Budget 300 to 1,000, YOLO-World | $+1.57$ | 1.84 | 1.41 | 1.14 | 0 | 0 | 0 |
+| Budget 300 to 1,000, OWLv2 | $+1.83$ | 1.71 | 1.28 | 1.09 | 0 | 0 | 0 |
+| Class-agnostic NMS, YOLO-World | $-11.66$ | 1.47 | 1.25 | 1.10 | 0 | 0 | 0 |
+| Class-agnostic NMS, OWLv2 | $-11.45$ | 1.38 | 1.22 | 1.09 | 0 | 0 | 0 |
+| Threshold 0.05, YOLO-World | $-1.85$ | 1.87 | 1.41 | 1.13 | 0 | 0 | 0 |
+| "a photo of", OWLv2 | $-0.86$ | 0.65 | 0.86 | 1.02 | 27.5 | 7.5 | 0 |
+| Synonym mean, OWLv2 | $+0.61$ | 0.54 | 0.65 | 0.82 | 12.5 | 12.5 | 5 |
+| NMS IoU 0.8, YOLO-World | $-0.40$ | 1.18 | 1.22 | 1.07 | 0 | 0 | 0 |
+| NMS IoU 0.5, OWLv2 | $-0.20$ | - | - | - | 12.5 | 2.5 | 0 |
+| NMS IoU 0.6, YOLO-World | $+0.11$ | - | - | - | 10 | 5 | 0 |
+| NMS IoU 0.8, OWLv2 | $-0.08$ | - | - | - | 50 | 32.5 | 5 |
+| NMS IoU 0.5, YOLO-World | $+0.06$ | - | - | - | 37.5 | 25 | 7.5 |
+| NMS IoU 0.6, OWLv2 | $-0.02$ | - | - | - | 27.5 | 17.5 | 25 |
+
+The subsets of 8,000 images share many images with each other and with the full set, and the full set of 13,000 is itself finite, so the ratios are lower bounds if the effect keeps shrinking.
+
+**Minival against the confirm set (Section 6.2).** The plan (p8a-minival-gap-plan.md) was written on 30 December 2026. It asked for two things of YOLO-World at budget 300: that the subsets explain at least two thirds of the gap (87% found), and that the minival AP lies inside their range (22.11 in 20.72 to 22.70). Minival images come from COCO val2017 and the confirm images from COCO train2017, so a small difference in content may remain.
 
 ## References
 
