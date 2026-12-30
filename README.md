@@ -25,6 +25,7 @@ Manuscripts are not in this repository. Author: Farasat Ali, independent researc
 | `notebooks/kaggle/p8a_llm` | prompts written by a language model against plain, swapped and random text; raw answers, cleaned texts and driver |
 | `notebooks/kaggle/p8a_timing` | time per image of the detectors, the larger budget and the box checks on one GPU; needs `experiments/p8a/capture.py` in the same folder, run by `experiments/p8a/cloud/job.py`; result in `results/p8a/timing_l4.json` |
 | `experiments/p1_phone/label_free.py` | agreement of two builds on unlabelled images |
+| `experiments/p1_label_free` | the 60 INT8 files at a fixed score (`box_counts.py`), with a threshold matched to the float model (`match_cut.py`), and the choice of a calibration draw without labels (`choose.py`, two of its three rules missed); plan in `docs/phases/p1-label-free-draw-choice.md`, results in `results/p1_label_free` |
 | `notebooks/kaggle/p1_scene_words` | short prompt lists per scene from two language models, against frequency and random lists |
 | `docs/phases/` | study plans written before the runs, with amendments and results |
 | `supplement/` | the written supplements of the three papers and their figures |
