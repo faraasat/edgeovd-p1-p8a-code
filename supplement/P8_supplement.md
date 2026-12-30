@@ -52,6 +52,31 @@ Fixed rules removed empty answers, repeats, synonyms of more than 5 words, featu
 | OWLv2 | CLIP | 0.25 | 0.25 | 0.25 |
 | OWLv2 | SigLIP | 0.25 | 0.25 | 0.25 |
 
+**Spreading the checks over the classes (Section 5.4).** The plan (p8a-class-balanced-checks-prereg.md) was written on 30 December 2026, after all other results of the paper. The cut-off of a class is the score of its $m$-th highest box on the 2,000 images of tune2, with $m = 2{,}000K/1{,}203$. All boxes count towards the cost, whether LVIS scores them or not. At $K=10$ the gain over the ten most confident boxes is $+0.37$ [$+0.11$, $+0.63$] AP on YOLO-World and $+0.19$ [$-0.07$, $+0.46$] on OWLv2. The rule needed an interval above zero and half of the gain of 100 checks on both detectors.
+
+**Table S5.** Spread checks against the most confident boxes, confirm set, budget 1,000. Checks: real mean number per image. Intervals adjusted as in Table 10.
+
+| Detector | Second model and choice | $K$ | Checks | Weight | dAP | dAP$_r$ |
+|---|---|---|---|---|---|---|
+| YOLO-World | SigLIP, most confident | 10 | 10.0 | 0.25 | $+0.25$ [$+0.09$, $+0.40$] | $+0.11$ [$-0.96$, $+1.19$] |
+| YOLO-World | SigLIP, most confident | 100 | 100.0 | 1 | $+2.18$ [$+1.75$, $+2.61$] | $+3.87$ [$+1.23$, $+6.50$] |
+| YOLO-World | SigLIP, spread | 5 | 4.9 | 1 | $+0.35$ [$+0.10$, $+0.61$] | $+0.64$ [$-0.52$, $+1.81$] |
+| YOLO-World | SigLIP, spread | 10 | 10.5 | 0.5 | $+0.61$ [$+0.35$, $+0.87$] | $+1.06$ [$-0.30$, $+2.42$] |
+| YOLO-World | SigLIP, spread | 20 | 20.4 | 0.5 | $+0.99$ [$+0.70$, $+1.27$] | $+1.18$ [$-0.45$, $+2.80$] |
+| YOLO-World | SigLIP, spread | 50 | 51.4 | 0.5 | $+2.04$ [$+1.62$, $+2.46$] | $+3.17$ [$+0.82$, $+5.52$] |
+| YOLO-World | CLIP, most confident | 10 | 10.0 | 0.25 | $+0.17$ [$+0.02$, $+0.32$] | $0.00$ [$-0.95$, $+0.94$] |
+| YOLO-World | CLIP, most confident | 100 | 100.0 | 0.5 | $+1.12$ [$+0.80$, $+1.44$] | $+1.39$ [$-0.35$, $+3.12$] |
+| YOLO-World | CLIP, spread | 10 | 10.5 | 0.5 | $+0.43$ [$+0.22$, $+0.65$] | $+0.70$ [$-0.29$, $+1.69$] |
+| OWLv2 | SigLIP, most confident | 10 | 10.0 | 0.25 | $+0.28$ [$+0.04$, $+0.52$] | $+0.71$ [$-0.35$, $+1.77$] |
+| OWLv2 | SigLIP, most confident | 100 | 100.0 | 0.25 | $+1.01$ [$+0.67$, $+1.34$] | $+2.12$ [$+0.17$, $+4.07$] |
+| OWLv2 | SigLIP, spread | 5 | 5.0 | 0.25 | $+0.30$ [$+0.07$, $+0.54$] | $+0.59$ [$-0.42$, $+1.59$] |
+| OWLv2 | SigLIP, spread | 10 | 10.5 | 0.25 | $+0.47$ [$+0.19$, $+0.75$] | $+0.65$ [$-0.75$, $+2.06$] |
+| OWLv2 | SigLIP, spread | 20 | 20.2 | 0.25 | $+0.79$ [$+0.46$, $+1.12$] | $+1.91$ [$+0.18$, $+3.64$] |
+| OWLv2 | SigLIP, spread | 50 | 50.8 | 0.25 | $+1.19$ [$+0.84$, $+1.54$] | $+2.58$ [$+0.56$, $+4.61$] |
+| OWLv2 | CLIP, most confident | 10 | 10.0 | 0.25 | $+0.03$ [$-0.16$, $+0.23$] | $+0.47$ [$-0.18$, $+1.12$] |
+| OWLv2 | CLIP, most confident | 100 | 100.0 | 0.25 | $+0.42$ [$+0.11$, $+0.73$] | $+1.53$ [$+0.15$, $+2.90$] |
+| OWLv2 | CLIP, spread | 10 | 10.5 | 0 | $0.00$ [$0.00$, $0.00$] | $0.00$ [$0.00$, $0.00$] |
+
 **Image processing of OWLv2 (Section 5).** On the first 200 confirm images we also ran the library's own image processor in FP32. It scores 43.55 AP against 42.89 for our pipeline, and 82% of its boxes with a score of at least 0.1 have a partner of the same class at IoU 0.9 in ours. This gap of 0.66 AP is above the 0.5 we had set as the level to report.
 
 **Time of the two winning changes (Section 5.4).** One NVIDIA L4, one image at a time, 100 confirm images after 10 for warm-up, images already in memory, median in ms with the 95th percentile in brackets. The check of 1,000 boxes ran on every third image (33 images). YOLO-World runs in FP32, OWLv2 in FP16 and the second models in FP32, with crops prepared one by one on the GPU and scored in batches of up to 256. The plan (p8a-timing-plan.md) was written before the run. It was first meant for a Tesla T4 with 200 images and three passes, and was moved and reduced before any run.
@@ -128,6 +153,24 @@ A smaller set differs in two ways: fewer classes have ground truth in it, and ea
 The change is largest for classes with few labelled images. At 1,000 images the rare classes present gain 4.87 AP for YOLO-World, against 1.25 for the same classes on all 13,000. Common classes gain 4.25 against 1.73, and frequent classes 2.30 against 1.80. OWLv2 shows the same order (4.37 against 1.29, 3.86 against 1.75, and 2.79 against 2.21). One likely reason is that AP counts a class only when the set has a box for it. A seldom-seen class then enters a small set with more positive images, relative to its negative ones, than it has in the full set. How much of the effect this explains is an open question.
 
 The 2,000 images of tune2 are not among the 13,000. They give $+2.85$ AP for YOLO-World and $+2.88$ for OWLv2, inside the range of the subsets of that size. Averaging only over classes with at least 10 images in the subset brought the bias down to the limits we had set, but it keeps 155 of 534 classes and no rare or common ones, so we do not recommend it for LVIS.
+
+**A correction for set size (Section 6.2).** The plan (p8a-gain-correction-prereg.md) was written on 30 December 2026. Take a correct box in a sample of $n$ images, with $t$ correct and $f$ wrong boxes of its class ranked above it. In a set of $N$ images we expect $t(N-1)/(n-1)$ and $f(N-1)/(n-1)$. The precision at the box is computed from these numbers and averaged over all labelled boxes of the class. Of four variants this one had the lowest error on 40 subsets of 500 from the 4,000 images outside the confirm set (3.5% against 26.3% without correction), and it was fixed before the confirm set was read. For comparison, Halves measures the gain on the sample and on ten random halves of it and continues the line in $\log n$.
+
+**Table S6.** Correcting the gain of 1,000 images to 13,000: mean over 40 subsets, with the root mean square error of a single subset in brackets. Prompt rows at budget 300.
+
+| Change | Full set | Uncorrected | Corrected | Halves |
+|---|---|---|---|---|
+| Budget 100 to 300, YOLO-World | $+2.40$ | $+4.15$ (1.82) | $+3.44$ (1.14) | $+3.24$ (1.42) |
+| Budget 100 to 300, OWLv2 | $+2.84$ | $+4.46$ (1.66) | $+3.72$ (0.94) | $+3.29$ (0.95) |
+| Class-agnostic NMS, YOLO-World | $-11.66$ | $-17.21$ (5.61) | $-15.10$ (3.55) | $-15.52$ (4.39) |
+| Class-agnostic NMS, OWLv2 | $-11.45$ | $-15.73$ (4.34) | $-13.78$ (2.43) | $-14.01$ (3.17) |
+| Threshold 0.05, YOLO-World | $-1.85$ | $-3.46$ (1.64) | $-2.65$ (0.85) | $-2.28$ (0.94) |
+| "a photo of", OWLv2 | $-0.86$ | $-0.40$ (0.59) | $-0.56$ (0.56) | $-0.67$ (1.01) |
+| Synonym mean, OWLv2 | $+0.61$ | $+0.34$ (0.41) | $+0.39$ (0.42) | $+0.50$ (0.86) |
+| Budget 300 to 1,000, YOLO-World | $+1.57$ | $+2.82$ (1.28) | $+2.10$ (0.60) | $+1.86$ (0.86) |
+| Budget 300 to 1,000, OWLv2 | $+1.83$ | $+3.12$ (1.34) | $+2.51$ (0.76) | $+2.01$ (0.89) |
+
+The median error is 57% uncorrected, 35% corrected and 22% for Halves, which is closer on average but has the larger error for a single sample in all nine rows. With 500 images the correction takes the median error from 72% to 47%, and with 2,000 from 45% to 27%. A likely reason for what remains is that a small set often holds no wrong box above a correct one, and scaling zero gives zero. We have not tested this.
 
 ## E. Further detail on Sections 4.1, 6.2 and 6.3
 

@@ -1,5 +1,5 @@
 """Where the numbers of P8 come from. python3 papers/P8-dmlr/trace.py PAPER.md SUPPLEMENT.md [OUT.md]
-Tables 8, 9, 10 and 14 are checked cell by cell. Every number of the other tables is looked up in the result files of that table. Rows of the older value list are kept when their printed value still occurs in the paper."""
+Tables 8, 9, 10, 14, S5 and S6 are checked cell by cell. Every number of the other tables is looked up in the result files of that table. Rows of the older value list are kept when their printed value still occurs in the paper."""
 import json, math, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parents[2]; t = "\n\n".join(pathlib.Path(a).read_text() for a in sys.argv[1:3]).replace("$", ""); P = "results/p8a/"; L = "results/levers/"
 load = lambda f: json.loads((R / f).read_text()); bad = []; out = []
@@ -30,6 +30,13 @@ for r, k in zip(table(9), ("lsyn-name", "ldesc-name", "ldesc-lswap", "ldesc-lran
 for r, (m, k) in zip(table(10), (("yw", "clip"), ("yw", "siglip"), ("owl", "clip"), ("owl", "siglip"))):
     q = lambda K, a: ve["cells"][f"{m} {k} K{K}"][a]
     for c, v in zip(r[2:], ([q(100, "AP")[i] for i in (0, 3, 4)], [q(100, "APr")[i] for i in (0, 3, 4)], [q(10, "AP")[0]], [q(1000, "AP")[0]])): want(f"Table 10, {m}, {k}", c, v, P + f"verifier_large.json: cells/{m} {k}")
+cb, gc = {m: load(P + f"class_balanced_{m}.json") for m in ("yw", "owl")}, load(P + "gain_correction_confirm.json")["1000"]
+for r in table("S5"):
+    m = "yw" if "YOLO" in r[0] else "owl"; k = ("siglip" if "SigLIP" in r[1] else "clip") + (" top" if "confident" in r[1] else " balanced") + r[2]; v = cb[m][k]; w = f"Table S5, {m}, {k}"; f = P + f"class_balanced_{m}.json: {k}"
+    for c, x in zip(r[3:], ([v["checks_per_image"]], [v["w"]], v["AP"], v["APr"])): want(w, c, x, f)
+for r, k in zip(table("S6"), ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "budget300-1000_yw", "budget300-1000_owl")):
+    v = gc[k]; f = P + f"gain_correction_confirm.json: 1000/{k}"; want(f"Table S6, {r[0]}", r[1], [v["full"]], f)
+    for c, x in zip(r[2:], ("raw", "A0", "halves")): want(f"Table S6, {r[0]}, {x}", c, [v[x]["mean"], v[x]["rmse"]], f)
 def leaves(o, p=""):
     if isinstance(o, (dict, list)):
         for k, v in (o.items() if isinstance(o, dict) else enumerate(o)): yield from leaves(v, f"{p}/{k}")
@@ -58,6 +65,6 @@ print("cell checks", sum(o[3] in ("ok", "FAIL") for o in out), "failures", len(b
 if len(sys.argv) > 3:
     e = lambda s: str(s).replace("|", "\\|")
     d = ["# S2. Where the numbers come from", "", "Paper: What Survives a Second Detector? Twelve Tests of Training-Free Changes to Open-Vocabulary Detection. Files are in the public code repository. Made by `papers/P8-dmlr/trace.py`.", "",
-     f"Part A checks Tables 8, 9, 10 and 14 cell by cell against the result files ({sum(o[3] == 'ok' for o in out)} cells, {len(bad)} failures). Part B gives, for each number in the other data tables, one place in that table's result files that holds the same value after rounding; two entries can share a value. The one number not found that way, 1.70 in Table S4, is the sum of its class and image parts. Part C is the value list made when the twelve tests were first written up, cut to the {len(kept)} entries whose value still occurs in the paper. Its letters are the file labels of Supplement A.", ""]
-    for name, st in (("A. Tables 8, 9, 10 and 14, cell by cell", ("ok", "FAIL")), ("B. Other tables, looked up by value", ("found",))): d += ["## " + name, "", "| Place | Printed | Source | Status |", "|---|---|---|---|"] + [f"| {e(a)} | {e(b)} | {e(c)} | {s} |" for a, b, c, s in out if s in st] + [""]
+     f"Part A checks Tables 8, 9, 10, 14, S5 and S6 cell by cell against the result files ({sum(o[3] == 'ok' for o in out)} cells, {len(bad)} failures). Part B gives, for each number in the other data tables, one place in that table's result files that holds the same value after rounding; two entries can share a value. The one number not found that way, 1.70 in Table S4, is the sum of its class and image parts. Part C is the value list made when the twelve tests were first written up, cut to the {len(kept)} entries whose value still occurs in the paper. Its letters are the file labels of Supplement A.", ""]
+    for name, st in (("A. Tables 8, 9, 10, 14, S5 and S6, cell by cell", ("ok", "FAIL")), ("B. Other tables, looked up by value", ("found",))): d += ["## " + name, "", "| Place | Printed | Source | Status |", "|---|---|---|---|"] + [f"| {e(a)} | {e(b)} | {e(c)} | {s} |" for a, b, c, s in out if s in st] + [""]
     d += ["## C. Value list of the twelve tests", "", "| Id | Claim | File | Key or rule | Printed |", "|---|---|---|---|---|"] + ["| " + " | ".join(c[:5]) + " |" for c in kept]; pathlib.Path(sys.argv[3]).write_text("\n".join(d) + "\n")

@@ -20,6 +20,8 @@ Manuscripts are not in this repository. Author: Farasat Ali, independent researc
 | `notebooks/kaggle/owlvit_int8_pilot` | static INT8 conversion of OWL-ViT and RF-DETR (both failed) |
 | `experiments/p8a` | P8 capture of top-12000 candidate pools and evaluation; `set_size_gain.py` (budget gain by number of images), `small_set_test.py` (seven changes on 1,000-image subsets), `effect_shape.py` (direction of class effects), `selection_large.py` (rare-class offsets on 13,000 images), `figures_main.py` |
 | `experiments/p8a/verifier.py`, `experiments/p8a/cloud/` | CLIP and SigLIP check of the most confident boxes on both detectors; the one-GPU job that ran it |
+| `experiments/p8a/class_balanced.py` | the same number of box checks spread evenly over the class names; plan in `docs/phases/p8a-class-balanced-checks-prereg.md` |
+| `experiments/p8a/gain_correction.py` | a correction of a small-set gain to the full-set size, which failed its rules; plan in `docs/phases/p8a-gain-correction-prereg.md` |
 | `notebooks/kaggle/p8a_llm` | prompts written by a language model against plain, swapped and random text; raw answers, cleaned texts and driver |
 | `notebooks/kaggle/p8a_timing` | time per image of the detectors, the larger budget and the box checks on one GPU; needs `experiments/p8a/capture.py` in the same folder, run by `experiments/p8a/cloud/job.py`; result in `results/p8a/timing_l4.json` |
 | `experiments/p1_phone/label_free.py` | agreement of two builds on unlabelled images |
@@ -44,6 +46,7 @@ All commands run from the repository root with only the standard library.
 - `python3 papers/P1-jrtip/timing.py` rebuilds `results/p1_phone/timing_budget.json`. `trace_check.py` compares the tables with the stored results; it needs the manuscript text (`TRACE_MD`).
 
 **P8**
+- `python3 papers/P8-dmlr/trace.py PAPER.md supplement/P8_supplement.md` compares the tables with the result files; it needs the manuscript text.
 - `python3 papers/P8-null-A-edge-levers/verify_tokens.py` needs no manuscript: it re-derives all 161 printed values in `tokens.json` from `results/p8a/summary.json` (0 mismatches at release).
 - `assemble.py --check` and the full `trace_check.py` / `mutation_test.py` need the manuscript sources (`main_skeleton.tex`, `parts/`). The protocol documents it reads are in `docs/` (the pre-registrations and the protocols for the rows). The full trace also reads git history and result files of other analysis lines (`results/llmcv`, `results/mcp_audit`, `results/tooltail`), which are not included, so it cannot run from this repository alone. `number-trace.md` is the output of the last full run in the source repository.
 
