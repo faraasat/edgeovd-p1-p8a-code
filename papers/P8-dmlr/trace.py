@@ -1,6 +1,6 @@
 """Where the numbers of P8 come from. python3 papers/P8-dmlr/trace.py PAPER.md SUPPLEMENT.md [OUT.md]
-Tables 7, 8, 9, 11, 13, S5, S6 and S9 are checked cell by cell. Every number of the other tables is looked up in the result files of that table. Rows of the older value list are kept when their printed value still occurs in the paper."""
-import json, math, pathlib, re, sys
+Tables 7, 8, 9, 11, 13, S5, S6, S9 and S10 are checked cell by cell. Every number of the other tables is looked up in the result files of that table. Rows of the older value list are kept when their printed value still occurs in the paper."""
+import csv, json, math, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parents[2]; t = "\n\n".join(pathlib.Path(a).read_text() for a in sys.argv[1:3]).replace("$", ""); P = "results/p8a/"; L = "results/levers/"
 load = lambda f: json.loads((R / f).read_text()); bad = []; out = []
 def dec(s): return len(s.split(".")[1]) if "." in s else 0
@@ -46,6 +46,17 @@ for r, k in zip(table("S9"), ("P1", "P2", "budget300-1000_yw", "budget300-1000_o
     for x, z in zip(r[2:5], ("1000", "4000", "8000")):
         if x != "-": want(f"Table S9, {k}, ratio {z}", x, [c["by_size"][z]["d"] / c["full_d"]], f)
     for x, z in zip(r[5:], ("500", "1000", "4000")): want(f"Table S9, {k}, wrong sign {z}", x, [c["by_size"][z]["wrong_sign_pct"]], f)
+pp = load(P + "published_pairs.json"); prow = {r["detector"]: r for r in csv.DictReader(open(R / (P + "published_pairs.csv")))}; tab10 = table("S10")
+if sorted(r[0] for r in tab10) != sorted(prow): bad.append(("Table S10", "rows differ", []))
+for r in tab10:
+    a, b = float(prow[r[0]]["minival"]), float(prow[r[0]]["val"])
+    for c, x in zip(r[1:4], (a, b, a - b)): want(f"Table S10, {r[0]}", c, [x], P + "published_pairs.csv")
+lo, hi = pp["slope_ci_family"]; B = pp["bins"]; o = pp["own_owl_minus_yw"]["300"]
+for name, txt in (("gap range", f"by {pp['gap_mean']:.1f} AP on average"), ("slope", f"{pp['slope_val_on_minival']:.2f} (95% interval {lo:.2f} to {hi:.2f}, resampling the {len(pp['families'])} model families)"),
+                  ("order", f"{B['0-1']['reversed']} of the {B['0-1']['n']} pairs up to 1 AP apart on minival, {B['1-2']['reversed']} of {B['1-2']['n']} between 1 and 2 AP, {B['2-4']['reversed']} of {B['2-4']['n']} between 2 and 4 AP, and none of the {B['4-100']['n']} pairs"),
+                  ("own detectors", f"by {o['subset']:.2f} AP on the subsets of 4,809 images and by {o['full']:.2f} on all 13,000"), ("range", f"{pp['gap_min']:.1f} to {pp['gap_max']:.1f} AP higher")):
+    good = txt in t and (name != "order" or B["4-100"]["reversed"] == 0); out.append((f"Section 6.2, {name}", txt, P + "published_pairs.json", "ok" if good else "FAIL"))
+    if not good: bad.append((name, txt, []))
 def leaves(o, p=""):
     if isinstance(o, (dict, list)):
         for k, v in (o.items() if isinstance(o, dict) else enumerate(o)): yield from leaves(v, f"{p}/{k}")
@@ -74,6 +85,6 @@ print("cell checks", sum(o[3] in ("ok", "FAIL") for o in out), "failures", len(b
 if len(sys.argv) > 3:
     e = lambda s: str(s).replace("|", "\\|")
     d = ["# S2. Where the numbers come from", "", "Paper: What Survives a Second Detector? Twelve Tests of Training-Free Changes to Open-Vocabulary Detection. Files are in the public code repository. Made by `papers/P8-dmlr/trace.py`.", "",
-     f"Part A checks Tables 7, 8, 9, 11, 13, S5, S6 and S9 cell by cell against the result files ({sum(o[3] == 'ok' for o in out)} cells, {len(bad)} failures). Part B gives, for each number in the other data tables, one place in that table's result files that holds the same value after rounding; two entries can share a value. The one number not found that way, 1.70 in Table S4, is the sum of its class and image parts. Part C is the value list made when the twelve tests were first written up, cut to the {len(kept)} entries whose value still occurs in the paper. Its letters are the file labels of Supplement A.", ""]
-    for name, st in (("A. Tables 7, 8, 9, 11, 13, S5, S6 and S9, cell by cell", ("ok", "FAIL")), ("B. Other tables, looked up by value", ("found",))): d += ["## " + name, "", "| Place | Printed | Source | Status |", "|---|---|---|---|"] + [f"| {e(a)} | {e(b)} | {e(c)} | {s} |" for a, b, c, s in out if s in st] + [""]
+     f"Part A checks Tables 7, 8, 9, 11, 13, S5, S6, S9 and S10 cell by cell against the result files ({sum(o[3] == 'ok' for o in out)} cells, {len(bad)} failures). Part B gives, for each number in the other data tables, one place in that table's result files that holds the same value after rounding; two entries can share a value. The one number not found that way, 1.70 in Table S4, is the sum of its class and image parts. Part C is the value list made when the twelve tests were first written up, cut to the {len(kept)} entries whose value still occurs in the paper. Its letters are the file labels of Supplement A.", ""]
+    for name, st in (("A. Tables 7, 8, 9, 11, 13, S5, S6, S9 and S10, cell by cell", ("ok", "FAIL")), ("B. Other tables, looked up by value", ("found",))): d += ["## " + name, "", "| Place | Printed | Source | Status |", "|---|---|---|---|"] + [f"| {e(a)} | {e(b)} | {e(c)} | {s} |" for a, b, c, s in out if s in st] + [""]
     d += ["## C. Value list of the twelve tests", "", "| Id | Claim | File | Key or rule | Printed |", "|---|---|---|---|---|"] + ["| " + " | ".join(c[:5]) + " |" for c in kept]; pathlib.Path(sys.argv[3]).write_text("\n".join(d) + "\n")

@@ -1,0 +1,31 @@
+detector,backbone,minival,val,source,note
+GLIP-T,Swin-T,26.0,17.2,arXiv:2112.03857,own paper
+GLIP-L,Swin-L,37.3,26.9,arXiv:2112.03857,own paper
+Grounding DINO-T,Swin-T,28.8,20.1,mmdetection mm_grounding_dino README,re-evaluated by MM-Grounding-DINO authors
+DesCo-GLIP-T,Swin-T,34.6,26.2,LLMDet CVPR 2025 Table 2,secondary source
+DetCLIP-T,Swin-T,35.9,28.4,arXiv:2304.04514,values given by the DetCLIPv2 paper
+DetCLIP-L,Swin-L,38.6,31.2,arXiv:2304.04514,values given by the DetCLIPv2 paper; several later tables print 28.4 for val
+DetCLIPv2-T,Swin-T,40.4,32.8,arXiv:2304.04514,own paper
+DetCLIPv2-L,Swin-L,44.7,36.6,arXiv:2304.04514,own paper
+DetCLIPv3-T,Swin-T,47.0,38.9,doi:10.1109/CVPR52733.2024.02586,own paper
+DetCLIPv3-L,Swin-L,48.8,41.4,doi:10.1109/CVPR52733.2024.02586,own paper
+OWL-ST B/16,CLIP B/16,34.4,28.6,arXiv:2306.09683,own paper; fixed AP
+OWL-ST L/14,CLIP L/14,40.9,35.2,arXiv:2306.09683,own paper; fixed AP
+OV-DINO-T,Swin-T,40.1,32.9,arXiv:2407.07844,own paper
+T-Rex2-T text,Swin-T,42.8,34.8,arXiv:2403.14610,own paper
+T-Rex2-L text,Swin-L,54.9,45.8,arXiv:2411.14347,later paper of the same group
+MM-Grounding-DINO-T,Swin-T,41.4,31.9,mmdetection mm_grounding_dino README,own report; variant with most data
+MM-Grounding-DINO-B,Swin-B,44.5,34.9,LLMDet CVPR 2025 Table 2,secondary source
+MM-Grounding-DINO-L,Swin-L,36.8,29.1,LLMDet CVPR 2025 Table 2,secondary source
+LLMDet-T,Swin-T,44.7,34.9,LLMDet CVPR 2025 Table 2,own paper
+LLMDet-B,Swin-B,48.3,38.5,LLMDet CVPR 2025 Table 2,own paper
+LLMDet-L,Swin-L,51.1,42.0,LLMDet CVPR 2025 Table 2,own paper
+Grounding DINO 1.5 Edge,EfficientViT-L1,36.2,29.3,arXiv:2411.14347,later paper of the same group
+Grounding DINO 1.5 Pro,ViT-L,55.7,47.6,arXiv:2405.10300,own paper
+Grounding DINO 1.6 Edge,EfficientViT-L1,40.1,33.3,arXiv:2411.14347,later paper of the same group
+Grounding DINO 1.6 Pro,ViT-L,57.7,51.1,github.com/IDEA-Research/DINO-X-API,own report
+DINO-X Edge,not checked,48.3,42.0,arXiv:2411.14347,own paper
+DINO-X Pro,ViT-L,59.8,52.4,arXiv:2411.14347,own paper
+Dynamic-DINO,EfficientViT-L1,36.2,29.6,ICCV 2025 Table 1,own paper; 800 x 1333
+YOLO-World v2-S,YOLOv8-S,22.7,17.3,arXiv:2405.10300,run by the Grounding DINO 1.5 authors with the official code
+YOLO-World v2-L,YOLOv8-L,32.9,26.1,arXiv:2405.10300,run by the Grounding DINO 1.5 authors with the official code

@@ -242,6 +242,43 @@ The subsets of 8,000 images share many images with each other and with the full 
 
 **Minival against the confirm set (Section 6.2).** The plan (p8a-minival-gap-plan.md) was written on 30 December 2026. It asked for two things of YOLO-World at budget 300: that the subsets explain at least two thirds of the gap (87% found), and that the minival AP lies inside their range (22.11 in 20.72 to 22.70). Minival images come from COCO val2017 and the confirm images from COCO train2017, so a small difference in content may remain.
 
+**Table S10.** Published zero-shot AP on LVIS minival and on the full validation set (Section 6.2), sorted by minival AP. Most sources state that they report Fixed AP.
+
+| Detector | Minival | Full validation | Gap | Source of both values |
+|---|---|---|---|---|
+| DINO-X Pro | 59.8 | 52.4 | 7.4 | arXiv:2411.14347 |
+| Grounding DINO 1.6 Pro | 57.7 | 51.1 | 6.6 | DINO-X-API page (GitHub) |
+| Grounding DINO 1.5 Pro | 55.7 | 47.6 | 8.1 | arXiv:2405.10300 |
+| T-Rex2-L text | 54.9 | 45.8 | 9.1 | arXiv:2411.14347 |
+| LLMDet-L | 51.1 | 42.0 | 9.1 | LLMDet CVPR 2025 Table 2 |
+| DetCLIPv3-L | 48.8 | 41.4 | 7.4 | doi:10.1109/CVPR52733.2024.02586 |
+| LLMDet-B | 48.3 | 38.5 | 9.8 | LLMDet CVPR 2025 Table 2 |
+| DINO-X Edge | 48.3 | 42.0 | 6.3 | arXiv:2411.14347 |
+| DetCLIPv3-T | 47.0 | 38.9 | 8.1 | doi:10.1109/CVPR52733.2024.02586 |
+| DetCLIPv2-L | 44.7 | 36.6 | 8.1 | arXiv:2304.04514 |
+| LLMDet-T | 44.7 | 34.9 | 9.8 | LLMDet CVPR 2025 Table 2 |
+| MM-Grounding-DINO-B | 44.5 | 34.9 | 9.6 | LLMDet CVPR 2025 Table 2 |
+| T-Rex2-T text | 42.8 | 34.8 | 8.0 | arXiv:2403.14610 |
+| MM-Grounding-DINO-T | 41.4 | 31.9 | 9.5 | MM-Grounding-DINO page of mmdetection (GitHub) |
+| OWL-ST L/14 | 40.9 | 35.2 | 5.7 | arXiv:2306.09683 |
+| DetCLIPv2-T | 40.4 | 32.8 | 7.6 | arXiv:2304.04514 |
+| OV-DINO-T | 40.1 | 32.9 | 7.2 | arXiv:2407.07844 |
+| Grounding DINO 1.6 Edge | 40.1 | 33.3 | 6.8 | arXiv:2411.14347 |
+| DetCLIP-L | 38.6 | 31.2 | 7.4 | arXiv:2304.04514 |
+| GLIP-L | 37.3 | 26.9 | 10.4 | arXiv:2112.03857 |
+| MM-Grounding-DINO-L | 36.8 | 29.1 | 7.7 | LLMDet CVPR 2025 Table 2 |
+| Grounding DINO 1.5 Edge | 36.2 | 29.3 | 6.9 | arXiv:2411.14347 |
+| Dynamic-DINO | 36.2 | 29.6 | 6.6 | ICCV 2025 Table 1 |
+| DetCLIP-T | 35.9 | 28.4 | 7.5 | arXiv:2304.04514 |
+| DesCo-GLIP-T | 34.6 | 26.2 | 8.4 | LLMDet CVPR 2025 Table 2 |
+| OWL-ST B/16 | 34.4 | 28.6 | 5.8 | arXiv:2306.09683 |
+| YOLO-World v2-L | 32.9 | 26.1 | 6.8 | arXiv:2405.10300 |
+| Grounding DINO-T | 28.8 | 20.1 | 8.7 | MM-Grounding-DINO page of mmdetection (GitHub) |
+| GLIP-T | 26.0 | 17.2 | 8.8 | arXiv:2112.03857 |
+| YOLO-World v2-S | 22.7 | 17.3 | 5.4 | arXiv:2405.10300 |
+
+We took detectors that are prompted with class names, were not trained on LVIS or COCO boxes as far as their tables say, and have both values in one source. There is one row per released model, with the variant trained on the most data and the largest input. Visual prompts, ablations, reproductions and methods that wrap another detector of the list are left out. Visual prompts behave differently: T-Rex2 with a Swin-L backbone and visual prompts has 47.6 AP on minival and 45.3 on the full set, a gap of only 2.3. The rule was written after most of the values had been seen. We used the numbers of a detector's own authors where we found them. The rows for DesCo-GLIP-T, MM-Grounding-DINO-B and MM-Grounding-DINO-L come from the LLMDet paper, and those for Grounding DINO-T and YOLO-World from groups that ran the released code. Several later tables print 28.4 AP on the full set for DetCLIP-L, the value of DetCLIP-T. The DetCLIPv2 paper gives 31.2, which we use. With 28.4 the largest gap would still be GLIP-L's. The list, the script and the result are published_pairs.csv, published_pairs.py and published_pairs.json.
+
 ## References
 
 [1] Andrew Gelman, John Carlin. Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors. Perspectives on Psychological Science 9(6):641–651, 2014. doi:10.1177/1745691614551642
