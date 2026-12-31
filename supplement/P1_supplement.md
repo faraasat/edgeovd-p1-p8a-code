@@ -1,5 +1,7 @@
 # Supplement to EdgeOVD-Bench
 
+**Keywords:** open-vocabulary object detection; post-training quantisation; calibration data; delegate operators; engine releases; Android phones; study protocols
+
 Section, table and figure numbers without an S refer to the paper. The reference list at the end belongs to this supplement.
 
 ## A. Measurements outside the four findings

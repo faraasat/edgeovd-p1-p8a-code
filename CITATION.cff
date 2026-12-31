@@ -13,12 +13,12 @@ repository-code: "https://github.com/faraasat/edgeovd-p1-p8a-code"
 abstract: "Scripts, stored result summaries and number-trace checks behind two papers on edge open-vocabulary detection."
 references:
   - type: article
-    title: "EdgeOVD-Bench: Calibration Draws, Prompt Vocabulary and Delegate Coverage in Edge Open-Vocabulary Detection, with a Reporting Checklist"
+    title: "EdgeOVD-Bench: How Calibration Images, Prompt Lists and Delegates Change Open-Vocabulary Detection on Phones"
     authors:
       - family-names: Ali
         given-names: Farasat
   - type: article
-    title: "Small Test Sets Can Inflate Gains in Open-Vocabulary Detection: Training-Free Changes Tested on Two Detectors"
+    title: "Small Test Sets Can Inflate Gains in Open-Vocabulary Detection: Training-Free Changes Retested on 13,000 LVIS Images"
     authors:
       - family-names: Ali
         given-names: Farasat

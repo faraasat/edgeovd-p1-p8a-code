@@ -1,5 +1,7 @@
 # Supplement to Small Test Sets Can Inflate Gains in Open-Vocabulary Detection
 
+**Keywords:** open-vocabulary object detection; LVIS; study protocols; language-model prompts; box verification; replication
+
 Section, table and figure numbers without an S refer to the paper. The reference list at the end belongs to this supplement.
 
 ## A. Protocol status of each row

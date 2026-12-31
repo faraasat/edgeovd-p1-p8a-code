@@ -1,8 +1,10 @@
 # Online Resource 1
 
-**Article:** Open-Vocabulary Object Detection on a Phone Under a Time Budget: Prompt Count, Calibration Images and Processor Choice
+**Article:** Fast Builds Can Detect Nothing: Open-Vocabulary Object Detection on a Phone Under a Time Budget
 
 **Author:** Farasat Ali, Independent researcher
+
+**Keywords:** open-vocabulary object detection; post-training quantisation; calibration data; Android phones; inference latency; study protocols
 
 This file holds the protocols, the full tables and the studies without a clear outcome that the article refers to. "MER" is the mean of per-image extremes. TFLite is TensorFlow Lite. Section and table numbers with an S belong to this file.
 
