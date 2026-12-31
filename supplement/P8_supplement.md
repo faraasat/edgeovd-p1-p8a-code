@@ -1,4 +1,4 @@
-# Supplement to What Survives a Second Detector?
+# Supplement to Small Test Sets Can Inflate Gains in Open-Vocabulary Detection
 
 Section, table and figure numbers without an S refer to the paper. The reference list at the end belongs to this supplement.
 

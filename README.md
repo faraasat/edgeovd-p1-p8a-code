@@ -1,7 +1,7 @@
 # Code for two edge open-vocabulary detection papers
 
 - **P1, "EdgeOVD-Bench: Calibration Draws, Prompt Vocabulary and Delegate Coverage in Edge Open-Vocabulary Detection, with a Reporting Checklist"**: INT8 calibration-draw study for open-vocabulary detectors (simulated INT8, TFLite regeneration, phone runs, inference-engine releases). A shorter article for a real-time imaging journal, "Open-Vocabulary Object Detection on a Phone Under a Time Budget: Prompt Count, Calibration Images and Processor Choice", uses the same data; its files are in `papers/P1-jrtip/`.
-- **P8, "What Survives a Second Detector? Twelve Tests of Training-Free Changes to Open-Vocabulary Detection"**: tests of prompt, decoding and verification changes on YOLO-World, repeated on 13,000 images and on OWLv2 (LVIS). Folder and script names say `P8-null-A` or `p8a`, the working name.
+- **P8, "Small Test Sets Can Inflate Gains in Open-Vocabulary Detection: Training-Free Changes Tested on Two Detectors"**: tests of prompt, decoding and verification changes on YOLO-World, repeated on 13,000 images and on OWLv2 (LVIS). Folder and script names say `P8-null-A` or `p8a`, the working name.
 
 Manuscripts are not in this repository. Author: Farasat Ali, independent researcher.
 

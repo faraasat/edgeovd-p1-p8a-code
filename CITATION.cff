@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the associated papers."
-title: "Code for EdgeOVD-Bench and What Survives a Second Detector"
+title: "Code for EdgeOVD-Bench and Small Test Sets Can Inflate Gains in Open-Vocabulary Detection"
 doi: "10.5281/zenodo.25442287"
-version: "1.0.8"
+version: "1.0.9"
 type: software
 authors:
   - family-names: Ali
@@ -18,7 +18,7 @@ references:
       - family-names: Ali
         given-names: Farasat
   - type: article
-    title: "What Survives a Second Detector? Twelve Tests of Training-Free Changes to Open-Vocabulary Detection"
+    title: "Small Test Sets Can Inflate Gains in Open-Vocabulary Detection: Training-Free Changes Tested on Two Detectors"
     authors:
       - family-names: Ali
         given-names: Farasat
