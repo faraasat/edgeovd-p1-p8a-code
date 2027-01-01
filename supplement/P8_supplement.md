@@ -34,7 +34,7 @@ Section, table and figure numbers without an S refer to the paper. The reference
 
 Three rows are partly retrospective. The protocol of C5 cites a ratio already visible in the committed files and was written 55 seconds before the results commit. For C1 the protocol and the results are one commit. For C8 the decision rule predates the analysis, but the latency medians it used had been recorded earlier.
 
-The repeats on the larger set have their own protocols. The plan of Section 5 is described there. The prompt repeats of Section 5.3 follow p8a-remaining-rows-prereg.md, and the second round of Section 6.3 follows p8a-prompt-size-prereg.md, both of 26 December 2026 and committed before their runs. The check by a second model (Section 5.4) follows p8a-verifier-prereg.md, and the prompts written by a language model (Table 8) follow p8a-llm-prompts-prereg.md, of the same day. That protocol discards a run if the plain-name AP is more than 0.05 from the stored value. A first run on one L4 GPU missed this for OWLv2 by 0.003 (28.583 against 28.636) and passed for YOLO-World. We kept the limit and repeated the whole test on two T4 GPUs, the hardware of the stored values. There both controls matched exactly, and Table 8 reports that run. No AP difference between the two runs' contrasts exceeds 0.07, and all verdicts agree.
+The repeats on the larger set have their own protocols. The plan of Section 5 is described there. The prompt repeats of Section 5.3 follow p8a-remaining-rows-prereg.md, and the second round of Section 6.3 follows p8a-prompt-size-prereg.md, both of 26 December 2026 and committed before their runs. The four added detectors (Section 5.5) follow p8a-more-detectors-prereg.md, and the tuning test (Section 6.4) follows p8a-automatic-tuning-prereg.md, both of 31 December 2026 and committed before their runs. The check by a second model (Section 5.4) follows p8a-verifier-prereg.md, and the prompts written by a language model (Table 8) follow p8a-llm-prompts-prereg.md, of the same day. That protocol discards a run if the plain-name AP is more than 0.05 from the stored value. A first run on one L4 GPU missed this for OWLv2 by 0.003 (28.583 against 28.636) and passed for YOLO-World. We kept the limit and repeated the whole test on two T4 GPUs, the hardware of the stored values. There both controls matched exactly, and Table 8 reports that run. No AP difference between the two runs' contrasts exceeds 0.07, and all verdicts agree.
 
 **Instructions to the language model (Section 5.3).** Qwen2.5-7B-Instruct answered one request per class and kind of text, with greedy decoding. The braces stand for the class name.
 
@@ -134,7 +134,7 @@ In C1 a transformer head tried afterwards reaches $+0.055$ [$-0.002$, $+0.124$] 
 |---|---|---|---|
 | C3 | Does group-aware distillation into a frozen-box student transfer more rare-class AP than plain distillation? | Plain distillation must beat the frozen student by $\ge+0.3$ AP on tuning. It was $-3.31$ [$-4.29$, $-2.45$] after a second attempt ($-10.55$ [$-11.92$, $-9.34$] in the first). | No claim about group weighting. The second attempt was designed after the first tuning result. |
 | C6 | Is INT8 damage per category concentrated in rare categories beyond instance count, box size and FP32 AP? | New kernels must reproduce the committed AP values at two decimals. One cell gave 22.94 AP against 22.95. | No category claim. A platform difference is the likely cause and was not tested. |
-| C7 | How many confident detections that LVIS does not score are correct? | AUROC of the verifier on true positives against labelled false positives must be $\ge0.85$; it was 0.707 [0.652, 0.760]. Disagreement between verifiers on 60 crops must be $\le30\%$; it was 21 of 60. | Nothing about the share correct. The count of unscored detections is a separate measurement (Table 10). |
+| C7 | How many confident detections that LVIS does not score are correct? | AUROC of the verifier on true positives against labelled false positives must be $\ge0.85$; it was 0.707 [0.652, 0.760]. Disagreement between verifiers on 60 crops must be $\le30\%$; it was 21 of 60. | Nothing about the share correct. The count of unscored detections is a separate measurement (Table 11). |
 
 Against the 22 verified-negative false positives alone, the verifier of C7 scores AUROC 0.930 [0.882, 0.970]. The rule used all labelled false positives, so the gate stands. Some of those labelled false positives may be correct objects that LVIS never labelled. In C3 and C6 the threshold was fixed without trying the gate on a small slice first, which would have shown the problem earlier.
 
@@ -142,7 +142,7 @@ Against the 22 verified-negative false positives alone, the verifier of C7 score
 
 A smaller set differs in two ways: fewer classes have ground truth in it, and each class is scored on fewer images. Table S4 separates the two. The class part is the full-set gain averaged over the classes present in the subset, minus the full-set gain over all classes. The image part is what remains, the change in gain for those same classes.
 
-**Table S4.** The extra budget gain of a smaller set over the 13,000 images, split into two parts (AP, mean over the 40 subsets of Table 12). Class: different classes have ground truth. Image: the same classes are scored on fewer images. Parts may not add up exactly because of rounding.
+**Table S4.** The extra budget gain of a smaller set over the 13,000 images, split into two parts (AP, mean over the 40 subsets of Table 13). Class: different classes have ground truth. Image: the same classes are scored on fewer images. Parts may not add up exactly because of rounding.
 
 | Images | YOLO-World, extra | Class | Image | Image, % | OWLv2, extra | Class | Image | Image, % |
 |---|---|---|---|---|---|---|---|---|
@@ -192,7 +192,7 @@ Set size accounts for about 70% of the gap between $+3.45$ on the first split an
 
 The last three columns suggested a reason. A decoding change moves nearly every affected class in the same direction, so its overall effect is close to the sum of the class effects. Within the classes that move that way, the mean effect grows on 1,000-image subsets. For the budget it goes from $+3.00$ to $+4.57$ AP on YOLO-World. A prompt change helps some classes and hurts others. The absolute class changes add up to three to four times the net effect, and those class-level changes barely depend on set size (for the photo prompt $-3.33$ and $-2.99$ AP for the classes that lose, $+2.83$ and $+2.82$ for those that gain).
 
-The second round also corrects what the first one seemed to show. All four prompt losses on YOLO-World are exaggerated, by a factor of 1.34 to 1.44, and none of the three second-round losses on OWLv2 is. A prompt effect can therefore look larger or smaller on a small set, and two mild changes on one detector were too few to tell. We read two regularities from Table 13 after the runs and offer them as hypotheses only. The ratio falls as gross/net rises (Spearman correlation $-0.91$ over the 14 contrasts, which share images and baselines). And relative to AP, all nine prompt effects are smaller on small sets (0.38 to 0.95), while four of the five decoding effects are larger (0.96 to 1.32). The YOLO-World prompt losses thus grow, but a little less than AP itself does.
+The second round also corrects what the first one seemed to show. All four prompt losses on YOLO-World are exaggerated, by a factor of 1.34 to 1.44, and none of the three second-round losses on OWLv2 is. A prompt effect can therefore look larger or smaller on a small set, and two mild changes on one detector were too few to tell. We read two regularities from Table 14 after the runs and offer them as hypotheses only. The ratio falls as gross/net rises (Spearman correlation $-0.91$ over the 14 contrasts, which share images and baselines). And relative to AP, all nine prompt effects are smaller on small sets (0.38 to 0.95), while four of the five decoding effects are larger (0.96 to 1.32). The YOLO-World prompt losses thus grow, but a little less than AP itself does.
 
 Picking the best setting on 1,000 images gave a different choice from the full set in 25% of subsets for YOLO-World and 2.5% for OWLv2, at a mean cost of about 0.02 AP, so the wrong choices were between near-ties.
 
@@ -220,7 +220,7 @@ Picking the best setting on 1,000 images gave a different choice from the full s
 | 2,000 | 26.22 (0.66) | 20.70 (4.54) | 32.2, 23 | 112.1, 66 |
 | 4,809 (full) | 22.11 | 16.67 | 70 | 255 |
 
-**Table S9.** Direction and size of a change on random subsets of the 13,000 images (Section 6.3): mean over 40 subsets divided by the full-set value, and the share of subsets with the wrong sign. Written after the runs. The ratio is left out where the full-set value is below 0.3 AP. Budget rows and prompts as in Table 13, the other rows at budget 1,000.
+**Table S9.** Direction and size of a change on random subsets of the 13,000 images (Section 6.3): mean over 40 subsets divided by the full-set value, and the share of subsets with the wrong sign. Written after the runs. The ratio is left out where the full-set value is below 0.3 AP. Budget rows and prompts as in Table 14, the other rows at budget 1,000.
 
 | Change | Full set | Ratio, 1,000 | Ratio, 4,000 | Ratio, 8,000 | Wrong sign (%), 500 | Wrong sign (%), 1,000 | Wrong sign (%), 4,000 |
 |---|---|---|---|---|---|---|---|
@@ -280,6 +280,116 @@ The subsets of 8,000 images share many images with each other and with the full 
 | YOLO-World v2-S | 22.7 | 17.3 | 5.4 | arXiv:2405.10300 |
 
 We took detectors that are prompted with class names, were not trained on LVIS or COCO boxes as far as their tables say, and have both values in one source. There is one row per released model, with the variant trained on the most data and the largest input. Visual prompts, ablations, reproductions and methods that wrap another detector of the list are left out. Visual prompts behave differently: T-Rex2 with a Swin-L backbone and visual prompts has 47.6 AP on minival and 45.3 on the full set, a gap of only 2.3. The rule was written after most of the values had been seen. We used the numbers of a detector's own authors where we found them. The rows for DesCo-GLIP-T, MM-Grounding-DINO-B and MM-Grounding-DINO-L come from the LLMDet paper, and those for Grounding DINO-T and YOLO-World from groups that ran the released code. Several later tables print 28.4 AP on the full set for DetCLIP-L, the value of DetCLIP-T. The DetCLIPv2 paper gives 31.2, which we use. With 28.4 the largest gap would still be GLIP-L's. The list, the script and the result are published_pairs.csv, published_pairs.py and published_pairs.json.
+
+## G. Six detectors and the tuning test
+
+**What was run (Section 5.5).** For the four added detectors we kept the 12,000 best pairs of box and class name per image, without a score threshold, and applied NMS ourselves. On 200 images of the old tuning split each pipeline came within 0.5 AP of the official code with the same settings. Standard NMS replaces the soft NMS of RegionCLIP, which scored 0.57 to 0.63 AP higher there. The score threshold was not repeated, because the scores of the detectors are on different scales. The two checks by a second model were not run on the added detectors. The background gate could not be run on them, because it needs the best score of every class in an image and we had stored only the boxes that LVIS scores.
+
+**Table S11.** AP and set size on six detectors. AP$_r$, AP$_c$, AP$_f$: at budget 300. Budget gain: 300 to 1,000, on all images and as the mean of 40 random sets of 1,000 images (OV-DINO 500). Gap: AP on 40 random sets of 4,809 images minus AP on all images, by budget. OV-DINO: 2,000 images.
+
+| Detector | AP | AP$_r$ | AP$_c$ | AP$_f$ | AP at 1,000 | Gain, all | Gain, small sets | Gap at 100 | Gap at 300 | Gap at 1,000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| YOLO-World S v2 | 18.05 | 11.13 | 16.21 | 22.31 | 19.63 | 1.57 | 2.90 | 2.77 | 3.52 | 4.04 |
+| OWLv2 B/16 | 26.80 | 28.99 | 27.45 | 25.39 | 28.63 | 1.83 | 3.15 | 2.74 | 3.38 | 3.78 |
+| OmDet-Turbo-T | 21.97 | 16.97 | 19.27 | 26.51 | 24.20 | 2.24 | 3.57 | 2.98 | 3.60 | 4.19 |
+| OV-DINO-T | 33.21 | 31.63 | 32.49 | 33.79 | 36.07 | 2.86 | 3.48 | – | – | – |
+| Detic R50 | 35.26 | 23.95 | 34.79 | 39.46 | 36.19 | 0.93 | 2.01 | 3.57 | 4.08 | 4.39 |
+| RegionCLIP R50 | 20.58 | 7.87 | 18.79 | 26.67 | 24.35 | 3.77 | 4.74 | 2.75 | 3.52 | 4.35 |
+
+**Table S12.** Prompt changes at budget 300. A change helps if it gains at least 0.3 AP with an interval above 0, and hurts if it loses at least 0.3 AP with an interval below 0. The plan decided by the percentile interval. YOLO-World and OV-DINO were not part of this test.
+
+| Change | Detector | dAP | Percentile interval | Normal interval | Verdict |
+|---|---|---|---|---|---|
+| "a photo of" | OWLv2 B/16 | $-0.86$ | [$-1.19$, $-0.52$] | [$-1.19$, $-0.53$] | hurts |
+| "a photo of" | OmDet-Turbo-T | $-12.91$ | [$-14.47$, $-12.97$] | [$-13.64$, $-12.18$] | hurts |
+| "a photo of" | Detic R50 | $+0.41$ | [$-0.03$, $+0.66$] | [$+0.07$, $+0.76$] | no clear effect (normal interval: helps) |
+| "a photo of" | RegionCLIP R50 | $+1.82$ | [$+1.47$, $+2.43$] | [$+1.31$, $+2.32$] | helps |
+| Synonym mean | OWLv2 B/16 | $+0.61$ | [$+0.25$, $+0.80$] | [$+0.34$, $+0.90$] | helps |
+| Synonym mean | OmDet-Turbo-T | $-0.38$ | [$-0.64$, $+0.03$] | [$-0.71$, $-0.05$] | no clear effect (normal interval: hurts) |
+| Synonym mean | Detic R50 | $-1.22$ | [$-1.57$, $-1.00$] | [$-1.53$, $-0.91$] | hurts |
+| Synonym mean | RegionCLIP R50 | $+0.03$ | [$-0.37$, $+0.40$] | [$-0.33$, $+0.39$] | no clear effect |
+
+Two verdicts depend on the interval, the synonyms on OmDet-Turbo and the photo prompt on Detic. We keep the planned verdicts and count both as borderline.
+
+**The background gate on the larger set (Section 5.1).** The forms, the grids and the way of choosing are those of D6. A form is used only if some setting keeps AP$_r$ at least at the baseline's level on the tuning images. The plan counted the null as repeated if the best form gained less than 0.3 AP or its interval included 0, at both budgets. That is the case on both detectors.
+
+**Table S13.** The background gate, fitted on 2,000 tuning images and read on the 13,000 confirm images. Percentile intervals from 200 resamples of images.
+
+| Detector | Form | Budget | dAP | dAP$_r$ |
+|---|---|---|---|---|
+| YOLO-World S v2 | Rank gate | none qualified | – | – |
+| YOLO-World S v2 | Softmax gate | none qualified | – | – |
+| YOLO-World S v2 | Guarded rare boost | 300 | $-0.01$ [$-0.03$, $+0.02$] | $+0.02$ [$-0.13$, $+0.25$] |
+| YOLO-World S v2 | Guarded rare boost | 1,000 | $-0.00$ [$-0.02$, $+0.02$] | $-0.01$ [$-0.18$, $+0.15$] |
+| OWLv2 B/16 | Rank gate | none qualified | – | – |
+| OWLv2 B/16 | Softmax gate | 300 | $-0.05$ [$-0.19$, $+0.07$] | $-0.03$ [$-0.62$, $+0.39$] |
+| OWLv2 B/16 | Softmax gate | 1,000 | $-0.19$ [$-0.31$, $-0.07$] | $-0.09$ [$-0.64$, $+0.37$] |
+| OWLv2 B/16 | Guarded rare boost | 300 | $-0.06$ [$-0.18$, $-0.02$] | $+0.50$ [$-0.44$, $+0.92$] |
+| OWLv2 B/16 | Guarded rare boost | 1,000 | $+0.03$ [$-0.07$, $+0.06$] | $+0.23$ [$-0.68$, $+0.57$] |
+
+**The learned choice of checks on the larger set (Section 5.4).** The functions, features and settings are those of V1. Two things differ. The candidates are the 100 most confident boxes of an image, because the two detectors use different score scales, and the model is fitted on the 2,000 tuning images and read once on the confirm images. The primary test was CLIP, AP$_r$ and ten checks. The plan counted the first result as repeated unless the learned choice beat all three simple ones with every interval above 0. It does not do so on either detector. With normal intervals the verdict is the same.
+
+Overall AP was reported beside the primary test. On YOLO-World the learned choice beats all three simple ones with both second models, at ten and at five checks. With SigLIP this costs rare classes, where it is worse than checking rare classes first. On OWLv2 no comparison on overall AP has an interval above 0. The scores are combined as in V1, so the gains differ a little from those of Section 5.4 for the same number of checks.
+
+**Table S14.** Gain over the detector alone when a second model checks at most ten boxes per image. Confirm set, budget 1,000. Checks: mean per image. Percentile intervals from 200 resamples of images. They are biased for AP (Section 3), so a point can lie near or outside its interval.
+
+| Detector | Second model | Choice | Checks | dAP | dAP$_r$ |
+|---|---|---|---|---|---|
+| YOLO-World S v2 | CLIP | Most confident first | 10.0 | $+0.24$ [$+0.11$, $+0.33$] | $+0.18$ [$-0.23$, $+1.01$] |
+| YOLO-World S v2 | CLIP | Rare classes first | 10.0 | $+0.10$ [$-0.02$, $+0.22$] | $+0.67$ [$-0.17$, $+2.01$] |
+| YOLO-World S v2 | CLIP | Group gate | 9.8 | $+0.19$ [$+0.08$, $+0.31$] | $+0.48$ [$-0.07$, $+1.06$] |
+| YOLO-World S v2 | CLIP | Learned | 10.0 | $+0.51$ [$+0.30$, $+0.66$] | $+0.50$ [$-0.26$, $+1.16$] |
+| YOLO-World S v2 | CLIP | Knows the labels | 3.2 | $+2.09$ [$+1.61$, $+2.16$] | $+3.45$ [$+1.84$, $+5.02$] |
+| YOLO-World S v2 | CLIP | All 100 boxes | 100.0 | $+1.19$ [$+0.89$, $+1.37$] | $+1.99$ [$+0.70$, $+3.55$] |
+| YOLO-World S v2 | SigLIP | Most confident first | 10.0 | $+0.44$ [$+0.27$, $+0.52$] | $+0.41$ [$-0.11$, $+1.23$] |
+| YOLO-World S v2 | SigLIP | Rare classes first | 10.0 | $+0.24$ [$+0.06$, $+0.34$] | $+1.73$ [$+0.52$, $+3.11$] |
+| YOLO-World S v2 | SigLIP | Group gate | 9.8 | $+0.39$ [$+0.17$, $+0.50$] | $+1.09$ [$+0.18$, $+1.94$] |
+| YOLO-World S v2 | SigLIP | Learned | 10.0 | $+0.77$ [$+0.54$, $+0.92$] | $+0.16$ [$+0.01$, $+0.79$] |
+| YOLO-World S v2 | SigLIP | Knows the labels | 3.6 | $+3.16$ [$+2.58$, $+3.17$] | $+5.34$ [$+3.03$, $+6.82$] |
+| YOLO-World S v2 | SigLIP | All 100 boxes | 100.0 | $+2.24$ [$+1.71$, $+2.35$] | $+4.29$ [$+1.92$, $+6.22$] |
+| OWLv2 B/16 | CLIP | Most confident first | 10.0 | $+0.06$ [$-0.08$, $+0.15$] | $+0.38$ [$-0.05$, $+0.78$] |
+| OWLv2 B/16 | CLIP | Rare classes first | 10.0 | $+0.18$ [$+0.01$, $+0.22$] | $+1.23$ [$+0.00$, $+1.88$] |
+| OWLv2 B/16 | CLIP | Group gate | 9.7 | $+0.05$ [$-0.06$, $+0.10$] | $+0.11$ [$-0.32$, $+0.47$] |
+| OWLv2 B/16 | CLIP | Learned | 10.0 | $+0.17$ [$-0.02$, $+0.22$] | $+0.96$ [$-0.17$, $+1.58$] |
+| OWLv2 B/16 | CLIP | Knows the labels | 4.4 | $+1.35$ [$+0.99$, $+1.35$] | $+2.65$ [$+1.48$, $+3.64$] |
+| OWLv2 B/16 | CLIP | All 100 boxes | 100.0 | $+0.45$ [$+0.16$, $+0.53$] | $+1.35$ [$+0.13$, $+2.32$] |
+| OWLv2 B/16 | SigLIP | Most confident first | 10.0 | $+0.33$ [$+0.08$, $+0.40$] | $+0.73$ [$-0.14$, $+1.40$] |
+| OWLv2 B/16 | SigLIP | Rare classes first | 10.0 | $+0.23$ [$+0.00$, $+0.33$] | $+1.63$ [$-0.04$, $+3.00$] |
+| OWLv2 B/16 | SigLIP | Group gate | 9.7 | $+0.06$ [$-0.05$, $+0.16$] | $-0.07$ [$-0.48$, $+0.58$] |
+| OWLv2 B/16 | SigLIP | Learned | 10.0 | $+0.24$ [$-0.04$, $+0.29$] | $+0.76$ [$-0.41$, $+1.82$] |
+| OWLv2 B/16 | SigLIP | Knows the labels | 4.5 | $+2.31$ [$+1.74$, $+2.26$] | $+4.27$ [$+2.30$, $+5.43$] |
+| OWLv2 B/16 | SigLIP | All 100 boxes | 100.0 | $+1.08$ [$+0.66$, $+1.16$] | $+2.45$ [$+0.73$, $+4.09$] |
+
+**Table S15.** Learned choice minus each simple choice, in the same runs.
+
+| Detector | Second model | Compared with | dAP, 10 checks | dAP$_r$, 10 checks | dAP, 5 checks | dAP$_r$, 5 checks |
+|---|---|---|---|---|---|---|
+| YOLO-World S v2 | CLIP | Most confident first | $+0.26$ [$+0.08$, $+0.41$] | $+0.32$ [$-0.68$, $+0.98$] | $+0.17$ [$+0.04$, $+0.29$] | $-0.08$ [$-0.41$, $+0.08$] |
+| YOLO-World S v2 | CLIP | Rare classes first | $+0.41$ [$+0.20$, $+0.57$] | $-0.17$ [$-1.71$, $+0.67$] | $+0.25$ [$+0.05$, $+0.38$] | $-0.35$ [$-1.49$, $+0.27$] |
+| YOLO-World S v2 | CLIP | Group gate | $+0.32$ [$+0.11$, $+0.49$] | $+0.02$ [$-0.95$, $+0.66$] | $+0.18$ [$+0.02$, $+0.32$] | $-0.39$ [$-1.18$, $+0.21$] |
+| YOLO-World S v2 | SigLIP | Most confident first | $+0.34$ [$+0.17$, $+0.51$] | $-0.25$ [$-0.96$, $+0.19$] | $+0.26$ [$+0.07$, $+0.36$] | $-0.04$ [$-0.50$, $+0.21$] |
+| YOLO-World S v2 | SigLIP | Rare classes first | $+0.53$ [$+0.33$, $+0.76$] | $-1.57$ [$-2.83$, $-0.40$] | $+0.31$ [$+0.10$, $+0.50$] | $-1.10$ [$-2.31$, $-0.17$] |
+| YOLO-World S v2 | SigLIP | Group gate | $+0.39$ [$+0.21$, $+0.63$] | $-0.93$ [$-1.66$, $-0.07$] | $+0.23$ [$+0.05$, $+0.41$] | $-0.93$ [$-1.97$, $-0.10$] |
+| OWLv2 B/16 | CLIP | Most confident first | $+0.11$ [$-0.08$, $+0.19$] | $+0.57$ [$-0.30$, $+1.14$] | $+0.05$ [$-0.10$, $+0.13$] | $+0.43$ [$-0.35$, $+1.01$] |
+| OWLv2 B/16 | CLIP | Rare classes first | $-0.01$ [$-0.13$, $+0.07$] | $-0.27$ [$-0.84$, $+0.19$] | $-0.10$ [$-0.17$, $+0.00$] | $-0.69$ [$-1.15$, $-0.02$] |
+| OWLv2 B/16 | CLIP | Group gate | $+0.12$ [$-0.05$, $+0.20$] | $+0.85$ [$-0.39$, $+1.51$] | $+0.10$ [$-0.07$, $+0.15$] | $+0.85$ [$-0.12$, $+1.40$] |
+| OWLv2 B/16 | SigLIP | Most confident first | $-0.09$ [$-0.26$, $+0.02$] | $+0.02$ [$-0.78$, $+0.85$] | $+0.07$ [$-0.15$, $+0.15$] | $+1.02$ [$-0.15$, $+1.80$] |
+| OWLv2 B/16 | SigLIP | Rare classes first | $+0.01$ [$-0.20$, $+0.12$] | $-0.87$ [$-1.89$, $+0.04$] | $-0.00$ [$-0.18$, $+0.08$] | $-0.20$ [$-1.03$, $+0.30$] |
+| OWLv2 B/16 | SigLIP | Group gate | $+0.18$ [$-0.10$, $+0.25$] | $+0.82$ [$-0.56$, $+1.84$] | $+0.18$ [$-0.10$, $+0.20$] | $+1.33$ [$+0.07$, $+1.98$] |
+
+**The tuning test (Section 6.4).** In each of 40 draws we took 1,000 random confirm images for tuning, another 1,000 as fresh images, and all others. The settings were an NMS IoU of 0.5, 0.6, 0.7 or 0.8 with plain names, and, except on YOLO-World, "a photo of" and the synonym mean at IoU 0.7. Plain names at 0.7 are the baseline. A class without ground truth in the tuning images keeps the baseline. Luck is the gain on the tuning images minus the gain on the fresh ones, and set size is the gain on the fresh images minus that on all others. For YOLO-World and OWLv2 the boxes were merged and cut to 1,000 per image after the choice. For the other three, each class takes its AP from the run with its own setting. On the first two detectors the two ways differ by at most 0.19 AP in the gain on the tuning images and 0.05 in the real gain.
+
+The bandit uses Thompson sampling. Each class tries one setting per batch of 100 images, and the reward is the AP of the class on that batch minus the baseline's. The equal split takes the settings in turn. We required the bandit to beat it by 0.1 AP, and it did so on no detector.
+
+**Table S16.** Other tuners: gain in AP on all images not used for tuning, 1,000 tuning images, mean over 40 draws with the 2.5 and 97.5 percentiles. The last two columns give the full search per class with 4,000 tuning images.
+
+| Detector | Bandit | Equal split | One setting for all classes | 4,000 images, tuning images | 4,000 images, all others |
+|---|---|---|---|---|---|
+| YOLO-World S v2 | $+0.00$ [$-0.01$, $+0.02$] | $+0.00$ [$-0.01$, $+0.02$] | $+0.07$ [$+0.00$, $+0.09$] | 0.45 | 0.06 |
+| OWLv2 B/16 | $+0.16$ [$+0.07$, $+0.26$] | $+0.17$ [$+0.09$, $+0.28$] | $+0.20$ [$-0.05$, $+0.32$] | 2.63 | 0.84 |
+| OmDet-Turbo-T | $-0.06$ [$-0.19$, $+0.05$] | $-0.11$ [$-0.23$, $+0.01$] | $-0.01$ [$-0.11$, $+0.10$] | 2.00 | 0.10 |
+| Detic R50 | $+0.01$ [$-0.06$, $+0.09$] | $+0.01$ [$-0.06$, $+0.06$] | $+0.14$ [$-0.03$, $+0.40$] | 2.19 | 0.30 |
+| RegionCLIP R50 | $+0.37$ [$+0.28$, $+0.45$] | $+0.39$ [$+0.29$, $+0.51$] | $+0.99$ [$+0.74$, $+1.13$] | 5.24 | 1.67 |
 
 ## References
 

@@ -24,6 +24,9 @@ Manuscripts are not in this repository. Author: Farasat Ali, independent researc
 | `experiments/p8a/gain_correction.py` | a correction of a small-set gain to the full-set size, which failed its rules; plan in `docs/phases/p8a-gain-correction-prereg.md` |
 | `experiments/p8a/published_pairs.py` | published AP on LVIS minival and on the full validation set for 30 detectors, with sources in `results/p8a/published_pairs.csv` |
 | `experiments/p8a/minival_gap.py`, `experiments/p8a/sign_and_size.py` | how much of the higher AP on LVIS minival comes from its size (per-class AP of the 40 subsets in `results/p8a/minival_gap_classes`); direction against size of fifteen changes on small sets; plan and result in `docs/phases/p8a-minival-gap-plan.md` |
+| `experiments/p8a/capture_more.py`, `experiments/p8a/score_more.py` | the main changes on four more detectors (OmDet-Turbo, OV-DINO, Detic, RegionCLIP); plan in `docs/phases/p8a-more-detectors-prereg.md`, results in `results/p8a/more_detectors.json` |
+| `experiments/p8a/auto_tuning.py` | one setting per class chosen on a small set and scored on the other images, and a bandit against taking turns; plan in `docs/phases/p8a-automatic-tuning-prereg.md`, results in `results/p8a/auto_tuning*.json` |
+| `experiments/p8a/repeat_two.py` | the background gate and the learned choice of checks on the larger set; results in `results/p8a/two_gate.json` and `two_calls.json` |
 | `notebooks/kaggle/p8a_llm` | prompts written by a language model against plain, swapped and random text; raw answers, cleaned texts and driver |
 | `notebooks/kaggle/p8a_timing` | time per image of the detectors, the larger budget and the box checks on one GPU; needs `experiments/p8a/capture.py` in the same folder, run by `experiments/p8a/cloud/job.py`; result in `results/p8a/timing_l4.json` |
 | `experiments/p1_phone/label_free.py` | agreement of two builds on unlabelled images |
